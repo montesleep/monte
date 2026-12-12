@@ -175,6 +175,9 @@ class MonteBundleBuilder extends HTMLElement {
     const product=this.products.get(id);this.quickId=id;this.quickRequest?.abort();const request=this.quickRequest=new AbortController();
     this.querySelector('[data-quick-title]').textContent=product.title;
     const content=this.querySelector('[data-quick-content]'),button=this.querySelector('[data-quick-add]');
+    button.querySelector('[data-quick-available]').hidden = !product.available;
+    button.querySelector('[data-quick-sold-out]').hidden = product.available;
+    button.querySelector('img').hidden = !product.available;
     content.innerHTML='<p class="mb-quick-loading" role="status">Ładowanie…</p>';button.disabled=true;this.quick.show();
     try {
       let html=this.cache.get(product.url);

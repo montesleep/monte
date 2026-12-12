@@ -4,7 +4,9 @@
     {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 320 | image_tag: loading: 'lazy', sizes: '160px', widths: '80,160,320' }}{%- else -%}{{ 'product-1' | placeholder_svg_tag }}{%- endif -%}
   </a>
   <div class="monte-cart-product-info">
-    {%- render 'monte-sold-out-card-badge', product: product -%}
+    {%- unless mode == 'empty' -%}
+      {%- render 'monte-sold-out-card-badge', product: product -%}
+    {%- endunless -%}
     <a href="{{ variant.url }}" class="monte-cart-product-title link-faded-reverse">{% render 'monte-cart-product-label', product: product, variant: variant, section: section, mode: 'title' %}</a>
     {%- if mode == 'empty' -%}{%- render 'monte-cart-product-label', product: product, variant: variant, section: section -%}{%- endif -%}
     {%- render 'monte-cart-price', price: variant.price, compare_price: variant.compare_at_price -%}
@@ -17,7 +19,10 @@
       </select>
     {%- else -%}<input type="hidden" name="id" value="{{ variant.id }}" data-min="{{ variant.quantity_rule.min | default: 1 }}" data-step="{{ variant.quantity_rule.increment | default: 1 }}" data-max="{{ variant.quantity_rule.max | default: 50 | at_most: 50 }}">{%- endif -%}
     <button type="submit" class="monte-cart-button {% if mode == 'empty' %}monte-cart-button--primary{% else %}monte-cart-button--outline{% endif %}" data-focus-key="add-{{ mode }}-{{ product.id }}" {% unless variant.available %}disabled{% endunless %} aria-label="{{ section.settings.add_label | escape }}: {{ product.title | escape }}">
-      <span>{% if variant.available %}{{ section.settings.add_label | escape }}{% else %}{{ 'product.general.sold_out_button' | t }}{% endif %}</span>{%- render 'monte-cart-icon', icon: 'plus' -%}
+      <span>{% if variant.available %}{{ section.settings.add_label | escape }}{% else %}{{ 'product.general.sold_out_button' | t }}{% endif %}</span>
+      {%- if variant.available or mode != 'empty' -%}
+        {%- render 'monte-cart-icon', icon: 'plus' -%}
+      {%- endif -%}
     </button>
   </form>
 </article>

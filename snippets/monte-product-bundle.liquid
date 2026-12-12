@@ -97,7 +97,11 @@
         {% if item.featured_image != blank %}{{ item.featured_image | image_url: width: 160 | image_tag: width: 64, height: 64, loading: 'lazy' }}{% else %}{{ 'product-1' | placeholder_svg_tag }}{% endif %}
         <div><strong>{% render 'monte-product-display-title', product: item, group_title: product_group.title.value %}</strong>{%- capture item_color -%}{% render 'monte-product-color-label', item: item, color: color %}{%- endcapture -%}{%- if item_color != blank -%}<p>Kolor: {{ item_color | escape }}</p>{%- endif -%}
           {%- unless item.has_only_default_variant -%}<select data-picker-variant data-product-id="{{ item.id }}" aria-label="Wariant {{ item.title | escape }}">{%- for v in item.variants -%}<option value="{{ v.id }}" data-price="{{ v.price }}" data-compare="{{ v.compare_at_price | default: 0 }}" data-available="{{ v.available }}" {% if v.id == item_variant.id %}selected{% endif %}>{{ v.title | escape }}{% unless v.available %} — Wyprzedane{% endunless %}</option>{%- endfor -%}</select>{%- endunless -%}
-        </div><button type="button" class="mp-pick" data-pick-product="{{ item.id }}" {% unless item_variant.available %}disabled{% endunless %}><span>{{ options.popup_choose_label | default: 'Wybierz' | escape }}</span><span class="mp-pick-plus" aria-hidden="true"></span></button>
+        </div><button type="button" class="mp-pick" data-pick-product="{{ item.id }}" {% unless item_variant.available %}disabled{% endunless %}>
+          <span class="mp-pick-available">{{ options.popup_choose_label | default: 'Wybierz' | escape }}</span>
+          <span class="mp-pick-sold-out">{{ 'product.general.sold_out_button' | t | escape }}</span>
+          <span class="mp-pick-plus" aria-hidden="true"></span>
+        </button>
       </div>{%- endfor -%}</div>
     </div>
   </monte-product-picker>

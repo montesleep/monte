@@ -80,6 +80,7 @@
 .mp-small-primary,.mp-atc { background:#232e71; color:#fdfbf9; }
 .mp-atc { min-height:56px; width:100%; font-size:16px; }
 .mp-atc:disabled,.mp-pick:disabled { opacity:.5; cursor:not-allowed; }
+.mp-pick:disabled .mp-pick-available, .mp-pick:enabled .mp-pick-sold-out { display:none; }
 .mp-basket { width:24px; height:24px; display:grid; place-items:center; }
 .mp-basket img { max-width:none; }
 .mp-bundle-error { color:#8a2f3a; }

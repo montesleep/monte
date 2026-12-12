@@ -1,10 +1,5 @@
 {%- liquid
   assign variant = product.selected_or_first_available_variant
-  if request.page_type == 'index' or request.page_type == 'collection'
-    unless product.available
-      assign show_sold_out_badge = true
-    endunless
-  endif
   assign product_group = product.metafields.custom.product_group.value
   assign group_colors = product_group.colors.value
   assign current_color = nil
@@ -51,13 +46,7 @@
     {%- if product.featured_media -%}
       {{- product.featured_media | image_url: width: 1200 | image_tag: class: 'monte-product-card__image', loading: 'lazy', widths: '180,260,360,500,650,850,1200', sizes: '(min-width: 1000px) calc((100vw - 140px) / 4), (min-width: 700px) calc((100vw - 100px) / 2), calc((100vw - 48px) / 2)', alt: '', draggable: 'false' -}}
     {%- else -%}{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}
-    {%- if show_sold_out_badge -%}
-      <div class="monte-product-card__badges">
-        <span class="badge badge--primary monte-status-badge monte-status-badge--sold-out">{{ 'product.general.sold_out_badge' | t }}</span>
-      </div>
-    {%- else -%}
-      {%- render 'product-badges', product: product, variant: variant, types: 'monte_status', monte_status_overridden: use_group, monte_status_override: current_color.badge.value, class: 'monte-product-card__badges' -%}
-    {%- endif -%}
+    {%- render 'product-badges', product: product, variant: variant, types: 'monte_status', monte_status_overridden: use_group, monte_status_override: current_color.badge.value, class: 'monte-product-card__badges' -%}
   </div>
   <div class="monte-product-card__info">
     {%- if use_group -%}

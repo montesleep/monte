@@ -25,6 +25,10 @@ Supported variables
 
     {%- case stripped_badge_type -%}
       {%- when 'monte_status' -%}
+        {%- if product.available == false -%}
+          {%- render 'monte-sold-out-card-badge', product: product -%}
+          {%- continue -%}
+        {%- endif -%}
         {%- assign monte_status = product.metafields.custom.product_badge.value -%}
         {%- if monte_status_overridden -%}
           {%- assign monte_status = monte_status_override -%}

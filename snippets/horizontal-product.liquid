@@ -28,6 +28,7 @@ Supported variables
 
   <div class="horizontal-product__info">
     <div class="v-stack gap-0.5">
+      {%- render 'monte-sold-out-card-badge', product: product -%}
       {%- if output_link == false -%}
         <span class="text-sm bold">{{ product.title }}</span>
       {%- else -%}

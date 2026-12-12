@@ -55,7 +55,7 @@ Supported variables
   {%- endcomment -%}
 
   {%- if show_badges and product.media.size > 0 -%}
-    {%- render 'product-badges', product: product, context: 'card', class: 'product-card__badge-list' -%}
+    {%- render 'product-badges', product: product, context: 'card', types: 'custom,discount', class: 'product-card__badge-list' -%}
   {%- endif -%}
 
   {%- comment -%}
@@ -66,6 +66,7 @@ Supported variables
 
   {%- if product.media.size > 0 -%}
     <div class="product-card__figure">
+      {%- render 'monte-sold-out-card-badge', product: product, overlay: true -%}
       <a href="{{ product.url }}" data-instant>
         {%- capture sizes -%}
           {%- if stacked -%}
@@ -138,6 +139,7 @@ Supported variables
   --------------------------------------------------------------------------------------------------------------------
   {%- endcomment -%}
 
+  {%- if product.media.size == 0 -%}{%- render 'monte-sold-out-card-badge', product: product -%}{%- endif -%}
   <div class="product-card__info {% if text_alignment == 'center' %}product-card__info--center{% endif %}">
     {%- if show_vendor and product.vendor != blank -%}
       {%- if show_rating and text_alignment != 'center' -%}

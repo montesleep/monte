@@ -10226,3 +10226,36 @@ shopify-accelerated-checkout, shopify-accelerated-checkout-cart {
   display: -webkit-box;
   overflow: hidden;
 }
+
+/* Stock status for product cards and compact recommendations. */
+.badge.monte-status-badge.monte-status-badge--sold-out {
+  align-self: start;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 20px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--monte-card-compare-color, #8a2f3a);
+  color: #fdfbf9;
+  font: 500 10px/1.2 'PP Neue Montreal Mono', monospace;
+  letter-spacing: -.1px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.monte-sold-out-overlay {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 8px;
+  bottom: 8px;
+}
+@media (min-width: 700px) {
+  .badge.monte-status-badge.monte-status-badge--sold-out {
+    min-height: 24px;
+    padding-block: 3px;
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: -.12px;
+  }
+  .monte-sold-out-overlay { inset-inline-start: 16px; bottom: 16px; }
+}

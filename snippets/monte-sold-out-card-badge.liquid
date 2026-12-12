@@ -1,0 +1,3 @@
+{%- if product.available == false -%}
+  <span class="badge badge--primary monte-status-badge monte-status-badge--sold-out{% if overlay %} monte-sold-out-overlay{% endif %}">{{ 'product.general.sold_out_badge' | t }}</span>
+{%- endif -%}

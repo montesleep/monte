@@ -29,6 +29,7 @@ Supported variables
         {%- endif -%}
 
         <div class="v-stack justify-items-start gap-0.5">
+          {%- render 'monte-sold-out-card-badge', product: product -%}
           <span class="bold">
             <span class="reversed-link">{{ product.title }}</span>
           </span>

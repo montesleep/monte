@@ -28,7 +28,7 @@
           <span class="monte-collection-image overflow-hidden">
             {%- render 'monte-navigation-media', image: item_image, video: item.settings.video, placeholder: 'collection-1', sizes: '(min-width: 1150px) 195px, 56px' -%}
           </span>
-          <span class="monte-menu-row-copy"><span class="reversed-link">{{ item_label | escape }}</span>{%- if kind == 'bundle' and item_description != blank -%}<span class="monte-menu-description">{{ item_description | escape }}</span>{%- endif -%}</span>
+          <span class="monte-menu-row-copy">{%- if kind == 'bundle' and resource != blank -%}{%- render 'monte-sold-out-card-badge', product: resource -%}{%- endif -%}<span class="reversed-link">{{ item_label | escape }}</span>{%- if kind == 'bundle' and item_description != blank -%}<span class="monte-menu-description">{{ item_description | escape }}</span>{%- endif -%}</span>
           {%- unless desktop -%}<img class="monte-nav-arrow" src="{{ 'monte-nav-next.svg' | asset_url }}" width="20" height="20" alt="">{%- endunless -%}
         </a>
       </li>

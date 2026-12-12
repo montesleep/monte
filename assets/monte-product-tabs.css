@@ -8,7 +8,7 @@
 .monte-products__panel[hidden] { display: none; }
 .monte-products__panels, .monte-products__panel { min-width: 0; }
 .monte-products__track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
-.monte-product-card { position: relative; min-width: 0; border-radius: 8px; isolation: isolate; }
+.monte-product-card { --monte-card-compare-color: #8a2f3a; position: relative; min-width: 0; border-radius: 8px; isolation: isolate; }
 .monte-product-card__link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .monte-product-card__media { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 16px; background: var(--mp-card, #eee7e0); }
 .monte-product-card__image, .monte-product-card__media > svg { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -17,6 +17,7 @@
 .monte-product-card__badges .badge { max-width: 100%; min-height: 20px; border-radius: 4px; padding: 4px 8px; font: 500 10px/1.2 'PP Neue Montreal Mono', monospace; letter-spacing: -.1px; text-transform: uppercase; white-space: normal; overflow-wrap: anywhere; }
 .monte-product-card__badges .monte-discount-badge { background: rgb(var(--on-sale-badge-background)); color: rgb(var(--on-sale-badge-text)); }
 .monte-product-card__badges .monte-status-badge { background: var(--mp-primary); color: #fdfbf9; }
+.monte-product-card__badges .monte-status-badge--sold-out { background: var(--monte-card-compare-color); }
 .monte-product-card__info { display: grid; gap: 12px; padding: 12px; }
 .monte-product-card__swatches { position: relative; z-index: 2; display: flex; align-items: center; gap: 2px; width: max-content; max-width: 100%; }
 .monte-product-card__swatches .color-swatch { --swatch-size: 18px; --swatch-offset: 2px; width: 18px; height: 18px; margin: 3px; border-radius: 50%; }
@@ -28,7 +29,7 @@
 .monte-product-card__subtitle { margin: 0; font: 400 12px/1.5 var(--text-font-family); color: var(--mp-secondary); overflow-wrap: anywhere; }
 .monte-product-card .price-list { gap: 4px 8px; flex-wrap: wrap; }
 .monte-product-card sale-price { font: 600 14px/1.5 var(--text-font-family); color: var(--mp-primary); }
-.monte-product-card compare-at-price { font: 400 12px/1.5 var(--text-font-family); color: #8a2f3a; }
+.monte-product-card compare-at-price { font: 400 12px/1.5 var(--text-font-family); color: var(--monte-card-compare-color); }
 .monte-products__progress { display: none; }
 .monte-products__empty { margin: 0; padding-block: 32px; color: var(--mp-secondary); font: 400 16px/1.5 var(--text-font-family); }
 .monte-products__all { justify-self: center; }

@@ -15,6 +15,9 @@
   endif
   if selected_campaign != blank and slot != blank
     assign placement = selected_campaign[slot].value
+    if slot == 'home_bundle' or slot == 'collection_bundle'
+      assign placement = selected_campaign.home_bundle.value | default: selected_campaign.collection_bundle.value
+    endif
     assign behavior = placement.behavior.value | downcase
     if behavior == 'hidden'
       echo '__hidden__'

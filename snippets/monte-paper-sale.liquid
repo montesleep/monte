@@ -1,0 +1,161 @@
+{%- liquid
+  case key
+    when 'halloween'
+      assign announcement_title = 'Halloween'
+      assign offer = 'RABATY DO −15%'
+      assign product_title = 'Halloweenowa wyprzedaż'
+      assign product_body = 'Oszczędź do 15% na jedwabiu.'
+      assign bar_background = 'linear-gradient(in oklab 108deg, #451906 0%, #82350E 26%, #AA4915 53%, #87350C 76%, #451906 100%)'
+      assign product_background = 'linear-gradient(in oklab 108deg, #451906 0%, #82350E 26%, #AA4915 53%, #87350C 76%, #451906 100%)'
+      assign badge_background = '#FFD698'
+      assign left_art = 'monte-paper-halloween-left.png'
+      assign right_art = 'monte-paper-halloween-right.png'
+      assign texture = 'monte-paper-silk-texture.jpg'
+      assign product_art = 'monte-paper-halloween-right.png'
+      assign mobile_art = 'monte-paper-halloween-product-mobile.png'
+      assign desktop_art_layout = '230px|77px|68px|100% 100%|230px 76.6667px'
+      assign mobile_art_layout = '80px|82px|49px|50% 100%|contain'
+    when 'black-friday'
+      assign announcement_title = 'Czarny Piątek'
+      assign offer = 'RABATY DO −30%'
+      assign product_title = 'Czarny Piątek'
+      assign product_body = 'Oszczędź do 30% na zestawach.'
+      assign bar_background = 'linear-gradient(in oklab 108deg, #090B13 0%, #171C2C 26%, #292D40 53%, #181C2D 76%, #090B13 100%)'
+      assign product_background = 'linear-gradient(in oklab 108deg, #090B13 0%, #171C2C 26%, #292D40 53%, #181C2D 76%, #090B13 100%)'
+      assign badge_background = '#E5EBF4'
+      assign left_art = 'monte-paper-black-friday-left.png'
+      assign right_art = 'monte-paper-black-friday-right.png'
+      assign texture = 'monte-paper-silk-texture.jpg'
+      assign product_art = 'monte-paper-black-friday-left.png'
+      assign mobile_art = 'monte-paper-black-friday-left.png'
+      assign desktop_art_layout = '137px|133px|5px|0%|300px 100px'
+      assign mobile_art_layout = '88px|76px|4px|0%|204px 68px'
+    when 'christmas-and-new-year'
+      assign announcement_title = 'Noworoczna Wyprzedaż'
+      assign offer = 'RABATY DO −15%'
+      assign product_title = 'Noworoczna wyprzedaż'
+      assign product_body = 'Zacznij rok z rabatami do 15%.'
+      assign bar_background = 'linear-gradient(in oklab 108deg, #1F080F 0%, #3E1223 26%, #65243B 53%, #4A1428 76%, #1F080F 100%)'
+      assign product_background = 'linear-gradient(in oklab 108deg, #1F080F 0%, #3E1223 26%, #65243B 53%, #4A1428 76%, #1F080F 100%)'
+      assign badge_background = '#EED7AB'
+      assign left_art = 'monte-paper-christmas-and-new-year-left.png'
+      assign right_art = 'monte-paper-christmas-and-new-year-right.png'
+      assign texture = 'monte-paper-silk-texture.jpg'
+      assign product_art = 'monte-paper-christmas-and-new-year-product.png'
+      assign mobile_art = 'monte-paper-christmas-and-new-year-product.png'
+      assign desktop_art_layout = '154px|144px|0px|100% 0%|154px 154px'
+      assign mobile_art_layout = '91px|90px|0px|100% 0%|91px 91px'
+    when 'valentines-day'
+      assign announcement_title = 'Walentynki'
+      assign offer = 'RABATY DO −15%'
+      assign product_title = 'Walentynkowa wyprzedaż'
+      assign product_body = 'Podaruj jedwab i oszczędź do 15%.'
+      assign bar_background = 'linear-gradient(in oklab 108deg, #4A2037 0%, #71334F 26%, #8E4967 53%, #783B57 76%, #4A2037 100%)'
+      assign product_background = 'linear-gradient(in oklab 108deg, #4A2037 0%, #71334F 26%, #8E4967 53%, #783B57 76%, #4A2037 100%)'
+      assign badge_background = '#F5C9D7'
+      assign left_art = 'monte-paper-valentines-day-left.png'
+      assign right_art = 'monte-paper-valentines-day-right.png'
+      assign texture = 'monte-paper-silk-texture.jpg'
+      assign product_art = 'monte-paper-valentines-day-right.png'
+      assign mobile_art = 'monte-paper-valentines-day-right.png'
+      assign desktop_art_layout = '270px|133px|5px|100%|270px 90px'
+      assign mobile_art_layout = '180px|76px|4px|100% 0%|180px 60px'
+    when 'brand-birthday'
+      assign announcement_title = 'Nasze Urodziny'
+      assign offer = 'RABATY DO −28%'
+      assign product_title = 'Urodzinowa wyprzedaż'
+      assign product_body = 'Świętuj z nami i oszczędź do 28%.'
+      assign bar_background = 'linear-gradient(in oklab 108deg, #394798 0%, #4553A5 23%, #232E71 52%, #34428F 77%, #293678 100%)'
+      assign product_background = 'linear-gradient(in oklab 108deg, #394798 0%, #232E71 56%, #293678 100%)'
+      assign badge_background = '#EEDBB9'
+      assign left_art = 'monte-paper-brand-birthday-left.png'
+      assign right_art = 'monte-paper-brand-birthday-right.png'
+      assign texture = 'monte-paper-silk-texture.jpg'
+      assign product_art = 'monte-paper-brand-birthday-product.png'
+      assign mobile_art = 'monte-paper-brand-birthday-product.png'
+      assign desktop_art_layout = '121px|133px|5px|50%|contain'
+      assign mobile_art_layout = '76px|76px|4px|50%|contain'
+    when 'summer-sale'
+      assign announcement_title = 'Letnia Wyprzedaż'
+      assign offer = 'RABATY DO −30%'
+      assign product_title = 'Letnia wyprzedaż'
+      assign product_body = 'Ciesz się latem i oszczędź do 30%.'
+      assign bar_background = 'linear-gradient(in oklab 108deg, #55B5BD 0%, #96DBD7 27%, #DEF4EA 53%, #92D9D9 76%, #56B4BD 100%)'
+      assign product_background = 'linear-gradient(in oklab 108deg, #55B5BD 0%, #96DBD7 27%, #DEF4EA 53%, #92D9D9 76%, #56B4BD 100%)'
+      assign badge_background = '#105873'
+      assign left_art = 'monte-paper-summer-sale-left.png'
+      assign right_art = 'monte-paper-summer-sale-right.png'
+      assign texture = 'monte-paper-sea-texture.png'
+      assign product_art = 'monte-paper-summer-sale-right.png'
+      assign mobile_art = 'monte-paper-summer-sale-right.png'
+      assign desktop_art_layout = '300px|133px|5px|100%|300px 100px'
+      assign mobile_art_layout = '204px|76px|4px|100%|204px 68px'
+  endcase
+
+  assign prefix = key | replace: '-', '_' | prepend: 'paper_'
+  assign setting = prefix | append: '_start'
+  assign start = settings[setting] | strip
+  assign setting = prefix | append: '_end'
+  assign end = settings[setting] | strip
+  assign preview = false
+  if settings.monte_campaign_mode == 'preview'
+    assign preview = true
+  endif
+
+  assign preview_link = placement.link.value
+  assign text_color = '#fdfbf9'
+  assign description_color = '#f8f1e9'
+  assign badge_color = '#27212b'
+  assign texture_opacity = '0.30'
+  if key == 'summer-sale'
+    assign text_color = '#143751'
+    assign description_color = '#1b485c'
+    assign badge_color = '#fdfbf9'
+    assign texture_opacity = '0.66'
+  elsif key == 'brand-birthday'
+    assign texture_opacity = '0.21'
+  endif
+  assign text_color = placement.text_color.value | default: text_color
+  assign badge_background = placement.badge_background.value | default: badge_background
+  assign badge_color = placement.badge_color.value | default: badge_color
+-%}
+{%- if kind == 'announcement' -%}
+  {%- liquid
+    assign setting = prefix | append: '_announcement'
+    assign announcement_title = placement.heading.value | default: settings[setting] | default: announcement_title
+    assign mobile_title = placement.mobile_body.value | default: announcement_title
+    assign setting = prefix | append: '_offer'
+    assign offer = placement.badge.value | default: settings[setting] | default: offer
+  -%}
+  <div class="paper-sale paper-sale--announcement paper-sale--{{ key }}" style="--paper-sale-bg: {{ placement.background.value | default: bar_background }}; --paper-sale-text: {{ text_color }}; --paper-sale-copy: {{ description_color }}; --paper-sale-badge: {{ badge_background }}; --paper-sale-badge-color: {{ badge_color }}; --paper-sale-opacity: {{ texture_opacity }}; --paper-sale-texture: url('{{ texture | asset_url }}'); --paper-sale-art-left: url('{{ left_art | asset_url }}'); --paper-sale-art-right: url('{{ right_art | asset_url }}');">
+    <span class="paper-sale__texture" aria-hidden="true"></span>
+    <span class="paper-sale__art paper-sale__art--left" aria-hidden="true"></span>
+    <span class="paper-sale__art paper-sale__art--right" aria-hidden="true"></span>
+    <div class="paper-sale__bar-content">
+      {% if preview_link != blank %}<a class="paper-sale__offer-row" href="{{ preview_link | escape }}">{% else %}<div class="paper-sale__offer-row">{% endif %}
+        <span class="paper-sale__bar-title paper-sale__desktop-title">{{ announcement_title | escape }}</span>
+        <span class="paper-sale__bar-title paper-sale__mobile-title">{{ mobile_title | escape }}</span>
+        <span class="paper-sale__badge">{{ offer | escape }}</span>
+      {% if preview_link != blank %}</a>{% else %}</div>{% endif %}
+      {%- render 'monte-paper-timer', start: start, end: end, preview: preview -%}
+    </div>
+  </div>
+{%- elsif kind == 'product' -%}
+  {%- liquid
+    assign setting = prefix | append: '_pdp_title'
+    assign product_title = placement.heading.value | default: settings[setting] | default: product_title
+    assign setting = prefix | append: '_pdp_body'
+    assign product_body = placement.body.value | default: settings[setting] | default: product_body
+    assign desktop_art_layout = desktop_art_layout | split: '|'
+    assign mobile_art_layout = mobile_art_layout | split: '|'
+  -%}
+  <reveal-items class="mp-promotion paper-sale paper-sale--product paper-sale--{{ key }}" margin="0px" {{ block.shopify_attributes }} style="--paper-sale-bg: {{ placement.background.value | default: product_background }}; --paper-sale-text: {{ text_color }}; --paper-sale-copy: {{ description_color }}; --paper-sale-opacity: {{ texture_opacity }}; --paper-sale-texture: url('{{ texture | asset_url }}'); --paper-sale-art-product: url('{{ product_art | asset_url }}'); --paper-sale-art-mobile: url('{{ mobile_art | asset_url }}'); --paper-sale-art-desktop-w: {{ desktop_art_layout[0] }}; --paper-sale-art-desktop-h: {{ desktop_art_layout[1] }}; --paper-sale-art-desktop-top: {{ desktop_art_layout[2] }}; --paper-sale-art-desktop-pos: {{ desktop_art_layout[3] }}; --paper-sale-art-desktop-size: {{ desktop_art_layout[4] }}; --paper-sale-art-mobile-w: {{ mobile_art_layout[0] }}; --paper-sale-art-mobile-h: {{ mobile_art_layout[1] }}; --paper-sale-art-mobile-top: {{ mobile_art_layout[2] }}; --paper-sale-art-mobile-pos: {{ mobile_art_layout[3] }}; --paper-sale-art-mobile-size: {{ mobile_art_layout[4] }};">
+    <span class="paper-sale__texture" aria-hidden="true"></span>
+    <span class="paper-sale__product-art" aria-hidden="true"></span>
+    <div class="paper-sale__product-content">
+      <strong class="paper-sale__product-title">{{ product_title | escape }}</strong>
+      <p class="paper-sale__product-body">{{ product_body | escape | newline_to_br }}</p>
+      {%- render 'monte-paper-timer', start: start, end: end, preview: preview -%}
+    </div>
+  </reveal-items>
+{%- endif -%}

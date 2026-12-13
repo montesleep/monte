@@ -1,9 +1,11 @@
 {%- liquid
   assign promo_type = 'monte_promo'
+  assign theme_image = 'monte-paper-pillowcase.jpg'
   assign promo_placeholder = 'lifestyle-1'
   assign default_promo_link = routes.collections_url
   if kind == 'bundle'
     assign promo_type = 'monte_bundle_promo'
+    assign theme_image = 'monte-paper-bundle-mobile.jpg'
     assign promo_placeholder = 'image'
     assign default_promo_link = '/pages/bundle-builder'
   endif
@@ -49,7 +51,7 @@
 {%- unless campaign_handle == '__hidden__' -%}
 {%- if promo.settings.enabled or campaign_content != blank -%}
   <div class="monte-menu-promo{% if desktop %} mega-menu__promo monte-menu-promo--desktop{% elsif kind == 'bundle' %} monte-menu-promo--bundle{% endif %}" style="--promo-text: {{ promo_text_color | default: '#fdfbf9' }}; --promo-button: {{ promo.settings.button_background | default: '#fdfbf9' }}; --promo-button-text: {{ promo.settings.button_text | default: '#232e71' }}; --promo-button-hover: {{ promo.settings.button_hover | default: '#eee7e0' }};" {{ promo.shopify_attributes }}>
-    <div class="monte-promo-media">{%- render 'monte-navigation-media', image: media_image, video: media_video, placeholder: promo_placeholder, sizes: '(min-width: 1150px) 440px, 100vw', width: 880, height: 960 -%}</div>
+    <div class="monte-promo-media">{%- render 'monte-navigation-media', image: media_image, video: media_video, placeholder: promo_placeholder, theme_image: theme_image, sizes: '(min-width: 1150px) 440px, 100vw', width: 880, height: 960 -%}</div>
     <div class="monte-promo-content">
       {%- if promo_badge != blank -%}<span class="monte-promo-badge" style="{% if campaign_content.badge_background.value != blank %}background:{{ campaign_content.badge_background.value }};{% endif %}{% if campaign_content.badge_color.value != blank %}color:{{ campaign_content.badge_color.value }};{% endif %}">{{ promo_badge | escape }}</span>{%- endif -%}
       {%- if promo_heading != blank -%}<p class="monte-promo-heading">{{ promo_heading | escape }}</p>{%- endif -%}

@@ -89,6 +89,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <style>shopify-chat, #shopify-inbox-chat, #shopify-chat { display: none !important; }</style>
     {%- endif -%}
     <script src="https://t.contentsquare.net/uxa/683a72bf5a2da.js"></script>
+    {{- 'monte-paper-campaigns.css' | asset_url | stylesheet_tag -}}
+    <script type="module" src="{{ 'monte-paper-campaigns.js' | asset_url }}"></script>
   </head>
 
   <body class="{% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}">

@@ -15,8 +15,6 @@
         "block-1": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/HeroBanner_HP_desktop_11fcb7d8-e11f-45d5-9eb4-4b22a51b9593.jpg",
-            "mobile_image": "shopify://shop_images/HeroBanner_HP_mobile_b2f5be57-c6f3-4fed-aa21-6255b45a34e6.jpg",
             "content_max_width": 600,
             "mobile_text_position": "place-self-end-start text-start",
             "desktop_text_position": "sm:place-self-end-start sm:text-start",
@@ -125,8 +123,6 @@
             "title": "Zestawy",
             "products": [],
             "bundle_promo_enabled": true,
-            "bundle_image": "shopify://shop_images/Image15_mob.jpg",
-            "bundle_mobile_image": "shopify://shop_images/Image16_mob.jpg",
             "bundle_heading": "Stwórz zestaw i oszczędź do 15%",
             "bundle_body": "",
             "bundle_button": "Stwórz swój zestaw",
@@ -363,8 +359,6 @@
     "monte_spotlight": {
       "type": "monte-spotlight",
       "settings": {
-        "card_1_image": "shopify://shop_images/Image11.jpg",
-        "card_1_mobile_image": "shopify://shop_images/Image11.jpg",
         "card_1_badge": "Bestseller",
         "card_1_badge_background": "#232e71",
         "card_1_badge_color": "#fdfbf9",
@@ -376,8 +370,6 @@
         "card_1_button_background": "#fdfbf9",
         "card_1_button_text_color": "#232e71",
         "card_1_button_hover": "#eee7e0",
-        "card_2_image": "shopify://shop_images/Image10.jpg",
-        "card_2_mobile_image": "shopify://shop_images/Image10.jpg",
         "card_2_badge": "Nowość",
         "card_2_badge_background": "#f8f1e9",
         "card_2_badge_color": "#232e71",

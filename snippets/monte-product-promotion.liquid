@@ -7,7 +7,10 @@
   assign promo_bg = campaign_content.background.value | default: block.settings.monte_promo_bg
   assign promo_color = campaign_content.text_color.value | default: block.settings.monte_promo_color
 -%}
-{%- unless campaign_handle == '__hidden__' -%}
+{%- capture paper_key -%}{%- render 'monte-paper-key', slot: 'product_promo' -%}{%- endcapture -%}
+{%- if paper_key != blank -%}
+  {%- render 'monte-paper-sale', key: paper_key, kind: 'product', placement: campaign_content, block: block -%}
+{%- elsif campaign_handle != '__hidden__' -%}
 {%- if block.settings.monte_promo_enabled != false or campaign_content != blank -%}
 <reveal-items class="mp-promotion" margin="0px" {{ block.shopify_attributes }}>
   <div class="mp-promo" style="--promo-bg:{{ promo_bg }};--promo-color:{{ promo_color }}">
@@ -25,4 +28,4 @@
 </reveal-items>
 {%- endif -%}
 
-{%- endunless -%}
+{%- endif -%}

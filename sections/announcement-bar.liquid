@@ -129,8 +129,12 @@
   }
 </style>
 
+{%- capture paper_key -%}{%- render 'monte-paper-key', slot: 'announcement' -%}{%- endcapture -%}
 {%- if show_bar -%}
   <height-observer variable="announcement-bar">
+    {%- if paper_key != blank -%}
+      {%- render 'monte-paper-sale', key: paper_key, kind: 'announcement', placement: campaign_content -%}
+    {%- else -%}
     <monte-announcement-bar
       class="monte-announcement{% unless announcement_countdown %} monte-announcement--text-only{% endunless %}"
       data-campaign-start="{{ campaign_start | escape }}"
@@ -163,6 +167,7 @@
         <p class="monte-announcement__notice" data-countdown-notice hidden>Enter a valid start date and time in Poland (Europe/Warsaw). Times skipped during the spring clock change are not valid.</p>
       {%- endif -%}
     </monte-announcement-bar>
+    {%- endif -%}
   </height-observer>
 {%- endif -%}
 

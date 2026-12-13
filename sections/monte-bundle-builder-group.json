@@ -13,12 +13,10 @@
       "type": "collection-banner",
       "settings": {
         "design_images": "builder",
-        "image": "shopify://shop_images/Image15.jpg",
-        "mobile_image": "shopify://shop_images/Image15_mob.jpg",
         "desktop_height": 460,
         "mobile_height": 420,
         "heading": "Stwórz swój zestaw",
-        "subheading": "Wybierz dowolne produkty i zyskaj do 15% dodatkowego rabatu. 5% od 350 zł · 10% od 550 zł · 15% od 750 zł.",
+        "subheading": "Wybierz dowolne produkty i zyskaj do 15% dodatkowego rabatu.",
         "badge_text": "",
         "badge_background": "#f8f1e9",
         "badge_color": "#232e71",

@@ -1,0 +1,27 @@
+{%- liquid
+  assign campaign = settings.monte_campaign_preview
+  assign mode = settings.monte_campaign_mode | default: 'follow'
+  if mode == 'follow'
+    assign control = metaobjects.monte_campaign_control.storefront
+    assign campaign = nil
+    if control.enabled.value == true
+      assign campaign = control.campaign.value
+    endif
+  elsif mode != 'preview'
+    assign campaign = nil
+  endif
+
+  if campaign != blank
+    assign key = campaign.system.handle | handleize
+    if key == 'new-year'
+      assign key = 'christmas-and-new-year'
+    endif
+    assign behavior = campaign[slot].value.behavior.value | downcase
+    assign presets = 'halloween,black-friday,christmas-and-new-year,valentines-day,brand-birthday,summer-sale' | split: ','
+    if presets contains key
+      unless behavior == 'standard' or behavior == 'hidden'
+        echo key
+      endunless
+    endif
+  endif
+-%}

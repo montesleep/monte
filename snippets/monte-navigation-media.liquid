@@ -2,6 +2,8 @@
   {{- video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '800x', class: 'monte-menu-media' -}}
 {%- elsif image != blank -%}
   {{- image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '112,224,390,600,880,1200', sizes: sizes, class: 'monte-menu-media', alt: '' -}}
+{%- elsif theme_image != blank -%}
+  <img src="{{ theme_image | asset_url }}" class="monte-menu-media" width="{{ width | default: 880 }}" height="{{ height | default: 960 }}" alt="" loading="lazy">
 {%- else -%}
   {{- placeholder | default: 'image' | placeholder_svg_tag: 'placeholder monte-menu-media monte-media-placeholder' | replace: '<svg', '<svg aria-hidden="true" preserveAspectRatio="xMidYMid slice"' -}}
 {%- endif -%}

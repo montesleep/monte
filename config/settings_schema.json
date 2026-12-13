@@ -1236,5 +1236,287 @@
         "info": "Applies only to this theme. Use on an unpublished theme to prepare a campaign."
       }
     ]
+  },
+  {
+    "name": "Monté · Halloween",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Select the matching Monte Campaign entry. Use Poland time, in YYYY-MM-DD HH:MM format. Both countdowns use the same end time."
+      },
+      {
+        "type": "text",
+        "id": "paper_halloween_start",
+        "label": "Countdown start (Poland)"
+      },
+      {
+        "type": "text",
+        "id": "paper_halloween_end",
+        "label": "Countdown end (Poland)"
+      },
+      {
+        "type": "text",
+        "id": "paper_halloween_announcement",
+        "label": "Announcement heading",
+        "default": "Halloween"
+      },
+      {
+        "type": "text",
+        "id": "paper_halloween_offer",
+        "label": "Offer badge",
+        "default": "RABATY DO −15%"
+      },
+      {
+        "type": "text",
+        "id": "paper_halloween_pdp_title",
+        "label": "Product banner heading",
+        "default": "Halloweenowa wyprzedaż"
+      },
+      {
+        "type": "text",
+        "id": "paper_halloween_pdp_body",
+        "label": "Product banner description",
+        "default": "Oszczędź do 15% na jedwabiu."
+      }
+    ]
+  },
+  {
+    "name": "Monté · Black Friday",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Select the matching Monte Campaign entry. Use Poland time, in YYYY-MM-DD HH:MM format. Both countdowns use the same end time."
+      },
+      {
+        "type": "text",
+        "id": "paper_black_friday_start",
+        "label": "Countdown start (Poland)"
+      },
+      {
+        "type": "text",
+        "id": "paper_black_friday_end",
+        "label": "Countdown end (Poland)"
+      },
+      {
+        "type": "text",
+        "id": "paper_black_friday_announcement",
+        "label": "Announcement heading",
+        "default": "Czarny Piątek"
+      },
+      {
+        "type": "text",
+        "id": "paper_black_friday_offer",
+        "label": "Offer badge",
+        "default": "RABATY DO −30%"
+      },
+      {
+        "type": "text",
+        "id": "paper_black_friday_pdp_title",
+        "label": "Product banner heading",
+        "default": "Czarny Piątek"
+      },
+      {
+        "type": "text",
+        "id": "paper_black_friday_pdp_body",
+        "label": "Product banner description",
+        "default": "Oszczędź do 30% na zestawach."
+      }
+    ]
+  },
+  {
+    "name": "Monté · Christmas and New Year",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Select the matching Monte Campaign entry. Use Poland time, in YYYY-MM-DD HH:MM format. Both countdowns use the same end time."
+      },
+      {
+        "type": "text",
+        "id": "paper_christmas_and_new_year_start",
+        "label": "Countdown start (Poland)"
+      },
+      {
+        "type": "text",
+        "id": "paper_christmas_and_new_year_end",
+        "label": "Countdown end (Poland)"
+      },
+      {
+        "type": "text",
+        "id": "paper_christmas_and_new_year_announcement",
+        "label": "Announcement heading",
+        "default": "Noworoczna Wyprzedaż"
+      },
+      {
+        "type": "text",
+        "id": "paper_christmas_and_new_year_offer",
+        "label": "Offer badge",
+        "default": "RABATY DO −15%"
+      },
+      {
+        "type": "text",
+        "id": "paper_christmas_and_new_year_pdp_title",
+        "label": "Product banner heading",
+        "default": "Noworoczna wyprzedaż"
+      },
+      {
+        "type": "text",
+        "id": "paper_christmas_and_new_year_pdp_body",
+        "label": "Product banner description",
+        "default": "Zacznij rok z rabatami do 15%."
+      }
+    ]
+  },
+  {
+    "name": "Monté · Valentines Day",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Select the matching Monte Campaign entry. Use Poland time, in YYYY-MM-DD HH:MM format. Both countdowns use the same end time."
+      },
+      {
+        "type": "text",
+        "id": "paper_valentines_day_start",
+        "label": "Countdown start (Poland)"
+      },
+      {
+        "type": "text",
+        "id": "paper_valentines_day_end",
+        "label": "Countdown end (Poland)"
+      },
+      {
+        "type": "text",
+        "id": "paper_valentines_day_announcement",
+        "label": "Announcement heading",
+        "default": "Walentynki"
+      },
+      {
+        "type": "text",
+        "id": "paper_valentines_day_offer",
+        "label": "Offer badge",
+        "default": "RABATY DO −15%"
+      },
+      {
+        "type": "text",
+        "id": "paper_valentines_day_pdp_title",
+        "label": "Product banner heading",
+        "default": "Walentynkowa wyprzedaż"
+      },
+      {
+        "type": "text",
+        "id": "paper_valentines_day_pdp_body",
+        "label": "Product banner description",
+        "default": "Podaruj jedwab i oszczędź do 15%."
+      }
+    ]
+  },
+  {
+    "name": "Monté · Brand Birthday",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Select the matching Monte Campaign entry. Use Poland time, in YYYY-MM-DD HH:MM format. Both countdowns use the same end time."
+      },
+      {
+        "type": "text",
+        "id": "paper_brand_birthday_start",
+        "label": "Countdown start (Poland)"
+      },
+      {
+        "type": "text",
+        "id": "paper_brand_birthday_end",
+        "label": "Countdown end (Poland)"
+      },
+      {
+        "type": "text",
+        "id": "paper_brand_birthday_announcement",
+        "label": "Announcement heading",
+        "default": "Nasze Urodziny"
+      },
+      {
+        "type": "text",
+        "id": "paper_brand_birthday_offer",
+        "label": "Offer badge",
+        "default": "RABATY DO −28%"
+      },
+      {
+        "type": "text",
+        "id": "paper_brand_birthday_pdp_title",
+        "label": "Product banner heading",
+        "default": "Urodzinowa wyprzedaż"
+      },
+      {
+        "type": "text",
+        "id": "paper_brand_birthday_pdp_body",
+        "label": "Product banner description",
+        "default": "Świętuj z nami i oszczędź do 28%."
+      },
+      {
+        "type": "textarea",
+        "id": "paper_birthday_home_heading",
+        "label": "Home hero heading",
+        "default": "Nasze pierwsze urodziny"
+      },
+      {
+        "type": "textarea",
+        "id": "paper_birthday_home_body",
+        "label": "Home hero description",
+        "default": "Świętuj z nami i oszczędź do 28%."
+      },
+      {
+        "type": "textarea",
+        "id": "paper_birthday_collection_heading",
+        "label": "Collection hero heading",
+        "default": "Cała kolekcja Monté"
+      },
+      {
+        "type": "textarea",
+        "id": "paper_birthday_collection_body",
+        "label": "Collection hero description",
+        "default": "Maski, poszewki i scrunchies.\nŚwiętuj z nami i oszczędź do 28%."
+      }
+    ]
+  },
+  {
+    "name": "Monté · Summer Sale",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Select the matching Monte Campaign entry. Use Poland time, in YYYY-MM-DD HH:MM format. Both countdowns use the same end time."
+      },
+      {
+        "type": "text",
+        "id": "paper_summer_sale_start",
+        "label": "Countdown start (Poland)"
+      },
+      {
+        "type": "text",
+        "id": "paper_summer_sale_end",
+        "label": "Countdown end (Poland)"
+      },
+      {
+        "type": "text",
+        "id": "paper_summer_sale_announcement",
+        "label": "Announcement heading",
+        "default": "Letnia Wyprzedaż"
+      },
+      {
+        "type": "text",
+        "id": "paper_summer_sale_offer",
+        "label": "Offer badge",
+        "default": "RABATY DO −30%"
+      },
+      {
+        "type": "text",
+        "id": "paper_summer_sale_pdp_title",
+        "label": "Product banner heading",
+        "default": "Letnia wyprzedaż"
+      },
+      {
+        "type": "text",
+        "id": "paper_summer_sale_pdp_body",
+        "label": "Product banner description",
+        "default": "Ciesz się latem i oszczędź do 30%."
+      }
+    ]
   }
 ]

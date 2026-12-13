@@ -1,0 +1,159 @@
+.paper-sale, .paper-birthday-art {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+}
+.paper-sale {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--paper-sale-text);
+  background: var(--paper-sale-bg);
+}
+.paper-sale__texture, .paper-sale__art, .paper-sale__product-art {
+  position: absolute;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+.paper-sale__texture {
+  inset: 0;
+  background-image: var(--paper-sale-texture);
+  background-position: 50% 56%;
+  background-size: cover;
+  opacity: var(--paper-sale-opacity);
+  mix-blend-mode: luminosity;
+}
+.paper-sale--summer-sale .paper-sale__texture { mix-blend-mode: normal; }
+.paper-sale__art { bottom: 0; width: 144px; height: 48px; background-size: contain; background-position: center; }
+.paper-sale__art--left { left: 0; background-image: var(--paper-sale-art-left); }
+.paper-sale__art--right { right: 0; background-image: var(--paper-sale-art-right); }
+.paper-sale__bar-content, .paper-sale__product-content { position: relative; z-index: 1; }
+.paper-sale__bar-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 60px;
+  padding: 5px 12px;
+}
+.paper-sale__offer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 8px; }
+.paper-sale a.paper-sale__offer-row:hover .paper-sale__bar-title { text-decoration: underline; }
+.paper-sale__bar-title { font: 500 16px/1.125 var(--heading-font-family); }
+.paper-sale__desktop-title { display: none; }
+.paper-sale__badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--paper-sale-badge-color);
+  background: var(--paper-sale-badge);
+  font: 500 10px/1.2 "PP Neue Montreal Mono", monospace;
+  text-transform: uppercase;
+}
+.paper-sale__time { display: flex; align-items: center; gap: 14px; color: var(--paper-sale-copy); }
+.paper-sale__time[hidden] { display: none; }
+.paper-sale__timer { display: flex; align-items: center; gap: 4px; white-space: nowrap; font: 500 14px/1 "PP Neue Montreal Mono", monospace; font-variant-numeric: tabular-nums; }
+.paper-sale__timer-label { font: 600 10px/1.2 var(--text-font-family); text-transform: uppercase; white-space: nowrap; }
+.paper-sale__timer i { font-style: normal; opacity: .8; }
+.paper-sale__unit {
+  box-sizing: border-box;
+  min-width: 35px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 4px 3px;
+  border-radius: 4px;
+  color: var(--paper-sale-text);
+  background: rgb(255 255 255 / .15);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .15);
+}
+.paper-sale__unit small { font-size: 9px; }
+.paper-sale--summer-sale .paper-sale__unit { background: rgb(255 255 255 / .56); }
+.paper-sale--announcement .paper-sale__timer-label { display: none; }
+.paper-sale--product {
+  display: block;
+  min-height: 132px;
+  border-radius: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.paper-sale__product-content { display: grid; align-content: start; gap: 4px; }
+.paper-sale__product-title { font: 500 20px/1.2 var(--heading-font-family); }
+.paper-sale__product-body { margin: 0; color: var(--paper-sale-copy); font: 400 14px/1.4 var(--text-font-family); }
+.paper-sale--product .paper-sale__time { margin-top: 12px; }
+.paper-sale__product-art {
+  right: 0;
+  top: var(--paper-sale-art-mobile-top);
+  width: var(--paper-sale-art-mobile-w);
+  height: var(--paper-sale-art-mobile-h);
+  background-image: var(--paper-sale-art-mobile);
+  background-size: var(--paper-sale-art-mobile-size);
+  background-position: var(--paper-sale-art-mobile-pos);
+}
+.paper-sale--summer-sale .paper-sale__product-title, .paper-sale--summer-sale .paper-sale__product-body { text-shadow: 0 1px 6px rgb(255 255 255 / .6); }
+.paper-birthday-art, .monte-hero .content-over-media > .paper-birthday-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  grid-area: auto;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 29% 42%, #5060b5, #364696 35%, #232e71 72%, #192151);
+}
+.paper-birthday-art--collection { background: radial-gradient(circle at 58% 17%, #4d5ab0, #384795 38%, #232e71 72%, #192151); }
+.paper-birthday-art span { position: absolute; background-repeat: no-repeat; background-position: center; background-size: contain; }
+.paper-birthday-art__star { width: 66.2%; height: 243px; left: -10.6%; top: 22px; background-image: var(--paper-birthday-star); }
+.paper-birthday-art__number { width: 57.2%; height: 263px; right: -4.6%; top: 42px; background-image: var(--paper-birthday-number); }
+.paper-birthday-art--collection .paper-birthday-art__star { width: 57.8%; height: 212px; left: -8.45%; top: -22px; }
+.paper-birthday-art--collection .paper-birthday-art__number { width: 56.4%; height: 218px; right: -1.9%; top: -12px; }
+.paper-birthday .content-over-media:has(> .paper-birthday-art)::before,
+.monte-collection-hero__frame:has(> .paper-birthday-art) .monte-collection-hero__overlay { display: none; }
+.paper-birthday .monte-hero__position.text-center .monte-hero__rating { justify-content: center; }
+@media (max-width: 374px) {
+  .paper-sale__art { width: 112px; }
+  .paper-sale__time { gap: 8px; }
+  .paper-sale__timer { gap: 3px; }
+  .paper-sale__unit { min-width: 31px; }
+}
+@media (min-width: 700px) {
+  .paper-sale__bar-content { flex-direction: row; gap: 16px; min-height: 44px; }
+  .paper-sale__offer-row { column-gap: 12px; }
+  .paper-sale__bar-title { font-size: 20px; }
+  .paper-sale__desktop-title { display: inline; }
+  .paper-sale__mobile-title { display: none; }
+  .paper-sale__badge { padding: 3px 8px; font-size: 12px; }
+  .paper-sale--announcement .paper-sale__timer-label { display: inline; }
+  .paper-sale__unit { min-width: 36px; min-height: 22px; padding-block: 4px 3px; }
+  .paper-sale--product { min-height: 148px; padding: 20px; }
+  .paper-sale__product-title { font-size: 28px; }
+  .paper-sale__product-body { font-size: 16px; }
+  .paper-sale--product .paper-sale__time { margin-top: 16px; }
+  .paper-sale__product-art {
+    top: var(--paper-sale-art-desktop-top);
+    width: var(--paper-sale-art-desktop-w);
+    height: var(--paper-sale-art-desktop-h);
+    background-image: var(--paper-sale-art-product);
+    background-size: var(--paper-sale-art-desktop-size);
+    background-position: var(--paper-sale-art-desktop-pos);
+  }
+  .paper-birthday-art__star { width: 42.8%; height: 610px; left: -10.8%; top: 10px; }
+  .paper-birthday-art__number { width: 35.6%; height: 676px; right: -7.8%; top: -34px; }
+  .paper-birthday-art--collection { background: radial-gradient(circle at 70% 39%, #4d5ab0, #384795 38%, #232e71 72%, #192151); }
+  .paper-birthday-art--collection .paper-birthday-art__star { width: 24.7%; height: 352px; left: 55.4%; top: 51px; }
+  .paper-birthday-art--collection .paper-birthday-art__number { width: 28.6%; height: 488px; right: -2.2%; top: -14px; }
+}
+@media (max-width: 699px) {
+  .paper-birthday .monte-hero__position { padding-bottom: 0; }
+  .paper-birthday .monte-hero__content { gap: 12px; }
+  .paper-birthday .monte-hero__heading { font-size: clamp(32px, 10.66vw, 40px); }
+  .paper-birthday .monte-hero__messaging { gap: 12px; }
+}
+
+@media (min-width: 700px) {
+  [data-paper-page-hero] .monte-collection-hero__frame--gradient .monte-collection-hero__media::after { display: block; }
+}

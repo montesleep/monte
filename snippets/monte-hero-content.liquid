@@ -9,7 +9,14 @@
   assign hero_button_text = campaign_content.button_label.value | default: block.settings.button_text
   assign hero_button_link = campaign_content.link.value | default: block.settings.button_link
 -%}
-{%- assign hero_heading = campaign_content.heading.value | default: hero_heading -%}
+{%- liquid
+  if birthday
+    assign hero_heading = settings.paper_birthday_home_heading | default: 'Nasze pierwsze urodziny'
+    assign hero_subheading = campaign_content.body.value | default: settings.paper_birthday_home_body | default: 'Świętuj z nami i oszczędź do 28%.'
+    assign hero_mobile_subheading = campaign_content.mobile_body.value
+  endif
+  assign hero_heading = campaign_content.heading.value | default: hero_heading
+-%}
 {%- if campaign_content.body.value != blank and campaign_content.mobile_body.value == blank -%}{%- assign hero_mobile_subheading = '' -%}{%- endif -%}
 <div class="monte-hero__content" style="--hero-button-hover: {{ block.settings.hero_button_hover | default: '#eee7e0' }};">
   {%- if block.settings.hero_show_rating -%}

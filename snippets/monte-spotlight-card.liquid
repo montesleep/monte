@@ -65,6 +65,14 @@
   endif
 -%}
 {%- if campaign_content.button_label.value != blank -%}{%- assign button_label = campaign_content.button_label.value | escape -%}{%- endif -%}
+{%- liquid
+  if request.page_type == 'index'
+    assign theme_image = 'monte-paper-sleep-mask.jpg'
+    if number == 2
+      assign theme_image = 'monte-paper-pillowcase.jpg'
+    endif
+  endif
+-%}
 {%- unless campaign_handle == '__hidden__' -%}
 {%- capture card_style -%}
   {%- assign key = prefix | append: 'text_color' -%}--spotlight-text: {{ campaign_content.text_color.value | default: section.settings[key] }};
@@ -78,14 +86,14 @@
       {%- if desktop_video != blank -%}
         {%- render 'media', media: desktop_video, autoplay: true, loop: true, show_play_button: true, sizes: '(min-width: 700px) 50vw, 100vw' -%}
       {%- else -%}
-        {%- render 'monte-navigation-media', image: desktop_image, placeholder: 'lifestyle-1', sizes: '(min-width: 700px) 50vw, 100vw' -%}
+        {%- render 'monte-navigation-media', image: desktop_image, theme_image: theme_image, placeholder: 'lifestyle-1', sizes: '(min-width: 700px) 50vw, 100vw' -%}
       {%- endif -%}
     </div>
     <div class="monte-spotlight__media-mobile">
       {%- if mobile_video != blank -%}
         {%- render 'media', media: mobile_video, autoplay: true, loop: true, show_play_button: true, sizes: '100vw' -%}
       {%- else -%}
-        {%- render 'monte-navigation-media', image: mobile_image, placeholder: 'lifestyle-1', sizes: '100vw' -%}
+        {%- render 'monte-navigation-media', image: mobile_image, theme_image: theme_image, placeholder: 'lifestyle-1', sizes: '100vw' -%}
       {%- endif -%}
     </div>
   </div>

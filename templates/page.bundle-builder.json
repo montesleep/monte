@@ -13,9 +13,9 @@
       "type": "collection-banner",
       "settings": {
         "design_images": "builder",
-        "heading": "Połącz produkty, oszczędź więcej",
-        "subheading": "Wybierz dowolne produkty Monté i otrzymaj do 15% dodatkowego rabatu na cały zestaw.",
-        "badge_text": "STWÓRZ SWÓJ ZESTAW",
+        "heading": "Stwórz swój zestaw",
+        "subheading": "Wybierz dowolne produkty i zyskaj do 15% dodatkowego rabatu.",
+        "badge_text": "",
         "show_rating": false
       }
     },

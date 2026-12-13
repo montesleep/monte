@@ -1,0 +1,11 @@
+{%- if end != blank or preview -%}
+  <div class="paper-sale__time" data-paper-timer data-start="{{ start | escape }}" data-end="{{ end | escape }}"{% if preview %} data-preview{% endif %} hidden>
+    <span class="paper-sale__timer-label">Koniec za:</span>
+    <span class="paper-sale__timer" role="timer" aria-label="Czas do końca promocji" aria-live="off">
+      <span class="paper-sale__unit"><span data-unit="days">00</span><small>d</small></span><i aria-hidden="true">:</i>
+      <span class="paper-sale__unit"><span data-unit="hours">00</span><small>g</small></span><i aria-hidden="true">:</i>
+      <span class="paper-sale__unit"><span data-unit="minutes">00</span><small>m</small></span><i aria-hidden="true">:</i>
+      <span class="paper-sale__unit"><span data-unit="seconds">00</span><small>s</small></span>
+    </span>
+  </div>
+{%- endif -%}

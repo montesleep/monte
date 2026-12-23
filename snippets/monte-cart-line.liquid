@@ -26,8 +26,12 @@
         <span>{{ group_quantity }}</span>
         <button type="button" data-cart-quantity="{{ group_quantity | plus: increment }}" data-focus-key="plus-{{ line_item.key }}" aria-label="{{ 'product.quantity.increase_quantity' | t | escape }}" {% if next_quantity > maximum %}disabled{% endif %}>{%- render 'monte-cart-icon', icon: 'plus' -%}</button>
       </div>
-      {%- render 'monte-cart-price', price: group_price, compare_price: group_compare -%}
+      {%- capture offer_price -%}{%- render 'monte-cart-gratis', cart: cart, line_item: line_item, quantity: group_quantity, grouped: true -%}{%- endcapture -%}
+      {%- if offer_price != blank -%}{{ offer_price }}{%- else -%}
+        {%- render 'monte-cart-price', price: group_price, compare_price: group_compare -%}
+      {%- endif -%}
     </div>
+    {%- if offer_price == blank -%}
     {%- assign discount_titles = group_discounts | map: 'discount_application' | map: 'title' | uniq -%}
     {%- for discount_title in discount_titles -%}
       {%- liquid
@@ -40,5 +44,6 @@
       -%}
       {%- if discount_amount > 0 -%}<p class="monte-cart-variant monte-cart-line-discount">{{ discount_title | escape }} <span class="monte-cart-discount-amount">(−{{ discount_amount | money_without_trailing_zeros }})</span></p>{%- endif -%}
     {%- endfor -%}
+    {%- endif -%}
   </div>
 </article>

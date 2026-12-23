@@ -40,7 +40,11 @@ Supported variables
         <p class="bold">{{ line_item.product.title | default: line_item.title }}</p>
       {%- endif -%}
 
-      {%- render 'price-list', line_item: line_item -%}
+      {%- if offer_price != blank -%}
+        <span class="sm:hidden">{{ offer_price }}</span>
+      {%- else -%}
+        {%- render 'price-list', line_item: line_item -%}
+      {%- endif -%}
     </div>
 
     {%- unless line_item.product.has_only_default_variant or line_item.gift_card -%}
@@ -87,7 +91,7 @@ Supported variables
       {%- endif -%}
     </div>
 
-    {%- if line_item.line_level_discount_allocations != blank -%}
+    {%- if offer_price == blank and line_item.line_level_discount_allocations != blank -%}
       <ul class="contents" role="list">
         {%- for discount_allocation in line_item.line_level_discount_allocations -%}
           <li class="badge">

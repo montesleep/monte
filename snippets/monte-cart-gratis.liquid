@@ -1,0 +1,94 @@
+{%- comment -%}
+  Every Possible Discount prorates the value of 3+1 across the qualifying
+  lines. Present whole gifts only if Shopify confirms the exact group total.
+  The private fourth-slot flag determines presentation priority only.
+  Return nothing for ordinary pricing, additional discounts or unknown tiers.
+{%- endcomment -%}
+{%- liquid
+  assign marker = line_item.properties._bundle | append: ''
+  if marker == 'true' or marker == 'poszewki' or marker == 'scrunchies'
+    assign unit = line_item.original_price
+    assign units = 0
+    assign total = 0
+    assign preferred = 0
+    assign confirmed = false
+    assign valid = true
+    for entry in cart.items
+      assign code = entry.properties._bundle | append: ''
+      if code != marker
+        continue
+      endif
+      if entry.original_price != unit or entry.properties._monte_bundle_builder != blank or entry.selling_plan_allocation
+        assign valid = false
+        break
+      endif
+      assign units = units | plus: entry.quantity
+      assign total = total | plus: entry.final_line_price
+      if entry.properties._monte_fourth == '1'
+        assign preferred = preferred | plus: entry.quantity
+      endif
+      for allocation in entry.line_level_discount_allocations
+        assign title = allocation.discount_application.title | upcase
+        if title contains 'GRATIS'
+          assign confirmed = true
+        elsif allocation.amount > 0
+          assign valid = false
+        endif
+      endfor
+    endfor
+    assign gifts = units | divided_by: 4
+    assign pair_count = units | modulo: 4 | divided_by: 2 | times: 2
+    assign pair_saving = unit | times: pair_count | divided_by: 10
+    assign expected = units | minus: gifts | times: unit | minus: pair_saving
+    if valid and confirmed and units >= 4 and units <= 20 and expected == total and unit > 0
+      assign normal_offset = preferred
+      assign fourth_offset = 0
+      assign free_here = 0
+      assign pair_here = 0
+      assign pair_end = gifts | plus: pair_count
+      assign props = line_item.properties | json
+      for entry in cart.items
+        assign code = entry.properties._bundle | append: ''
+        if code != marker
+          continue
+        endif
+        if entry.properties._monte_fourth == '1'
+          assign start_at = fourth_offset
+          assign fourth_offset = fourth_offset | plus: entry.quantity
+        else
+          assign start_at = normal_offset
+          assign normal_offset = normal_offset | plus: entry.quantity
+        endif
+        if grouped
+          assign other_props = entry.properties | json
+          if entry.variant_id != line_item.variant_id or other_props != props
+            continue
+          endif
+        elsif entry.key != line_item.key
+          continue
+        endif
+        assign free_units = gifts | minus: start_at | at_least: 0 | at_most: entry.quantity
+        assign free_here = free_here | plus: free_units
+        assign paired = pair_end | minus: start_at | at_least: 0 | at_most: entry.quantity | minus: free_units
+        assign pair_here = pair_here | plus: paired
+      endfor
+      assign line_saving = unit | times: pair_here | divided_by: 10
+      assign payable = quantity | minus: free_here | times: unit | minus: line_saving
+      assign original = quantity | times: unit
+    endif
+  endif
+-%}
+{%- if payable != nil -%}
+  <span class="monte-cart-gratis-price" style="display:inline-flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 8px">
+    {%- if payable > 0 -%}
+      {%- if grouped -%}
+        {%- render 'monte-cart-price', price: payable, compare_price: original -%}
+      {%- else -%}
+        <strong>{{ payable | money_without_trailing_zeros }}</strong>
+      {%- endif -%}
+    {%- endif -%}
+    {%- if free_here > 0 -%}
+      <strong style="color:#197346;white-space:nowrap">{% if quantity > 1 %}{{ free_here }} × {% endif %}GRATIS</strong>
+    {%- endif -%}
+  </span>
+{%- endif -%}

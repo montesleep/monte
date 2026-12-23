@@ -94,8 +94,7 @@
           <span aria-hidden="true">+</span>
           </button>
           </span>
-          <strong data-slot-title hidden>
-          </strong>
+          <strong data-slot-title hidden><span data-slot-label></span>{% if quantity == 4 and i == 3 %}<span class="mp-slot-gratis">GRATIS</span>{% endif %}</strong>
           <button type="button" class="mp-small-primary" data-pick-slot="{{ i }}">{{ options.choose_color_label | default: 'Wybierz kolor maski' | escape }}</button>
           <button type="button" class="mp-slot-remove" data-remove-slot="{{ i }}" aria-label="Usuń produkt {{ i | plus: 1 }}" hidden>{% render 'icon', icon: 'close', width: 12 %}</button>
           </div>

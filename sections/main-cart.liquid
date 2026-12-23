@@ -51,7 +51,8 @@
                   %}
 
                   <tr>
-                    <td>{%- render 'line-item', line_item: line_item -%}</td>
+                    {%- capture offer_price -%}{%- render 'monte-cart-gratis', cart: cart, line_item: line_item, quantity: line_item.quantity -%}{%- endcapture -%}
+                    <td>{%- render 'line-item', line_item: line_item, offer_price: offer_price -%}</td>
 
                     <td class="hidden align-center text-center text-subdued sm:table-cell">
                       <line-item-quantity class="v-stack justify-center gap-2">
@@ -65,7 +66,7 @@
                       </line-item-quantity>
                     </td>
 
-                    <td class="hidden align-center text-subdued text-end sm:table-cell">{{ line_item.final_line_price | money }}</td>
+                    <td class="hidden align-center text-subdued text-end sm:table-cell">{% if offer_price != blank %}{{ offer_price }}{% else %}{{ line_item.final_line_price | money }}{% endif %}</td>
                   </tr>
                 {%- endfor -%}
               </tbody>

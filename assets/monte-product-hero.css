@@ -261,3 +261,9 @@
   clip-path:polygon(100% 0,100% 100%,0 100%);
 }
 .mp-bundle-choice[data-choice="4"] .mp-bundle-ribbon::after { transform:scaleX(-1); }
+
+.mp-bundle-slot .mp-slot-gratis {
+  display:inline-block; margin-inline-start:6px; padding:3px 7px;
+  color:#fff; background:#197346; border-radius:99px; vertical-align:middle;
+  font-size:10px; font-weight:600; line-height:1.2; white-space:nowrap;
+}

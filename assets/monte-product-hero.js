@@ -363,7 +363,8 @@ class MonteProductBundle extends HTMLElement {
         const row = panel.querySelector(`[data-slot="${i}"]`), img = row.querySelector('img');
         img.hidden = !item; if (item) { img.src = item.image; img.alt = item.title; }
         row.querySelector('[data-slot-plus]').hidden = Boolean(item);
-        const title = row.querySelector('[data-slot-title]'); title.hidden = !item; title.textContent = item ? [item.title, item.color].filter(Boolean).join(' · ') : '';
+        const title = row.querySelector('[data-slot-title]'); title.hidden = !item;
+        (title.querySelector('[data-slot-label]') || title).textContent = item ? [item.title, item.color].filter(Boolean).join(' · ') : '';
         row.querySelector('[data-pick-slot]').hidden = Boolean(item);
         row.querySelectorAll('[data-pick-slot], [data-pick-slot-icon]').forEach(button => {
           button.disabled = !this.data.products.some(product => product.available);
@@ -402,7 +403,16 @@ class MonteProductBundle extends HTMLElement {
         if (!lines.has(item.id)) lines.set(item.id, { id: item.id, quantity: 0, ...(marker ? { properties: { _bundle: marker } } : {}) });
         lines.get(item.id).quantity++;
       }
+      // Keep the selected fourth unit identifiable, including repeated colours.
       const items = Array.from(lines.values());
+      if (marker && chosen.length === 4) {
+        const fourth = lines.get(chosen[3].id);
+        if (fourth.quantity === 1) fourth.properties._monte_fourth = '1';
+        else {
+          fourth.quantity--;
+          items.push({ id: fourth.id, quantity: 1, properties: { _bundle: marker, _monte_fourth: '1' } });
+        }
+      }
       const response = await fetch(`${Shopify.routes.root}cart/add.js`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items, sections: [...new Set(sections)], sections_url: location.pathname }) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.description || 'Nie udało się dodać produktu. Spróbuj ponownie.');

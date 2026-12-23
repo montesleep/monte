@@ -52,8 +52,8 @@
             "row1_title": "1 Scrunchie",
             "single_size": "11 cm",
             "row2_title": "2 Scrunchies",
-            "four_title": "4 Scrunchies",
-            "four_badge": "3 + 1 GRATIS",
+            "four_title": "Kup 3, 1 gratis",
+            "four_badge": "KORZYSTNIEJSZY",
             "four_footer": "",
             "row2_discount": 10,
             "row2_footer": "",
@@ -62,7 +62,7 @@
             "choose_color_label": "Wybierz kolor scrunchie",
             "limited_label": "Limitowany kolor",
             "savings_label": "Oszczędzasz",
-            "monte_bundle_badge": "KORZYSTNIEJSZY",
+            "monte_bundle_badge": "POPULARNY",
             "row1_footer": ""
           }
         },

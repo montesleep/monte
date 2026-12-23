@@ -53,8 +53,8 @@
             "row1_title": "1 Poszewka",
             "row1_footer": "+ Darmowa dostawa",
             "row2_title": "2 Poszewki",
-            "four_title": "4 Poszewki",
-            "four_badge": "3 + 1 GRATIS",
+            "four_title": "Kup 3, 1 gratis",
+            "four_badge": "KORZYSTNIEJSZY",
             "four_footer": "+ Darmowa dostawa",
             "row2_discount": 10,
             "row2_footer": "+ Darmowa dostawa",
@@ -63,7 +63,7 @@
             "choose_color_label": "Wybierz kolor poszewki",
             "limited_label": "Limitowany kolor",
             "savings_label": "Oszczędzasz",
-            "monte_bundle_badge": "KORZYSTNIEJSZY"
+            "monte_bundle_badge": "POPULARNY"
           }
         },
         "monte_trust": {

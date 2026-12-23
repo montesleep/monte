@@ -72,11 +72,11 @@
               continue
             endif
             assign choice_title = options.four_title
-            assign badge = options.four_badge | default: '3 + 1 GRATIS'
+            assign badge = options.four_badge | default: 'KORZYSTNIEJSZY'
             assign footer = options.four_footer
           else
             assign choice_title = options.row2_title | default: '2 Maski'
-            assign badge = options.monte_bundle_badge | default: 'KORZYSTNIEJSZY'
+            assign badge = options.monte_bundle_badge | default: 'POPULARNY'
             assign footer = options.row2_footer
           endif
           assign last_index = quantity | minus: 1

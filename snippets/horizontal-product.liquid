@@ -50,6 +50,7 @@ Supported variables
             {%- capture product_form_id -%}complementary-product-{{ unique_id }}{%- endcapture -%}
 
             {%- form 'product', product, id: product_form_id, is: 'product-form' -%}
+              {% render 'monte-quantity-offer', product: product %}
               <input type="hidden" name="quantity" value="1">
               <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
               {%- render 'button', content: button_content, type: 'submit', size: 'sm', subdued: true -%}

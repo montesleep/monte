@@ -258,7 +258,9 @@ class MonteCartDrawer extends CartDrawer {
       document.documentElement.dispatchEvent(new CustomEvent('cart:prepare-bundled-sections', { bubbles: true, detail: { sections } }));
       let cart;
       if (action.type === 'add') {
-        const id = Number(new FormData(action.form).get('id'));
+        const formData = new FormData(action.form);
+        const id = Number(formData.get('id'));
+        const marker = formData.get('properties[_bundle]');
         const current = await this.request(`${root}cart.js`);
         // Preserve the existing PDP bundle marker when adding the same variant again.
         const target = current.items.find(item => item.variant_id === id && !item.selling_plan_allocation && Object.keys(item.properties || {}).every(key => key === '_bundle'));
@@ -271,7 +273,7 @@ class MonteCartDrawer extends CartDrawer {
         if (quantity > maximum || existingQuantity + quantity > maximum) throw new Error(this.dataset.limit);
         const added = await this.request(`${root}cart/add.js`, {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-          body: JSON.stringify({ items: [{ id, quantity, ...(target ? { properties: target.properties } : {}) }], sections: [...new Set(sections)], sections_url: location.pathname })
+          body: JSON.stringify({ items: [{ id, quantity, ...(marker ? { properties: { _bundle: marker } } : target ? { properties: target.properties } : {}) }], sections: [...new Set(sections)], sections_url: location.pathname })
         });
         cart = await this.request(`${root}cart.js`);
         cart.sections = added.sections;

@@ -51,6 +51,9 @@
           "settings": {
             "row1_title": "1 Maska",
             "row2_title": "2 Maski",
+            "four_title": "4 Maski",
+            "four_badge": "3 + 1 GRATIS",
+            "four_footer": "+ Darmowa dostawa",
             "row2_discount": 10,
             "row2_footer": "+ Darmowa dostawa",
             "popup_title": "Wybierz produkt",

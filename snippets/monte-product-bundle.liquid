@@ -63,12 +63,30 @@
     <p class="mp-label"><strong>Zestaw:</strong> <span data-selected-label>{{ options.row1_title | default: '1 Maska' | escape }}</span></p>
     <div class="mp-bundle-choice" data-choice="1" data-selected="true"><label class="mp-choice-header"><input type="radio" name="Bundle-{{ section.id }}" value="1" checked><span class="mp-choice-copy"><strong data-option-title>{{ options.row1_title | default: '1 Maska' | escape }}</strong><span class="mp-choice-savings" data-single-saving {% unless variant.compare_at_price > variant.price %}hidden{% endunless %}>{{ options.savings_label | default: 'Oszczędzasz' | escape }} {{ variant.compare_at_price | minus: variant.price | money_without_trailing_zeros }}</span></span><span class="mp-choice-price"><strong data-single-price>{{ variant.price | money_without_trailing_zeros }}</strong><s data-single-compare {% unless variant.compare_at_price > variant.price %}hidden{% endunless %}>{{ variant.compare_at_price | money_without_trailing_zeros }}</s></span></label>{%- if options.row1_footer != blank -%}<p class="mp-bundle-footer">{{ options.row1_footer | escape }}</p>{%- endif -%}</div>
     {%- if show_pair -%}
-      <div class="mp-bundle-choice" data-choice="2" data-selected="false">
-        <span class="mp-bundle-ribbon"><img src="{{ 'monte-bundle-ribbon-left.svg' | asset_url }}" width="12" height="12" alt=""><span>{{ options.monte_bundle_badge | default: 'KORZYSTNIEJSZY' | escape }}</span><img src="{{ 'monte-bundle-ribbon-right.svg' | asset_url }}" width="12" height="12" alt=""></span>
-        <label class="mp-choice-header mp-choice-header--pair"><input type="radio" name="Bundle-{{ section.id }}" value="2"><span class="mp-choice-copy"><strong data-option-title>{{ options.row2_title | default: '2 Maski' | escape }}</strong><span class="mp-choice-savings" data-pair-saving></span></span><span class="mp-choice-price"><strong data-pair-price></strong><s data-pair-compare></s></span></label>
+      {%- for quantity in (2..4) -%}
+        {%- liquid
+          if quantity == 3
+            continue
+          elsif quantity == 4
+            if options.four_title == blank
+              continue
+            endif
+            assign choice_title = options.four_title
+            assign badge = options.four_badge | default: '3 + 1 GRATIS'
+            assign footer = options.four_footer
+          else
+            assign choice_title = options.row2_title | default: '2 Maski'
+            assign badge = options.monte_bundle_badge | default: 'KORZYSTNIEJSZY'
+            assign footer = options.row2_footer
+          endif
+          assign last_index = quantity | minus: 1
+        -%}
+      <div class="mp-bundle-choice" data-choice="{{ quantity }}" data-selected="false">
+        <span class="mp-bundle-ribbon"><img src="{{ 'monte-bundle-ribbon-left.svg' | asset_url }}" width="12" height="12" alt=""><span>{{ badge | escape }}</span><img src="{{ 'monte-bundle-ribbon-right.svg' | asset_url }}" width="12" height="12" alt=""></span>
+        <label class="mp-choice-header mp-choice-header--pair"><input type="radio" name="Bundle-{{ section.id }}" value="{{ quantity }}"><span class="mp-choice-copy"><strong data-option-title>{{ choice_title | escape }}</strong><span class="mp-choice-savings" data-deal-saving></span></span><span class="mp-choice-price"><strong data-deal-price></strong><s data-deal-compare></s></span></label>
         <div class="mp-bundle-slots" hidden>
           <div class="mp-bundle-slots-content">
-          {%- for i in (0..1) -%}
+          {%- for i in (0..last_index) -%}
           <div class="mp-bundle-slot" data-slot="{{ i }}">
           <span class="mp-slot-picture">
           <img alt="" width="40" height="40" hidden>
@@ -84,8 +102,9 @@
           {%- endfor -%}
         </div>
           </div>
-        {%- if options.row2_footer != blank -%}<p class="mp-bundle-footer">{{ options.row2_footer | escape }}</p>{%- endif -%}
+        {%- if footer != blank -%}<p class="mp-bundle-footer">{{ footer | escape }}</p>{%- endif -%}
       </div>
+      {%- endfor -%}
     {%- endif -%}
   </div>
   <button type="button" class="mp-atc" data-bundle-atc {% unless variant.available %}disabled{% endunless %}><span data-atc-label>{{ 'product.general.add_to_cart_button' | t }}</span><span class="mp-basket"><img src="{{ 'monte-pdp-basket.svg' | asset_url }}" width="22.0333" height="22.3868" alt=""></span></button>

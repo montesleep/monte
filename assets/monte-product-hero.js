@@ -102,7 +102,7 @@ class MonteProductHero extends HTMLElement {
         button.disabled = bundle.button.disabled;
         button.setAttribute('aria-busy', String(Boolean(bundle.busy)));
         sticky.querySelector('[data-sticky-label]').textContent = bundle.querySelector('[data-atc-label]').textContent;
-        sticky.classList.toggle('mp-sticky--choose-color', bundle.count === 2 && bundle.slots.some(item => !item));
+        sticky.classList.toggle('mp-sticky--choose-color', bundle.count > 1 && bundle.slots.some(item => !item));
         sticky.querySelector('[data-sticky-price]').textContent = money(price);
         const crossed = sticky.querySelector('[data-sticky-compare]');
         const discount = sticky.querySelector('[data-sticky-discount]');
@@ -110,7 +110,7 @@ class MonteProductHero extends HTMLElement {
         crossed.hidden = discount.hidden = !onSale;
         crossed.textContent = money(compare);
         discount.textContent = onSale ? `−${Math.round((compare - price) * 100 / compare)}%` : '';
-        const selected = bundle.count === 2 ? bundle.slots.filter(Boolean) : [bundle.current];
+        const selected = bundle.count > 1 ? bundle.slots.filter(Boolean) : [bundle.current];
         const color = sticky.querySelector('.mp-sticky-color');
         if (color) color.textContent = `Kolor: ${selected.map(item => item.color).filter(Boolean).join(' + ')}`;
         const image = sticky.querySelector('.mp-sticky-image');
@@ -238,19 +238,30 @@ class MonteProductBundle extends HTMLElement {
   connectedCallback() {
     this.abort = new AbortController(); const signal = this.abort.signal;
     this.data = JSON.parse(this.querySelector('[data-bundle-data]').textContent);
-    this.current = this.data.current; this.slots = [{ ...this.current }, null]; this.count = 1; this.activeSlot = 1; this.slotsExpanded = undefined;
+    this.current = this.data.current; this.count = 1; this.activeSlot = 1;
+    this.choices = new Map();
+    for (const row of this.querySelectorAll('[data-choice]')) {
+      const quantity = Number(row.dataset.choice);
+      const items = Array(quantity).fill(null);
+      items[0] = { ...this.current };
+      this.choices.set(quantity, { items, row, panel: row.querySelector('.mp-bundle-slots') });
+    }
+    this.slots = this.choices.get(1).items;
     this.drawer = document.getElementById(this.dataset.drawer);
     this.button = this.querySelector('[data-bundle-atc]'); this.error = this.querySelector('.mp-bundle-error');
     this.addEventListener('change', event => {
       if (event.target.matches('input[type=radio]')) {
         const previous = this.count; this.count = Number(event.target.value);
+        this.slots = this.choices.get(this.count).items;
         this.render({ animateSlots: previous !== this.count });
       }
       if (event.target.matches('[data-current-variant]')) {
         const v = this.data.variants.find(v => v.id === Number(event.target.value));
         const previousId = this.current.id;
         this.current = { ...this.current, id: v.id, price: v.price, compare: v.compare_at_price || 0, available: v.available };
-        if (this.slots[0]?.id === previousId) this.slots[0] = { ...this.current };
+        for (const { items } of this.choices.values()) {
+          if (items[0]?.id === previousId) items[0] = { ...this.current };
+        }
         const url = new URL(location.href); url.searchParams.set('variant', v.id); history.replaceState({}, '', url);
         this.render(); this.updatePrice();
         if (v.featured_media) this.closest('monte-product-hero').querySelector('monte-product-media')?.selectMedia(v.featured_media.id);
@@ -273,26 +284,25 @@ class MonteProductBundle extends HTMLElement {
       if (option) item = { ...item, id: Number(option.value), price: Number(option.dataset.price), compare: Number(option.dataset.compare) || 0, available: option.dataset.available === 'true' };
       if (!item.available) return;
       this.slots[this.activeSlot] = item; this.render(); await this.drawer.hide();
-      this.querySelector(`[data-remove-slot="${this.activeSlot}"]`)?.focus({ preventScroll: true });
+      this.choices.get(this.count).row.querySelector(`[data-remove-slot="${this.activeSlot}"]`)?.focus({ preventScroll: true });
     }, { signal });
     this.addEventListener('shopify:block:select', () => this.scrollIntoView({ block: 'center', behavior: 'smooth' }), { signal });
     this.render();
   }
   disconnectedCallback() {
     this.abort?.abort();
-    this.slotAnimation?.cancel();
+    for (const choice of this.choices?.values() || []) choice.animation?.cancel();
     if (this.drawer?.parentElement === document.body) this.drawer.remove();
   }
   pick(index) { this.activeSlot = index; this.drawer.show(); }
-  animateSlots(animate = false) {
-    const slots = this.querySelector('.mp-bundle-slots'); if (!slots) return;
-    const expanded = this.count === 2;
-    if (this.slotsExpanded === expanded) return;
-    this.slotsExpanded = expanded;
+  animateSlots(choice, expanded, animate) {
+    const slots = choice.panel;
+    if (choice.expanded === expanded) return;
+    choice.expanded = expanded;
     // Capture the in-flight position before cancelling so rapid toggles never snap.
     const height = slots.hidden ? 0 : parseFloat(getComputedStyle(slots).height);
     const opacity = slots.hidden ? 0 : parseFloat(getComputedStyle(slots).opacity);
-    this.slotAnimation?.cancel(); this.slotAnimation = null;
+    choice.animation?.cancel(); choice.animation = null;
     slots.inert = !expanded;
     if (!animate || reduced()) {
       slots.hidden = !expanded; slots.style.removeProperty('overflow'); return;
@@ -304,26 +314,27 @@ class MonteProductBundle extends HTMLElement {
     const animation = slots.animate({ height: [`${height}px`, `${targetHeight}px`], opacity: [opacity, expanded ? 1 : 0] }, {
       duration, easing: 'cubic-bezier(.25,.46,.45,.94)', fill: 'both'
     });
-    this.slotAnimation = animation;
+    choice.animation = animation;
     animation.finished.then(() => {
-      if (this.slotAnimation !== animation) return;
+      if (choice.animation !== animation) return;
       slots.hidden = !expanded;
-      animation.cancel(); this.slotAnimation = null;
+      animation.cancel(); choice.animation = null;
       slots.style.removeProperty('overflow');
     }).catch(() => {});
   }
   get selectionPrices() {
     if (this.count === 1) return { price: this.current.price, compare: this.current.compare };
-    return this.pairPrices;
+    return this.dealPrices(this.slots);
   }
-  get pairPrices() {
-    // Empty slots use the current product until selected. Discounts apply to current prices;
-    // displayed savings include the difference from each variant's original price.
-    const items = this.slots.map(item => item || this.current);
+  dealPrices(slots) {
+    const items = slots.map(item => item || this.current);
     const subtotal = items.reduce((sum, item) => sum + item.price, 0);
     const compare = items.reduce((sum, item) => sum + Math.max(item.price, item.compare || 0), 0);
     const discount = Math.min(100, Math.max(0, Number(this.dataset.discount) || 0));
-    return { price: Math.round(subtotal * (1 - discount / 100)), compare };
+    const price = items.length === 4
+      ? subtotal - Math.min(...items.map(item => item.price))
+      : Math.round(subtotal * (1 - discount / 100));
+    return { price, compare };
   }
   notifySelection() { this.dispatchEvent(new CustomEvent('monte:bundle-change', { bubbles: true })); }
   updatePrice() {
@@ -345,37 +356,38 @@ class MonteProductBundle extends HTMLElement {
     const singleSaving = this.querySelector('[data-single-saving]');
     singleSaving.textContent = `${savingsLabel} ${money(Math.max(0, this.current.compare - this.current.price), 0)}`;
     singleSaving.hidden = singleCompare.hidden;
-    const slots = this.querySelector('.mp-bundle-slots');
-    if (slots) {
-      this.slots.forEach((item, i) => {
-        const row = this.querySelector(`[data-slot="${i}"]`), img = row.querySelector('img');
+    for (const [quantity, choice] of this.choices) {
+      if (!choice.panel) continue;
+      const panel = choice.row;
+      choice.items.forEach((item, i) => {
+        const row = panel.querySelector(`[data-slot="${i}"]`), img = row.querySelector('img');
         img.hidden = !item; if (item) { img.src = item.image; img.alt = item.title; }
         row.querySelector('[data-slot-plus]').hidden = Boolean(item);
-        const title = row.querySelector('[data-slot-title]'); title.hidden = !item; title.textContent = item?.title || '';
+        const title = row.querySelector('[data-slot-title]'); title.hidden = !item; title.textContent = item ? [item.title, item.color].filter(Boolean).join(' · ') : '';
         row.querySelector('[data-pick-slot]').hidden = Boolean(item);
         row.querySelectorAll('[data-pick-slot], [data-pick-slot-icon]').forEach(button => {
           button.disabled = !this.data.products.some(product => product.available);
         });
         row.querySelector('[data-remove-slot]').hidden = !item;
       });
-      const { price: total, compare } = this.pairPrices;
-      this.querySelector('[data-pair-price]').textContent = money(total, 0);
-      const crossed = this.querySelector('[data-pair-compare]'); crossed.textContent = money(compare, 0); crossed.hidden = compare <= total;
-      const saving = this.querySelector('[data-pair-saving]'); saving.textContent = `${savingsLabel} ${money(compare - total, 0)}`; saving.hidden = crossed.hidden;
+      const { price: total, compare } = this.dealPrices(choice.items);
+      panel.querySelector('[data-deal-price]').textContent = money(total, 0);
+      const crossed = panel.querySelector('[data-deal-compare]'); crossed.textContent = money(compare, 0); crossed.hidden = compare <= total;
+      const saving = panel.querySelector('[data-deal-saving]'); saving.textContent = `${savingsLabel} ${money(compare - total, 0)}`; saving.hidden = crossed.hidden;
+      this.animateSlots(choice, this.count === quantity, animateSlots);
     }
-    this.animateSlots(animateSlots);
     this.querySelectorAll('[data-current-color]').forEach(swatch => swatch.setAttribute('aria-current', String(this.count === 1 || this.slots.some(item => item?.productId === this.current.productId))));
-    const incomplete = this.count === 2 && this.slots.some(item => !item);
+    const incomplete = this.count > 1 && this.slots.some(item => !item);
     const unavailable = this.count === 1 ? !this.current.available
       : this.slots.some(item => item && !item.available) || (incomplete && !this.data.products.some(item => item.available));
-    this.querySelector('[data-atc-label]').textContent = unavailable ? 'Wyprzedane' : incomplete ? this.querySelector('[data-pick-slot]').textContent : 'Dodaj do koszyka';
+    this.querySelector('[data-atc-label]').textContent = unavailable ? 'Wyprzedane' : incomplete ? this.choices.get(this.count).row.querySelector('[data-pick-slot]').textContent : 'Dodaj do koszyka';
     this.querySelector('.mp-basket').hidden = incomplete || unavailable;
     this.button.disabled = unavailable || Boolean(this.busy); this.error.hidden = true;
     this.notifySelection();
   }
   async addToCart() {
     if (this.busy || this.button.disabled) return;
-    if (this.count === 2 && this.slots.some(item => !item)) { this.pick(this.slots.findIndex(item => !item)); return; }
+    if (this.count > 1 && this.slots.some(item => !item)) { this.pick(this.slots.findIndex(item => !item)); return; }
     this.busy = true; this.button.disabled = true; this.button.setAttribute('aria-busy', 'true'); this.error.hidden = true;
     this.notifySelection();
     let added = false;
@@ -384,10 +396,13 @@ class MonteProductBundle extends HTMLElement {
       document.documentElement.dispatchEvent(new CustomEvent('cart:prepare-bundled-sections', { bubbles: true, detail: { sections } }));
       const chosen = this.count === 1 ? [this.current] : this.slots;
       // Preserve the existing Every Possible Discount line-property contract.
-      const items = chosen.map(item => this.hasAttribute('data-fixed-set') ? { id: item.id, quantity: 1 } : { id: item.id, quantity: 1, properties: {
-          _bundle: ['poszewki', 'scrunchies'].includes(this.dataset.bundleGroup)
-            ? this.dataset.bundleGroup : 'true'
-        } });
+      const marker = { maski: 'true', poszewki: 'poszewki', scrunchies: 'scrunchies' }[this.dataset.bundleGroup];
+      const lines = new Map();
+      for (const item of chosen) {
+        if (!lines.has(item.id)) lines.set(item.id, { id: item.id, quantity: 0, ...(marker ? { properties: { _bundle: marker } } : {}) });
+        lines.get(item.id).quantity++;
+      }
+      const items = Array.from(lines.values());
       const response = await fetch(`${Shopify.routes.root}cart/add.js`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items, sections: [...new Set(sections)], sections_url: location.pathname }) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.description || 'Nie udało się dodać produktu. Spróbuj ponownie.');

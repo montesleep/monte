@@ -15,6 +15,7 @@
     {%- render 'monte-cart-price', price: variant.price, compare_price: variant.compare_at_price -%}
   </div>
   <form action="{{ routes.cart_add_url }}" method="post" data-cart-add-form data-focus-key="{{ mode }}-{{ product.id }}">
+    {% render 'monte-quantity-offer', product: product %}
     {%- if product.variants.size > 1 -%}
       <label class="sr-only" for="CartVariant-{{ mode }}-{{ product.id }}">{{ 'product.general.variant' | t }}</label>
       <select id="CartVariant-{{ mode }}-{{ product.id }}" name="id" class="monte-cart-variant-select" data-cart-variant>

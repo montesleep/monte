@@ -51,9 +51,9 @@
     "builder": {
       "type": "monte-bundle-builder",
       "settings": {
-        "threshold_1": 350,
-        "threshold_2": 550,
-        "threshold_3": 750,
+        "threshold_1": 400,
+        "threshold_2": 650,
+        "threshold_3": 900,
         "discount_code": "",
         "progress_text": "Dodaj jeszcze za [amount], aby uzyskać [percent]% rabatu",
         "success_text": "Twój zestaw z dodatkowym rabatem 15%!",

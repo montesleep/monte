@@ -1,0 +1,5 @@
+{%- assign offer_type = product.type | handleize -%}
+{%- case offer_type -%}
+  {%- when 'maski' -%}<input type="hidden" name="properties[_bundle]" value="true">
+  {%- when 'poszewki', 'scrunchies' -%}<input type="hidden" name="properties[_bundle]" value="{{ offer_type }}">
+{%- endcase -%}

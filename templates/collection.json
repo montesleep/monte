@@ -20,7 +20,7 @@
         "badge_text": "",
         "badge_background": "#f8f1e9",
         "badge_color": "#232e71",
-        "show_rating": true,
+        "show_rating": false,
         "heading_color": "#fdfbf9",
         "body_color": "#fdfbf9",
         "rating_color": "#fdfbf9",
@@ -75,6 +75,7 @@
     },
     "monte_ugc": {
       "type": "monte-ugc-carousel",
+      "disabled": true,
       "blocks": {
         "video_1": {
           "type": "video",

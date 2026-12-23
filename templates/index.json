@@ -22,7 +22,7 @@
             "title": "Jedwab, który dba o Ciebie",
             "hero_heading": "Jedwab, który\ndba o Ciebie",
             "hero_mobile_subheading": "Wszystko, czego potrzebujesz\nna dobrą noc.",
-            "hero_show_rating": true,
+            "hero_show_rating": false,
             "hero_button_hover": "#eee7e0",
             "heading_tag": "h2",
             "button_text": "Zobacz kolekcję",
@@ -304,6 +304,7 @@
     },
     "monte_ugc": {
       "type": "monte-ugc-carousel",
+      "disabled": true,
       "blocks": {
         "video_1": {
           "type": "video",

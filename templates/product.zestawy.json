@@ -130,6 +130,7 @@
         },
         "monte_ugc": {
           "type": "monte_ugc_carousel",
+          "disabled": true,
           "settings": {
             "title": "Zobacz swój zestaw z bliska",
             "show_play": true,

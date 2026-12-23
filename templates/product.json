@@ -106,6 +106,7 @@
         },
         "monte_ugc_carousel": {
           "type": "monte_ugc_carousel",
+          "disabled": true,
           "settings": {
             "title": "Ty + Monté",
             "show_play": true,

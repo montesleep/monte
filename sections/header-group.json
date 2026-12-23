@@ -108,7 +108,7 @@
         "monte_bundle_0": {
           "type": "monte_bundle",
           "settings": {
-            "product": "zestaw-do-wlosow-midnight-blue",
+            "product": "zestaw-do-wlosow-midnight-blue-old-draft",
             "label": "Zestaw do Włosów",
             "description": "Jedwabna poszewka i scrunchie dla pięknych włosów.",
             "link": "/products/zestaw-do-wlosow-midnight-blue",
@@ -118,7 +118,7 @@
         "monte_bundle_1": {
           "type": "monte_bundle",
           "settings": {
-            "product": "zestaw-do-snu-midnight-blue",
+            "product": "zestaw-do-snu-midnight-blue-old-draft",
             "label": "Zestaw do Snu",
             "description": "Jedwabna maska i poszewka dla komfortowego snu.",
             "link": "/products/zestaw-do-snu-midnight-blue",
@@ -128,7 +128,7 @@
         "monte_bundle_2": {
           "type": "monte_bundle",
           "settings": {
-            "product": "kompletny-zestaw-do-snu-midnight-blue",
+            "product": "kompletny-zestaw-do-snu-midnight-blue-old-draft",
             "label": "Kompletny Zestaw do Snu",
             "description": "Maska, poszewka i scrunchie w jednym zestawie.",
             "link": "/products/kompletny-zestaw-do-snu-midnight-blue",

@@ -263,7 +263,7 @@
 .mp-bundle-choice[data-choice="4"] .mp-bundle-ribbon::after { transform:scaleX(-1); }
 
 .mp-bundle-slot .mp-slot-gratis {
-  display:inline-block; margin-inline-start:6px; padding:3px 7px;
-  color:#fdfbf9; background:rgb(var(--success-text, 47 107 87)); border-radius:99px; vertical-align:middle;
-  font:500 12px/1.5 'PP Neue Montreal Mono',monospace; letter-spacing:-.12px; text-transform:uppercase; white-space:nowrap;
+  display:inline-flex; align-items:center; justify-content:center; vertical-align:middle; margin-inline-start:6px;
+  color:#fdfbf9; background:rgb(var(--success-text, 47 107 87)); white-space:nowrap;
+  max-width: 100%; min-height: 20px; border-radius: 4px; padding: 4px 8px; font: 500 10px/1.2 'PP Neue Montreal Mono', monospace; letter-spacing: -.1px; text-transform: uppercase;
 }

@@ -38,6 +38,7 @@
 .mp-gallery-dots span { display:block; width:100%; height:100%; background:#232e71; transform:scaleX(0); transform-origin:left; }
 .mp-gallery-dots [aria-current=true] span { transform:scaleX(var(--gallery-progress,1)); }
 .mp-gallery-thumbs { display:flex; gap:12px; overflow:auto; margin-top:16px; scrollbar-width:none; }
+@media(max-width:999px) { .mp-gallery-thumbs--single { display:none; } }
 .mp-gallery-thumbs button { position:relative; flex:0 0 48px; padding-bottom:4px; }
 .mp-gallery-thumbs img { width:48px; height:48px; object-fit:cover; border-radius:8px; }
 .mp-gallery-thumbs button:after { content:''; position:absolute; bottom:0; height:2px; background:#232e71; left:0; right:0; opacity:0; }

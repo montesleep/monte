@@ -47,7 +47,7 @@
           </div>
         {%- endif -%}
       </div>
-      {%- if product.media.size > 1 -%}<div class="mp-gallery-thumbs" aria-label="Miniatury">{%- for media in product.media -%}<button type="button" data-gallery-index="{{ forloop.index0 }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="Zdjęcie {{ forloop.index }}">{{ media.preview_image | image_url: width: 128 | image_tag: loading: 'lazy', width: 64, height: 64 }}</button>{%- endfor -%}</div>{%- endif -%}
+      {%- if product.media.size > 1 or product.media.first.media_type == 'image' -%}<div class="mp-gallery-thumbs{% if product.media.size == 1 %} mp-gallery-thumbs--single{% endif %}" aria-label="Miniatury">{%- for media in product.media -%}<button type="button" data-gallery-index="{{ forloop.index0 }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="Zdjęcie {{ forloop.index }}">{{ media.preview_image | image_url: width: 128 | image_tag: loading: 'lazy', width: 64, height: 64 }}</button>{%- endfor -%}</div>{%- endif -%}
     </monte-product-media>
     <div class="mp-info">
       <reveal-items class="mp-intro" margin="0px">

@@ -47,7 +47,7 @@
             "collection": "zestawy",
             "label": "Zestawy",
             "link": "/collections/zestawy",
-            "image": "shopify://shop_images/Zestaw_do_Snu_-_Midnight_Blue.jpg"
+            "image": "shopify://shop_images/01-monte-zestaw-do-snu-midnight-blue-produkt.webp"
           }
         },
         "monte_collection_2": {
@@ -56,7 +56,7 @@
             "collection": "maski",
             "label": "Maski",
             "link": "/collections/maski",
-            "image": "shopify://shop_images/Jedwabna_Maska_do_Spania_-_Midnight_Blue.jpg"
+            "image": "shopify://shop_images/01-monte-jedwabna-maska-do-spania-midnight-blue-produkt.webp"
           }
         },
         "monte_collection_3": {
@@ -65,7 +65,7 @@
             "collection": "poszewki",
             "label": "Poszewki",
             "link": "/collections/poszewki",
-            "image": "shopify://shop_images/Jedwabna_Poszewka_na_Poduszke_-_Midnight_Blue.jpg"
+            "image": "shopify://shop_images/01-monte-jedwabna-poszewka-midnight-blue-produkt.webp"
           }
         },
         "monte_collection_5": {
@@ -74,7 +74,7 @@
             "collection": "scrunchies",
             "label": "Scrunchies",
             "link": "/collections/scrunchies",
-            "image": "shopify://shop_images/Jedwabna_Scrunchie_-_Midnight_Blue.jpg"
+            "image": "shopify://shop_images/01-monte-jedwabna-gumka-scrunchie-midnight-blue-produkt.webp"
           }
         },
         "monte_shop_promo": {
@@ -112,7 +112,7 @@
             "label": "Zestaw do Włosów",
             "description": "Jedwabna poszewka i scrunchie dla pięknych włosów.",
             "link": "/products/zestaw-do-wlosow-midnight-blue",
-            "image": "shopify://shop_images/Zestaw_do_Pielegnacji_Wlosow_-_Midnight_Blue.jpg"
+            "image": "shopify://shop_images/01-monte-zestaw-do-wlosow-midnight-blue-produkt.webp"
           }
         },
         "monte_bundle_1": {
@@ -122,7 +122,7 @@
             "label": "Zestaw do Snu",
             "description": "Jedwabna maska i poszewka dla komfortowego snu.",
             "link": "/products/zestaw-do-snu-midnight-blue",
-            "image": "shopify://shop_images/Zestaw_do_Snu_-_Midnight_Blue.jpg"
+            "image": "shopify://shop_images/01-monte-zestaw-do-snu-midnight-blue-produkt.webp"
           }
         },
         "monte_bundle_2": {
@@ -132,7 +132,7 @@
             "label": "Kompletny Zestaw do Snu",
             "description": "Maska, poszewka i scrunchie w jednym zestawie.",
             "link": "/products/kompletny-zestaw-do-snu-midnight-blue",
-            "image": "shopify://shop_images/Kompletny_Zestaw_do_Snu_-_Midnight_Blue.jpg"
+            "image": "shopify://shop_images/01-monte-kompletny-zestaw-do-snu-midnight-blue-produkt.webp"
           }
         }
       },

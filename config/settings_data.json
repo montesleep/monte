@@ -47,6 +47,22 @@
     "text_font_size_desktop": 16,
     "show_page_transition": false,
     "heading_apparition": "split_fade",
+    "monte_new_products": [
+      "jedwabna-scrunchie-midnight-blue",
+      "jedwabna-scrunchie-classic-black",
+      "jedwabna-scrunchie-rose-noir",
+      "jedwabna-scrunchie-soft-ivory",
+      "jedwabna-poszewka-na-poduszke-midnight-blue",
+      "jedwabna-poszewka-na-poduszke-classic-black",
+      "jedwabna-poszewka-na-poduszke-rose-noir",
+      "jedwabna-poszewka-na-poduszke-soft-ivory",
+      "jedwabna-maska-do-spania-soft-ivory",
+      "jedwabna-maska-do-spania-sage-green",
+      "jedwabna-maska-do-spania-deep-burgundy"
+    ],
+    "monte_extra_bestsellers": [
+      "jedwabna-maska-do-spania-classic-black"
+    ],
     "show_vendor": false,
     "show_secondary_image": false,
     "show_product_rating": false,

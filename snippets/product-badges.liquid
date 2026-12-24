@@ -40,8 +40,20 @@ Supported variables
             {%- endif -%}
           {%- endfor -%}
         {%- endif -%}
-        {%- assign monte_status_key = monte_status | handleize -%}
-        {%- if monte_status != blank -%}
+        {%- liquid
+          assign monte_status_key = monte_status | handleize
+          assign new_ids = settings.monte_new_products | map: 'id'
+          if monte_status == blank
+            assign extra_bestsellers = settings.monte_extra_bestsellers | map: 'id'
+            if extra_bestsellers contains product.id
+              assign monte_status = 'Bestseller'
+            endif
+          endif
+        -%}
+        {%- if new_ids contains product.id or monte_status_key == 'nowosc' -%}
+          <span class="badge badge--primary monte-status-badge monte-status-badge--new" style="background-color: #f8f1e9; color: #232e71;">NOWOŚĆ</span>
+        {%- endif -%}
+        {%- if monte_status != blank and monte_status_key != 'nowosc' -%}
           <span class="badge badge--primary monte-status-badge{% if monte_status_key == 'limitowany-kolor' %} monte-status-badge--limited{% endif %}"{% if monte_status_key == 'limitowany-kolor' %} style="background-color: #d9a17d; color: #fdfbf9;"{% endif %}>{{ monte_status | escape }}</span>
         {%- endif -%}
       {%- when 'monte_discount' -%}

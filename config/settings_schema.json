@@ -611,6 +611,18 @@
     "name": "Product card",
     "settings": [
       {
+        "type": "product_list",
+        "id": "monte_new_products",
+        "label": "NOWOŚĆ",
+        "info": "Remove a product here to end its new arrival badge. Sold-out status takes priority."
+      },
+      {
+        "type": "product_list",
+        "id": "monte_extra_bestsellers",
+        "label": "Additional BESTSELLER products",
+        "info": "Bestsellers set in Monte Product Color keep their badge independently."
+      },
+      {
         "type": "checkbox",
         "id": "show_vendor",
         "label": "Show vendor",

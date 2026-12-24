@@ -231,29 +231,29 @@
         "detail_1": {
           "type": "item",
           "settings": {
-            "title": "100% blackout dla całkowitej ciemności",
-            "description": "<p>Tak. Monté ma rozszerzone pokrycie obejmujące oczy i górną część twarzy, eliminując światło z każdej strony. 94% klientów w ankiecie po zakupie oceniło blackout jako całkowity.</p>"
+            "title": "Zwykła gumka łamie włosy. Jedwabna scrunchie ich nie łamie.",
+            "description": "<p>Cienka gumka zaciska i szarpie pasma przy każdym zdejmowaniu. Jedwabna osłona Monté otula włosy, więc nie łamią się i nie zostają na niej po zdjęciu.</p>"
           }
         },
         "detail_2": {
           "type": "item",
           "settings": {
-            "title": "Nie wchłania kosmetyków, zero załamów rano",
-            "description": "<p>Dobra rutyna zaczyna się od tego, co dotyka twojej skóry przez całą noc. Jedwab morwowy 22 momme jest gładki i spokojny dla twarzy, więc budzisz się wypoczęta, bez załamów i śladów na skórze.</p>"
+            "title": "Pomaga włosom zachować nawilżenie",
+            "description": "<p>Gładki jedwab mniej trze o włosy niż zwykła gumka, dlatego pasma dłużej zachowują nawilżenie i połysk.</p>"
           }
         },
         "detail_3": {
           "type": "item",
           "settings": {
-            "title": "Bez ucisku na oczy i rzęsy przez całą noc",
-            "description": "<p>Nie. Monté jest zaprojektowana z myślą o osobach, które rezygnowały z masek właśnie z powodu ucisku. Jedwabne wypełnienie unosi tkaninę nad powierzchnią oczu, więc nie ma żadnego kontaktu z gałką oczną ani rzęsami.</p>"
+            "title": "Zapobiega puszeniu się włosów",
+            "description": "<p>Miękkie marszczenia trzymają włosy bez szarpania, więc po zdjęciu scrunchie są gładsze i mniej się puszą.</p>"
           }
         },
         "detail_4": {
           "type": "item",
           "settings": {
-            "title": "Rzep zamiast gumki, nie ściska skroni",
-            "description": "<p>Tak. Rzep dopasowujesz raz pod swój obwód głowy i maska trzyma się przez całą noc, nawet jeśli śpisz na boku. 91% klientów potwierdziło, że nie zsunęła się ani razu.</p>"
+            "title": "Dla zdrowszych włosów",
+            "description": "<p>100% jedwab morwowy 22 momme klasy 6A, rozmiar L, 11 cm. Delikatne upięcie, które dba o włosy każdego dnia.</p>"
           }
         }
       },
@@ -264,8 +264,8 @@
         "detail_4"
       ],
       "settings": {
-        "heading": "Jedwab, który dba\no Ciebie",
-        "subheading": "Rozpakowanie, materiał, zapięcie rzepu, zobacz to wszystko z bliska. Poniżej cztery szczegóły, które sprawiają, że różnicę czuć od razu.",
+        "heading": "Jedwab, który dba\no Twoje włosy",
+        "subheading": "Materiał, jedwabna osłona, miękkie marszczenia, zobacz to wszystko z bliska. Poniżej cztery szczegóły, które sprawiają, że różnicę czuć od razu.",
         "video": "{{ product.metafields.custom.mask_preview.value }}",
         "media_alt": "Rozpakowanie pudełka Monté",
         "heading_color": "#232e71",

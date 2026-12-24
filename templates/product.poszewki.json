@@ -231,29 +231,29 @@
         "detail_1": {
           "type": "item",
           "settings": {
-            "title": "100% blackout dla całkowitej ciemności",
-            "description": "<p>Tak. Monté ma rozszerzone pokrycie obejmujące oczy i górną część twarzy, eliminując światło z każdej strony. 94% klientów w ankiecie po zakupie oceniło blackout jako całkowity.</p>"
+            "title": "Bawełna zabiera krem z twarzy, jedwab zostawia go na skórze",
+            "description": "<p>Bawełniana poszewka wchłania krem, który nakładasz wieczorem. Gładki jedwab Monté zostawia go na skórze, więc Twoja pielęgnacja pracuje przez całą noc.</p>"
           }
         },
         "detail_2": {
           "type": "item",
           "settings": {
-            "title": "Nie wchłania kosmetyków, zero załamów rano",
-            "description": "<p>Dobra rutyna zaczyna się od tego, co dotyka twojej skóry przez całą noc. Jedwab morwowy 22 momme jest gładki i spokojny dla twarzy, więc budzisz się wypoczęta, bez załamów i śladów na skórze.</p>"
+            "title": "Jedwab zapobiega tarciu i zmarszczkom",
+            "description": "<p>Policzek przesuwa się po gładkim jedwabiu zamiast trzeć o tkaninę. Mniej tarcia to mniej zagnieceń i zmarszczek od snu.</p>"
           }
         },
         "detail_3": {
           "type": "item",
           "settings": {
-            "title": "Bez ucisku na oczy i rzęsy przez całą noc",
-            "description": "<p>Nie. Monté jest zaprojektowana z myślą o osobach, które rezygnowały z masek właśnie z powodu ucisku. Jedwabne wypełnienie unosi tkaninę nad powierzchnią oczu, więc nie ma żadnego kontaktu z gałką oczną ani rzęsami.</p>"
+            "title": "Zapobiega trądzikowi i podrażnieniom",
+            "description": "<p>100% jedwab morwowy 22 momme klasy 6A jest gładki i delikatny dla skóry, dlatego nie podrażnia jej tak jak szorstka bawełna.</p>"
           }
         },
         "detail_4": {
           "type": "item",
           "settings": {
-            "title": "Rzep zamiast gumki, nie ściska skroni",
-            "description": "<p>Tak. Rzep dopasowujesz raz pod swój obwód głowy i maska trzyma się przez całą noc, nawet jeśli śpisz na boku. 91% klientów potwierdziło, że nie zsunęła się ani razu.</p>"
+            "title": "Ukryty zamek, poduszka zostaje na miejscu",
+            "description": "<p>Ukryty zamek błyskawiczny utrzymuje poduszkę w poszewce przez całą noc. Nie musisz jej poprawiać ani szukać rano.</p>"
           }
         }
       },
@@ -265,7 +265,7 @@
       ],
       "settings": {
         "heading": "Jedwab, który dba\no Ciebie",
-        "subheading": "Rozpakowanie, materiał, zapięcie rzepu, zobacz to wszystko z bliska. Poniżej cztery szczegóły, które sprawiają, że różnicę czuć od razu.",
+        "subheading": "Rozpakowanie, materiał, ukryty zamek, zobacz to wszystko z bliska. Poniżej cztery szczegóły, które sprawiają, że różnicę czuć od razu.",
         "video": "{{ product.metafields.custom.mask_preview.value }}",
         "media_alt": "Rozpakowanie pudełka Monté",
         "heading_color": "#232e71",

@@ -64,6 +64,12 @@ LIQUID
 {%- if section.settings.monte_hero and request.page_type == 'index' -%}
   {%- capture paper_hero_key -%}{%- render 'monte-paper-key', slot: 'home_hero' -%}{%- endcapture -%}
 {%- endif -%}
+{%- if paper_hero_key == 'christmas-and-new-year' -%}
+  {{ 'monte-new-year-hero.css' | asset_url | stylesheet_tag }}
+  {%- unless campaign_content.frost_effect.value == 'Disabled' -%}
+    {%- assign campaign_frost = true -%}
+  {%- endunless -%}
+{%- endif -%}
 {%- assign slideshow_id = 'slideshow-' | append: section.id -%}
 
 <x-slideshow class="slideshow {% if paper_hero_key == 'brand-birthday' %}paper-birthday {% endif %}{% if section.settings.monte_hero %}monte-hero{% endif %} {% unless section.settings.full_width %}slideshow--boxed{% endunless %} {% if section.blocks.size > 1 %}slideshow--multiple-slides{% endif %}" {% if section.settings.allow_transparent_header %}allow-transparent-header{% endif %}>
@@ -83,6 +89,10 @@ LIQUID
     {%- endunless -%}
 
     {%- for block in section.blocks -%}
+      {%- assign winter_slide = false -%}
+      {%- if forloop.first and paper_hero_key == 'christmas-and-new-year' -%}
+        {%- assign winter_slide = true -%}
+      {%- endif -%}
       {%- assign birthday_slide = false -%}
       {%- if forloop.first and paper_hero_key == 'brand-birthday' -%}
         {%- assign birthday_slide = true -%}
@@ -92,7 +102,10 @@ LIQUID
       {%- liquid
         assign mobile_position = block.settings.mobile_text_position
         assign desktop_position = block.settings.desktop_text_position
-        if birthday_slide
+        if winter_slide
+          assign mobile_position = 'place-self-end-start text-start'
+          assign desktop_position = 'sm:place-self-center-start sm:text-start'
+        elsif birthday_slide
           assign mobile_position = 'place-self-end-center text-center'
           assign desktop_position = 'sm:place-self-end-start sm:text-start'
         endif
@@ -104,12 +117,20 @@ LIQUID
         {%- capture desktop_position -%}{%- render 'monte-campaign-position', position: active_campaign_content.desktop_position.value, desktop: true -%}{%- endcapture -%}
       {%- endif -%}
       {%- capture slide -%}
-        <div class="content-over-media content-over-media--{{ section.settings.image_size }} {% unless section.settings.full_width %}rounded{% endunless %}" style="--content-over-media-content-max-width: {{ block.settings.content_max_width }}px; --content-over-media-overlay: {{ block.settings.overlay_color.rgb }} / {{ block.settings.overlay_opacity | divided_by: 100.0 }}">
+        <div class="{% if winter_slide %}monte-new-year-hero {% endif %}content-over-media content-over-media--{{ section.settings.image_size }} {% unless section.settings.full_width %}rounded{% endunless %}" style="--content-over-media-content-max-width: {{ block.settings.content_max_width }}px; --content-over-media-overlay: {{ block.settings.overlay_color.rgb }} / {% if winter_slide %}0{% else %}{{ block.settings.overlay_opacity | divided_by: 100.0 }}{% endif %}">
           {%- comment -%}---------------- MEDIA ----------------{%- endcomment -%}
           {%- capture sizes -%}{% if section.settings.full_width %}100vw{% else %}min({{ settings.page_width }}px, 100vw){% endif %}{%- endcapture -%}
 
           {%- if birthday_slide -%}
             {%- render 'monte-paper-birthday-art', kind: 'home' -%}
+          {%- elsif winter_slide and active_campaign_content.desktop_media.value == blank and active_campaign_content.mobile_media.value == blank -%}
+            <picture>
+              <source media="(max-width: 699px)" sizes="100vw"
+                srcset="{{ 'monte-new-year-mobile-800.webp' | asset_url }} 800w, {{ 'monte-new-year-mobile-1200.webp' | asset_url }} 1200w">
+              <img src="{{ 'monte-new-year-desktop-1520.webp' | asset_url }}"
+                srcset="{{ 'monte-new-year-desktop-1520.webp' | asset_url }} 1520w, {{ 'monte-new-year-desktop-2848.webp' | asset_url }} 2848w"
+                sizes="100vw" width="1520" height="645" fetchpriority="high" loading="eager" alt="">
+            </picture>
           {%- elsif forloop.first and campaign_content != blank -%}
             {%- render 'monte-campaign-hero-media', block: block, campaign_content: campaign_content, sizes: sizes -%}
           {%- elsif block.type == 'image' -%}

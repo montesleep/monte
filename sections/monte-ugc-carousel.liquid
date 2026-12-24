@@ -37,7 +37,7 @@
             <a class="mugc-product" href="{{ product.url }}" draggable="false">
               <div class="mugc-product-info">
                 <div class="mugc-product-image">{%- if product.featured_image != blank -%}{{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '96,128,160', sizes: '64px', alt: '', draggable: false }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}</div>
-                <div class="mugc-product-copy">{%- render 'monte-sold-out-card-badge', product: product -%}<span class="mugc-product-title">{% render 'monte-product-display-title', product: product, group_title: group.title.value %}</span><div class="mugc-price"><strong>{{ variant.price | money_without_trailing_zeros }}</strong>{% if variant.compare_at_price > variant.price %}<s>{{ variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</div></div>
+                <div class="mugc-product-copy"><span class="mugc-product-title">{% render 'monte-product-display-title', product: product, group_title: group.title.value %}</span><div class="mugc-price"><strong>{{ variant.price | money_without_trailing_zeros }}</strong>{% if variant.compare_at_price > variant.price %}<s>{{ variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</div></div>
               </div>
               <span class="mugc-product-button button--outline">{{ section.settings.button_label | escape }}</span>
             </a>

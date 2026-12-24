@@ -283,24 +283,24 @@
         "feature_1": {
           "type": "feature",
           "settings": {
-            "title": "Chłodny latem, przyjemny zimą",
-            "description": "<p>Naturalna regulacja temperatury każdej nocy.</p>",
+            "title": "Ukryty zamek błyskawiczny",
+            "description": "<p>Poduszka zostaje na miejscu przez całą noc.</p>",
             "number": ""
           }
         },
         "feature_2": {
           "type": "feature",
           "settings": {
-            "title": "Rzep, który się dopasowuje",
-            "description": "<p>Bez ucisku na skronie, nie czepia się o włosy.</p>",
+            "title": "Krem zostaje na skórze",
+            "description": "<p>Bawełna zabiera krem z twarzy, jedwab zostawia go na skórze.</p>",
             "number": ""
           }
         },
         "feature_3": {
           "type": "feature",
           "settings": {
-            "title": "Budzisz się bardziej wypoczęta",
-            "description": "<p>Głęboki sen w pełnej ciemności.</p>",
+            "title": "Pomaga włosom zachować nawilżenie",
+            "description": "<p>Gładki jedwab mniej trze o włosy, więc rano są gładsze i mniej splątane.</p>",
             "number": ""
           }
         }

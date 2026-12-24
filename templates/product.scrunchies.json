@@ -283,24 +283,24 @@
         "feature_1": {
           "type": "feature",
           "settings": {
-            "title": "Chłodny latem, przyjemny zimą",
-            "description": "<p>Naturalna regulacja temperatury każdej nocy.</p>",
+            "title": "Nie łamie włosów",
+            "description": "<p>Zwykła gumka łamie włosy, jedwabna scrunchie ich nie łamie.</p>",
             "number": ""
           }
         },
         "feature_2": {
           "type": "feature",
           "settings": {
-            "title": "Rzep, który się dopasowuje",
-            "description": "<p>Bez ucisku na skronie, nie czepia się o włosy.</p>",
+            "title": "Mniej puszenia się",
+            "description": "<p>Gładki jedwab ogranicza tarcie przy zakładaniu i zdejmowaniu.</p>",
             "number": ""
           }
         },
         "feature_3": {
           "type": "feature",
           "settings": {
-            "title": "Budzisz się bardziej wypoczęta",
-            "description": "<p>Głęboki sen w pełnej ciemności.</p>",
+            "title": "Zewnętrzna średnica 11 cm",
+            "description": "<p>Szerokie, miękkie upięcie, które pewnie trzyma fryzurę.</p>",
             "number": ""
           }
         }
@@ -311,7 +311,7 @@
         "feature_3"
       ],
       "settings": {
-        "heading": "Małe detale, które\nzmieniają jakość snu",
+        "heading": "Małe detale, które\nzmieniają Twoje włosy",
         "accessibility_label": "Małe detale Monté",
         "show_numbers": true,
         "heading_color": "#232e71",

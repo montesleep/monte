@@ -15,25 +15,25 @@
         "monte_highlight_1": {
           "type": "monte_highlight",
           "settings": {
-            "text": "<strong>100% blackout</strong> dla całkowitej ciemności"
+            "text": "<strong>Nie łamie włosów</strong> przy zdejmowaniu"
           }
         },
         "monte_highlight_2": {
           "type": "monte_highlight",
           "settings": {
-            "text": "<strong>Nie wchłania kosmetyków</strong>, zero załamów rano"
+            "text": "Pomaga włosom <strong>zachować nawilżenie</strong>"
           }
         },
         "monte_highlight_3": {
           "type": "monte_highlight",
           "settings": {
-            "text": "<strong>Bez ucisku na oczy</strong> i rzęsy przez całą noc"
+            "text": "<strong>Zapobiega puszeniu się</strong> włosów"
           }
         },
         "monte_highlight_4": {
           "type": "monte_highlight",
           "settings": {
-            "text": "<strong>Rzep zamiast gumki</strong>, nie ściska skroni"
+            "text": "Dla <strong>zdrowszych włosów</strong>"
           }
         },
         "monte_promotion": {

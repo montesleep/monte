@@ -304,7 +304,6 @@
     },
     "monte_ugc": {
       "type": "monte-ugc-carousel",
-      "disabled": true,
       "blocks": {
         "video_1": {
           "type": "video",
@@ -349,6 +348,7 @@
         "video_4",
         "video_5"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Zobacz Monté w akcji",
         "button_label": "Zobacz produkt",
@@ -382,7 +382,7 @@
         "card_2_button_background": "#fdfbf9",
         "card_2_button_text_color": "#232e71",
         "card_2_button_hover": "#eee7e0",
-        "overlay_style": "solid",
+        "overlay_style": "gradient",
         "padding_bottom_desktop": 40
       }
     },
@@ -481,6 +481,9 @@
       "settings": {
         "image": "shopify://shop_images/Image3.jpg",
         "mobile_image": "shopify://shop_images/Image7_mob.jpg",
+        "about_artwork": "none",
+        "image_on_right": false,
+        "eyebrow": "",
         "image_zoom": false,
         "heading": "Dlaczego Monté?",
         "body": "Młoda polska marka, która chce zmienić to, jak traktujesz swoją noc.",

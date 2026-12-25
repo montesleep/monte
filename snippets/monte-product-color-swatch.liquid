@@ -1,6 +1,13 @@
+{%- liquid
+  assign swatch_key = color.color_name.value | handleize
+  assign silk_colors = 'soft-ivory,champagne-gold,rose-noir,sage-green,deep-burgundy,midnight-blue,classic-black' | split: ','
+  if silk_colors contains swatch_key
+    assign silk_asset = 'monte-swatch-' | append: swatch_key | append: '.jpg'
+  endif
+-%}
 <a class="monte-product-card__color{% if selected %} is-selected{% endif %}{% unless color.product.value.available %} is-unavailable{% endunless %}"
   href="{{ color.product.value.url }}" aria-label="{{ color.color_name.value | escape }}{% unless color.product.value.available %} — {{ 'product.general.sold_out_badge' | t | escape }}{% endunless %}"
   title="{{ color.color_name.value | escape }}" {% if selected %}aria-current="true"{% endif %}
-  style="--monte-swatch: {{ color.swatch.value | escape }};" draggable="false">
+  style="--monte-swatch: {{ color.swatch.value | escape }}{% if silk_asset %} url('{{ silk_asset | asset_url | escape }}') center / cover no-repeat{% endif %};" draggable="false">
   <span aria-hidden="true"></span>
 </a>

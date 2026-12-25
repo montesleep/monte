@@ -285,7 +285,9 @@
           "settings": {
             "title": "Ukryty zamek błyskawiczny",
             "description": "<p>Poduszka zostaje na miejscu przez całą noc.</p>",
-            "number": ""
+            "number": "",
+            "image": "{{ product.metafields.custom.pillowcase_detail_image_1.value }}",
+            "mobile_image": "{{ product.metafields.custom.pillowcase_detail_image_1.value }}"
           }
         },
         "feature_2": {

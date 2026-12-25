@@ -285,7 +285,9 @@
           "settings": {
             "title": "Nie łamie włosów",
             "description": "<p>Zwykła gumka łamie włosy, jedwabna scrunchie ich nie łamie.</p>",
-            "number": ""
+            "number": "",
+            "image": "{{ product.metafields.custom.scrunchie_detail_image_1.value }}",
+            "mobile_image": "{{ product.metafields.custom.scrunchie_detail_image_1.value }}"
           }
         },
         "feature_2": {
@@ -293,7 +295,9 @@
           "settings": {
             "title": "Mniej puszenia się",
             "description": "<p>Gładki jedwab ogranicza tarcie przy zakładaniu i zdejmowaniu.</p>",
-            "number": ""
+            "number": "",
+            "image": "{{ product.metafields.custom.scrunchie_detail_image_2.value }}",
+            "mobile_image": "{{ product.metafields.custom.scrunchie_detail_image_2.value }}"
           }
         },
         "feature_3": {
@@ -301,7 +305,9 @@
           "settings": {
             "title": "Zewnętrzna średnica 11 cm",
             "description": "<p>Szerokie, miękkie upięcie, które pewnie trzyma fryzurę.</p>",
-            "number": ""
+            "number": "",
+            "image": "{{ product.metafields.custom.scrunchie_detail_image_3.value }}",
+            "mobile_image": "{{ product.metafields.custom.scrunchie_detail_image_3.value }}"
           }
         }
       },

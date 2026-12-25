@@ -295,7 +295,9 @@
           "settings": {
             "title": "Krem zostaje na skórze",
             "description": "<p>Bawełna zabiera krem z twarzy, jedwab zostawia go na skórze.</p>",
-            "number": ""
+            "number": "",
+            "image": "{{ product.metafields.custom.pillowcase_detail_image_2.value }}",
+            "mobile_image": "{{ product.metafields.custom.pillowcase_detail_image_2.value }}"
           }
         },
         "feature_3": {
@@ -303,7 +305,9 @@
           "settings": {
             "title": "Pomaga włosom zachować nawilżenie",
             "description": "<p>Gładki jedwab mniej trze o włosy, więc rano są gładsze i mniej splątane.</p>",
-            "number": ""
+            "number": "",
+            "image": "{{ product.metafields.custom.pillowcase_detail_image_3.value }}",
+            "mobile_image": "{{ product.metafields.custom.pillowcase_detail_image_3.value }}"
           }
         }
       },

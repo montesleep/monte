@@ -51,7 +51,7 @@
           "settings": {
             "row1_title": "1 Scrunchie",
             "single_size": "11 cm",
-            "row2_title": "2 Scrunchies",
+            "row2_title": "2 Scrunchie",
             "four_title": "Kup 3, 1 Gratis",
             "four_badge": "KORZYSTNIEJSZY",
             "four_footer": "",
@@ -253,7 +253,7 @@
           "type": "item",
           "settings": {
             "title": "Dla zdrowszych włosów",
-            "description": "<p>100% jedwab morwowy 22 momme klasy 6A, rozmiar L, 11 cm. Delikatne upięcie, które dba o włosy każdego dnia.</p>"
+            "description": "<p>100% jedwab morwowy 22 momme klasy 6A, zewnętrzna średnica 11 cm. Delikatne upięcie, które dba o włosy każdego dnia.</p>"
           }
         }
       },
@@ -284,7 +284,7 @@
           "type": "feature",
           "settings": {
             "title": "Nie łamie włosów",
-            "description": "<p>Zwykła gumka łamie włosy, jedwabna scrunchie ich nie łamie.</p>",
+            "description": "<p>Cienka gumka szarpie pasma, a jedwabna scrunchie zostawia je gładkie.</p>",
             "number": "",
             "image": "{{ product.metafields.custom.scrunchie_detail_image_1.value }}",
             "mobile_image": "{{ product.metafields.custom.scrunchie_detail_image_1.value }}"

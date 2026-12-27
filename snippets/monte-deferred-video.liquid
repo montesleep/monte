@@ -1,0 +1,12 @@
+{%- liquid
+  assign clip = video.sources | where: 'format', 'mp4' | first
+  if clip == blank
+    assign clip = video.sources | first
+  endif
+  assign size = poster_width | default: 900
+-%}
+<video muted playsinline loop preload="none" data-clip="{{ clip.url | escape }}"
+  {% if video_class != blank %}class="{{ video_class }}"{% endif %}
+  {% if video.alt != blank %}aria-label="{{ video.alt | escape }}"{% endif %}
+  {% if video.preview_image != blank %}{% unless gallery %}data-{% endunless %}poster="{{ video.preview_image | image_url: width: size | escape }}"{% endif %}
+  {% if clip.width and clip.height %}width="{{ clip.width }}" height="{{ clip.height }}"{% endif %}></video>

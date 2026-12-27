@@ -1,8 +1,22 @@
-{{ 'monte-collection-hero.css' | asset_url | stylesheet_tag }}
+{{ 'monte-collection-hero.css' | asset_url | stylesheet_tag: preload: true }}
 {%- liquid
   assign design_images = design_images | default: section.settings.design_images
   assign hero_heading = hero_heading | default: section.settings.heading
   assign hero_subheading = hero_subheading | default: section.settings.subheading
+  if request.page_type == 'collection' and design_images == 'collection'
+    case collection.handle
+      when 'all'
+        assign hero_heading = 'Wszystkie produkty z jedwabiu'
+      when 'maski'
+        assign hero_heading = 'Jedwabne maski do spania'
+      when 'poszewki'
+        assign hero_heading = 'Jedwabne poszewki na poduszkę'
+      when 'scrunchies'
+        assign hero_heading = 'Jedwabne scrunchies do włosów'
+      when 'zestawy'
+        assign hero_heading = 'Jedwabne zestawy do snu i do włosów'
+    endcase
+  endif
   assign desktop_image = section.settings.image
   assign desktop_video = section.settings.video
   assign mobile_image = section.settings.mobile_image
@@ -34,6 +48,11 @@
   endif
 -%}
 {%- liquid
+  if campaign_slot == 'collection_hero'
+    assign paper_hero_asset = 'collection'
+  elsif campaign_slot == 'builder_intro'
+    assign paper_hero_asset = 'builder'
+  endif
   assign campaign_desktop = campaign_content.desktop_media.value
   assign campaign_mobile = campaign_content.mobile_media.value
   if campaign_desktop.media_type == 'image' or campaign_desktop.media_type == 'video'
@@ -71,6 +90,11 @@
         <picture>
           <source media="(max-width: 699px)" srcset="{{ 'monte-about-hero-mobile.webp' | asset_url }}">
           <img src="{{ 'monte-about-hero-desktop.webp' | asset_url }}" width="1851" height="598" alt="" fetchpriority="high">
+        </picture>
+      {%- elsif paper_hero_asset != blank and desktop_image == blank and desktop_video == blank and mobile_image == blank and mobile_video == blank -%}
+        <picture>
+          <source media="(max-width: 699px)" srcset="{{ 'monte-paper-' | append: paper_hero_asset | append: '-mobile.jpg' | asset_url }}">
+          <img src="{{ 'monte-paper-' | append: paper_hero_asset | append: '-desktop.jpg' | asset_url }}" width="1424" height="460" alt="" loading="eager" fetchpriority="high">
         </picture>
       {%- else -%}
       {%- for device in (1..2) -%}

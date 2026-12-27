@@ -1,3 +1,4 @@
+<script type="module" src="{{ 'monte-inline-video.js' | asset_url }}"></script>
 {{ 'monte-product-details.css' | asset_url | stylesheet_tag }}
 <script type="module" src="{{ 'monte-product-details.js' | asset_url }}"></script>
 <monte-product-details class="monte-details" style="--md-primary: {{ section.settings.heading_color }}; --md-secondary: {{ section.settings.body_color }}; --md-border: {{ section.settings.border_color }}; --md-top: {{ section.settings.padding_top_desktop }}px; --md-bottom: {{ section.settings.padding_bottom_desktop }}px; --md-mobile-top: {{ section.settings.padding_top_mobile }}px; --md-mobile-bottom: {{ section.settings.padding_bottom_mobile }}px;">
@@ -7,15 +8,15 @@
         {%- if section.settings.heading != blank -%}<h2 class="monte-details__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>{%- endif -%}
         {%- if section.settings.subheading != blank -%}<p class="monte-details__subheading">{{ section.settings.subheading | escape | newline_to_br }}</p>{%- endif -%}
       </div>
-      <div class="monte-details__media">
+      <monte-inline-video class="monte-details__media">
         {%- if section.settings.video != blank -%}
-          {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '1440x', class: 'monte-details__video' }}
+          {% render 'monte-deferred-video', video: section.settings.video, video_class: 'monte-details__video', poster_width: 1080 %}
         {%- elsif section.settings.image != blank -%}
           {{ section.settings.image | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '375,750,1100,1440,1800', sizes: '(min-width: 1000px) 50vw, 100vw' }}
         {%- else -%}
           {{ 'image' | placeholder_svg_tag: 'placeholder monte-media-placeholder' }}
         {%- endif -%}
-      </div>
+      </monte-inline-video>
       <div class="monte-details__list">
         {%- for block in section.blocks -%}
           <details is="monte-detail-disclosure" class="monte-details__item" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>

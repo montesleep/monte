@@ -669,6 +669,11 @@ class MonteUgcStories extends DialogElement {
 }
 if (!customElements.get('monte-ugc-stories')) customElements.define('monte-ugc-stories', MonteUgcStories);
 
+// Hydrate only the selected clip, including when PhotoSwipe builds adjacent slides.
+function loadGalleryClip(video) {
+  if (video.dataset.clip && !video.hasAttribute('src')) video.src = video.dataset.clip;
+}
+
 class MonteProductMedia extends HTMLElement {
   connectedCallback() {
     this.abort = new AbortController(); const signal = this.abort.signal;
@@ -707,7 +712,12 @@ class MonteProductMedia extends HTMLElement {
   }
   syncVideos() {
     this.querySelectorAll('video').forEach(video => {
-      if (this.visibleVideos.has(video) && !document.hidden && !this.lightboxOpen) { video.muted = true; video.controls = false; video.play().catch(() => {}); }
+      if (this.visibleVideos.has(video) && !document.hidden && !this.lightboxOpen) {
+        video.muted = true;
+        video.controls = false;
+        loadGalleryClip(video);
+        video.play().catch(() => {});
+      }
       else video.pause();
     });
   }
@@ -762,7 +772,10 @@ class MonteProductMedia extends HTMLElement {
       this._photoswipe.on('beforeOpen', () => { this.lightboxOpen = true; this.closest('monte-builder-dialog')?.focusTrap.pause(); this.syncVideos(); });
       const play = ({ content }) => {
         const video = content.element?.querySelector('video');
-        if (video && content.slide?.isActive) video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+        if (video && content.slide?.isActive) {
+          loadGalleryClip(video);
+          video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+        }
       };
       this._photoswipe.on('contentActivate', play);
       this._photoswipe.on('contentAppend', play);
@@ -774,7 +787,8 @@ class MonteProductMedia extends HTMLElement {
       const video = item.querySelector('video'), image = item.querySelector('img');
       if (video) {
         const clone = video.cloneNode(true); clone.className = 'mp-lightbox-video'; clone.controls = true; clone.muted = false; clone.loop = false; clone.removeAttribute('muted'); clone.removeAttribute('autoplay'); clone.removeAttribute('loop'); clone.setAttribute('controls', '');
-        return { html: clone.outerHTML, width: video.videoWidth || 900, height: video.videoHeight || 1350 };
+        if (clone.dataset.clip) clone.removeAttribute('src');
+        return { html: clone.outerHTML, width: video.videoWidth || video.width || 900, height: video.videoHeight || video.height || 1350 };
       }
       return { src: image.currentSrc || image.src, srcset: image.srcset, msrc: image.currentSrc || image.src, width: image.naturalWidth || Number(image.width), height: image.naturalHeight || Number(image.height), alt: image.alt, thumbnailElement: image, thumbCropped: true };
     });

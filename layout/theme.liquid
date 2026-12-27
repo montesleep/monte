@@ -29,6 +29,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {%- endif -%}
     <title>{% if page_title == blank %}{{ shop.name }}{% else %}{{ page_title }}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% endif %}</title>
 
+    {%- if request.page_type == 'collection' and collection.handle == 'all' and page_description == blank -%}
+      {%- assign page_description = 'Porównaj maski do spania, poszewki 50 × 70 cm, scrunchies i gotowe zestawy Monté z jedwabiu morwowego 22 momme.' -%}
+    {%- endif -%}
     {%- if page_description -%}
       <meta name="description" content="{{ page_description | escape }}">
     {%- endif -%}
@@ -45,15 +48,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">
 
-    {%- unless settings.heading_font.system? -%}
-      <link rel="preload" href="{{ settings.heading_font | font_url }}" as="font" type="font/woff2" crossorigin>
-    {%- endunless -%}
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    {%- if request.page_type == 'index' or request.page_type == 'collection' or request.page_type == 'product' -%}
+      {%- if request.page_type == 'index' and content_for_layout contains 'monte-paper-home-mobile.jpg' -%}
+        <link rel="preload" as="image" media="(max-width: 699px)" href="{{ 'monte-paper-home-mobile.jpg' | asset_url }}" fetchpriority="high">
+      {%- endif -%}
+      {%- if request.page_type == 'collection' and content_for_layout contains 'monte-paper-collection-mobile.jpg' -%}
+        <link rel="preload" as="image" media="(max-width: 699px)" href="{{ 'monte-paper-collection-mobile.jpg' | asset_url }}" fetchpriority="high">
+      {%- endif -%}
+      <link rel="preload" href="https://cdn.shopify.com/s/files/1/1018/4258/3886/files/PPMori-Regular.ttf?v=1774251856" as="font" type="font/ttf" crossorigin>
+      <link rel="preload" href="https://cdn.shopify.com/s/files/1/1018/4258/3886/files/PPPangaia-Medium.ttf?v=1774251783" as="font" type="font/ttf" crossorigin>
+    {%- endif -%}
 
-    {%- unless settings.text_font.system? -%}
-      <link rel="preload" href="{{ settings.text_font | font_url }}" as="font" type="font/woff2" crossorigin>
-    {%- endunless -%}
-
-    {%- render 'social-meta-tags' -%}
+    {%- render 'social-meta-tags', page_description: page_description -%}
     {%- render 'microdata-schema' -%}
     {%- render 'css-variables' -%}
     {%- render 'js-variables' -%}
@@ -88,7 +95,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {%- if template.suffix == 'listicle-v3' -%}
       <style>shopify-chat, #shopify-inbox-chat, #shopify-chat { display: none !important; }</style>
     {%- endif -%}
-    <script src="https://t.contentsquare.net/uxa/683a72bf5a2da.js"></script>
+    <script defer src="https://t.contentsquare.net/uxa/683a72bf5a2da.js"></script>
     {{- 'monte-paper-campaigns.css' | asset_url | stylesheet_tag -}}
     <script type="module" src="{{ 'monte-paper-campaigns.js' | asset_url }}"></script>
   </head>

@@ -40,13 +40,13 @@
     -%}
     <reveal-items margin="0px">
       <article class="msc-row{% if parity == 0 %} msc-row--reverse{% endif %}" data-component-color="{{ color_name | escape }}" data-component-product="{{ component.handle | escape }}" {{ block.shopify_attributes }}>
-        <div class="msc-media">
+        <monte-inline-video class="msc-media">
           {%- if video.media_type == 'video' -%}
-            {{ video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '1100x' }}
+            {% render 'monte-deferred-video', video: video, poster_width: 1080 %}
           {%- else -%}
             {{ 'image' | placeholder_svg_tag: 'placeholder monte-media-placeholder' }}
           {%- endif -%}
-        </div>
+        </monte-inline-video>
         <div class="msc-copy">
           {% if block.settings.heading != blank %}<h3>{{ block.settings.heading | escape }}</h3>{% endif %}
           {% if block.settings.description != blank %}<div class="msc-description prose">{{ block.settings.description }}</div>{% endif %}
@@ -56,6 +56,8 @@
   {%- endfor -%}
 {%- endcapture -%}
 {%- if rows != blank -%}
+  <script type="module" src="{{ 'monte-inline-video.js' | asset_url }}"></script>
+
   {{ 'monte-set-components.css' | asset_url | stylesheet_tag }}
   <div class="msc" style="--msc-heading:{{ section.settings.heading_color }};--msc-text:{{ section.settings.text_color }};--msc-top:{{ section.settings.padding_top }}px;--msc-bottom:{{ section.settings.padding_bottom }}px;--msc-mobile-top:{{ section.settings.padding_top_mobile }}px;--msc-mobile-bottom:{{ section.settings.padding_bottom_mobile }}px;">
     {% if section.settings.heading != blank %}<reveal-items margin="0px"><h2 class="msc-heading">{{ section.settings.heading | escape }}</h2></reveal-items>{% endif %}

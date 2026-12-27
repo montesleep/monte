@@ -11,7 +11,7 @@
   endif
 -%}
 {%- unless campaign_handle == '__hidden__' -%}
-{%- if section.settings.monte_hero -%}{{ 'monte-hero.css' | asset_url | stylesheet_tag }}{%- endif -%}
+{%- if section.settings.monte_hero -%}{{ 'monte-hero.css' | asset_url | stylesheet_tag: preload: true }}{%- endif -%}
 {%- comment -%}
 ------------------------------------------------------------------------------------------------------------------------
 CSS
@@ -153,7 +153,7 @@ LIQUID
             {%- elsif section.settings.monte_hero and request.page_type == 'index' and forloop.first -%}
               <picture>
                 <source media="(max-width: 699px)" srcset="{% if block.settings.mobile_image != blank %}{{ block.settings.mobile_image | image_url: width: 900 }}{% else %}{{ 'monte-paper-home-mobile.jpg' | asset_url }}{% endif %}">
-                <img src="{{ 'monte-paper-home-desktop.jpg' | asset_url }}" alt="" width="1424" height="620" fetchpriority="high">
+                <img src="{{ 'monte-paper-home-desktop.jpg' | asset_url }}" loading="eager" alt="" width="1424" height="620" fetchpriority="high">
               </picture>
             {%- else -%}
               {%- capture placeholder_image -%}{% cycle 'placeholder': 'lifestyle-1', 'lifestyle-2' %}{%- endcapture -%}

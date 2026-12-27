@@ -99,6 +99,13 @@
             "answer": "<p>Jedwabne maski do spania, poszewki na poduszki oraz scrunchies. Każdy produkt powstaje z tego samego materiału: jedwabiu morwowego 22 momme.</p>"
           }
         },
+        "question3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Jak działają rabaty przy zakupie kilku sztuk?",
+            "answer": "<p>Jedną sztukę kupujesz w cenie regularnej. Przy zakupie 2 sztuk otrzymujesz 10% rabatu na obie. Przy 3 sztukach rabat obejmuje parę, a trzecią kupujesz w cenie regularnej. Jeśli wybierzesz 4 sztuki, zapłacisz za 3. To 25% rabatu na całą czwórkę.</p><p>Rabaty naliczamy osobno dla masek, poszewek i scrunchies. Możesz łączyć kolory tego samego rodzaju produktu.</p>"
+          }
+        },
         "question4": {
           "type": "faq_item",
           "settings": {
@@ -117,6 +124,7 @@
       "block_order": [
         "question1",
         "question2",
+        "question3",
         "question4",
         "question5"
       ],
@@ -381,14 +389,14 @@
           "type": "faq_item",
           "settings": {
             "question": "Jak prać jedwabne produkty Monté?",
-            "answer": "<p>Pierz ręcznie w zimnej wodzie (maks. 30°C) z delikatnym detergentem do jedwabiu. Nie używaj wybielaczy ani środków z enzymami.</p>"
+            "answer": "<p>Maskę i scrunchie najlepiej prać ręcznie. Poszewkę możesz prać ręcznie lub w pralce na programie do jedwabiu. Używaj płynu do jedwabiu i wody o temperaturze do 30°C. Unikaj wybielaczy i środków z enzymami.</p>"
           }
         },
         "question2": {
           "type": "faq_item",
           "settings": {
             "question": "Czy mogę prać jedwab w pralce?",
-            "answer": "<p>Tak, jeśli Twoja pralka ma program do jedwabiu lub delikatny. Włóż produkt do siateczki na pranie, ustaw zimną wodę, delikatny detergent i niskie wirowanie. Pranie ręczne jest najłagodniejsze, ale delikatny program maszynowy również jest bezpieczny.</p>"
+            "answer": "<p>W pralce możesz prać poszewkę. Włóż ją do woreczka ochronnego, wybierz program do jedwabiu w temperaturze do 30°C i ustaw niskie obroty wirowania. Maskę i scrunchie zalecamy prać ręcznie.</p>"
           }
         },
         "question3": {

@@ -66,7 +66,6 @@ class MonteProductDetails extends HTMLElement {
       video.disablePictureInPicture = true;
       video.setAttribute('tabindex', '-1');
       video.setAttribute('disableRemotePlayback', '');
-      video.play().catch(() => {});
     }
 
     const tick = now => {

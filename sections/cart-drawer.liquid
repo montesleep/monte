@@ -21,8 +21,8 @@
             <div class="monte-cart-empty-copy">
               <div class="monte-cart-illustration {% if section.settings.empty_image == blank and section.settings.empty_video == blank %}monte-cart-illustration--default{% endif %}">
                 {%- if section.settings.empty_video != blank -%}{{ section.settings.empty_video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
-                {%- elsif section.settings.empty_image != blank -%}{{ section.settings.empty_image | image_url: width: 440 | image_tag: sizes: '220px', widths: '172,220,344,440' }}
-                {%- else -%}<img src="{{ 'monte-cart-empty.png' | asset_url }}" width="220" height="220" alt="">{%- endif -%}
+                {%- elsif section.settings.empty_image != blank -%}{{ section.settings.empty_image | image_url: width: 440 | image_tag: loading: 'lazy', fetchpriority: 'low', sizes: '220px', widths: '172,220,344,440' }}
+                {%- else -%}<img src="{{ 'monte-cart-empty.png' | asset_url }}" loading="lazy" fetchpriority="low" decoding="async" width="220" height="220" alt="">{%- endif -%}
               </div>
               <h3>{{ section.settings.empty_heading | escape }}</h3><p>{{ section.settings.empty_text | escape }}</p>
             </div>

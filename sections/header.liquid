@@ -16,8 +16,8 @@ the underlying logic of the menu.
 {%- assign monte_header = false -%}
 {%- if section.settings.layout == 'monte' -%}
   {%- assign monte_header = true -%}
-  {{- 'monte-header.css' | asset_url | stylesheet_tag -}}
-  {{- 'monte-navigation.css' | asset_url | stylesheet_tag -}}
+  <style>{{ 'monte-header.css' | inline_asset_content }}</style>
+  <style>{{ 'monte-navigation.css' | inline_asset_content }}</style>
   <script type="module" src="{{ 'monte-navigation.js' | asset_url }}"></script>
 {%- endif -%}
 

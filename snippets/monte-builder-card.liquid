@@ -1,5 +1,6 @@
 {%- liquid
   assign variant = product.selected_or_first_available_variant
+  assign card_alt = product.featured_media.alt | default: product.title
   assign product_group = product.metafields.custom.product_group.value
   assign current_color = nil
   for color in product_group.colors.value
@@ -26,7 +27,7 @@
 -%}
 <article class="monte-product-card mb-card" data-builder-card data-id="{{ variant.id }}">
   <button type="button" class="monte-product-card__media mb-preview" data-builder-preview aria-label="Zobacz {{ title | strip_html | escape }} — {{ color_label | escape }}">
-    {%- if product.featured_media -%}{{ product.featured_media | image_url: width: 1000 | image_tag: class: 'monte-product-card__image', loading: 'lazy', widths: '180,360,600,1000', sizes: '(min-width: 1000px) 22vw, 45vw', alt: '' }}{%- else -%}{{ 'product-1' | placeholder_svg_tag }}{%- endif -%}
+    {%- if product.featured_media -%}{{ product.featured_media | image_url: width: 1000 | image_tag: class: 'monte-product-card__image', loading: 'lazy', widths: '180,360,600,1000', sizes: '(min-width: 1000px) 22vw, 45vw', alt: card_alt }}{%- else -%}{{ 'product-1' | placeholder_svg_tag }}{%- endif -%}
     {% render 'product-badges', product: product, variant: variant, types: 'monte_status', monte_status_overridden: use_group, monte_status_override: current_color.badge.value, class: 'monte-product-card__badges' %}
   </button>
   <div class="monte-product-card__info">

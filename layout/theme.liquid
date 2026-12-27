@@ -83,11 +83,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {{ content_for_header }}
 
     {{- 'theme.css' | asset_url | stylesheet_tag: preload: true -}}
-    {{- 'monte-button-motion.css' | asset_url | stylesheet_tag -}}
-    {{- 'monte-soft-reveal.css' | asset_url | stylesheet_tag -}}
+    <style>{{ 'monte-button-motion.css' | inline_asset_content }}</style>
+    <style>{{ 'monte-soft-reveal.css' | inline_asset_content }}</style>
     <script type="module" src="{{ 'monte-soft-reveal.js' | asset_url }}"></script>
     <script type="module" src="{{ 'monte-button-motion.js' | asset_url }}"></script>
-    {{- 'monte-smooth-scroll.css' | asset_url | stylesheet_tag -}}
+    <style>{{ 'monte-smooth-scroll.css' | inline_asset_content }}</style>
     <script type="module" src="{{ 'monte-smooth-scroll.js' | asset_url }}" data-monte-lenis-src="{{ 'monte-lenis-vendor.js' | asset_url }}"></script>
     {%- if request.page_type == 'policy' -%}
       {{- 'monte-policy.css' | asset_url | stylesheet_tag -}}
@@ -96,7 +96,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <style>shopify-chat, #shopify-inbox-chat, #shopify-chat { display: none !important; }</style>
     {%- endif -%}
     <script defer src="https://t.contentsquare.net/uxa/683a72bf5a2da.js"></script>
-    {{- 'monte-paper-campaigns.css' | asset_url | stylesheet_tag -}}
+    <style>{{ 'monte-paper-campaigns.css' | inline_asset_content }}</style>
     <script type="module" src="{{ 'monte-paper-campaigns.js' | asset_url }}"></script>
   </head>
 

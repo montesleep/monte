@@ -11,7 +11,7 @@
   endif
 -%}
 {%- unless campaign_handle == '__hidden__' -%}
-{%- if section.settings.monte_hero -%}{{ 'monte-hero.css' | asset_url | stylesheet_tag: preload: true }}{%- endif -%}
+{%- if section.settings.monte_hero -%}<style>{{ 'monte-hero.css' | inline_asset_content }}</style>{%- endif -%}
 {%- comment -%}
 ------------------------------------------------------------------------------------------------------------------------
 CSS

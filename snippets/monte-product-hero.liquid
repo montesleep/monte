@@ -1,5 +1,5 @@
 {{ 'monte-product-hero.css' | asset_url | stylesheet_tag: preload: true }}
-{{ 'monte-ugc-stories.css' | asset_url | stylesheet_tag }}
+<style>{{ 'monte-ugc-stories.css' | inline_asset_content }}</style>
 <script type="module" src="{{ 'monte-product-hero.js' | asset_url }}"></script>
 <script type="module" src="{{ 'monte-faq.js' | asset_url }}"></script>
 {%- liquid

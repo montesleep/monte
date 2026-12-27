@@ -1,4 +1,4 @@
-{{ 'monte-collection-hero.css' | asset_url | stylesheet_tag: preload: true }}
+<style>{{ 'monte-collection-hero.css' | inline_asset_content }}</style>
 {%- liquid
   assign design_images = design_images | default: section.settings.design_images
   assign hero_heading = hero_heading | default: section.settings.heading

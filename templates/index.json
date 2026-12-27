@@ -435,14 +435,14 @@
           "type": "faq_item",
           "settings": {
             "question": "Jak wygląda dostawa?",
-            "answer": "<p>Zamówienia wysyłamy z Polski kurierem InPost na terenie całego kraju. Dostawa kosztuje 11,99 zł, a przy zamówieniu od 250 zł jest bezpłatna. Po nadaniu paczki otrzymasz e-mail z linkiem do jej śledzenia.</p>"
+            "answer": "<p>Wysyłamy wyłącznie kurierem InPost na terenie Polski. Dostawa kosztuje 11,99 zł. Od 250 zł po uwzględnieniu wszystkich rabatów jest bezpłatna. Po nadaniu paczki otrzymasz e-mail z linkiem do jej śledzenia.</p>"
           }
         },
         "faq_item_q4MBdR": {
           "type": "faq_item",
           "settings": {
             "question": "Co jeśli produkt nie przypadnie mi do gustu?",
-            "answer": "<p>Na zgłoszenie zwrotu masz 30 dni od otrzymania zamówienia. Napisz na <span style=\"text-decoration:underline\">hello@montesleep.com</span>, podając numer zamówienia, a przeprowadzimy Cię przez kolejne kroki. Szczegółowe warunki znajdziesz w naszej <a href=\"/policies/refund-policy\" target=\"_blank\" title=\"Refund Policy\">Polityce zwrotów</a>.</p>"
+            "answer": "<p>Na zgłoszenie zwrotu masz 30 dni od odbioru zamówienia. Przez pierwsze 14 dni możesz odstąpić od umowy bez podawania przyczyny. Otwarcie lub brak oryginalnego opakowania nie wyklucza zwrotu. Od 15. do 30. dnia przyjmujemy produkty nieużywane, nieprane i nieuszkodzone w oryginalnym opakowaniu.</p><p>Napisz na <a href=\"mailto:hello@montesleep.com\">hello@montesleep.com</a> i podaj numer zamówienia. Szczegóły znajdziesz w naszej <a href=\"/policies/refund-policy\">Polityce zwrotów</a>.</p>"
           }
         }
       },

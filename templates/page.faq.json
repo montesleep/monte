@@ -103,14 +103,14 @@
           "type": "faq_item",
           "settings": {
             "question": "Jak mogę się z Wami skontaktować?",
-            "answer": "<p>Napisz do nas na <a href=\"mailto:hello@montesleep.com\">hello@montesleep.com</a> lub przez czat dostępny w prawym dolnym rogu strony. Odpowiadamy w ciągu 24 godzin w dni robocze.</p>"
+            "answer": "<p>Napisz do nas na <a href=\"mailto:hello@montesleep.com\">hello@montesleep.com</a> lub przez czat dostępny w prawym dolnym rogu strony. Odpowiadamy w ciągu 1–2 dni roboczych.</p>"
           }
         },
         "question5": {
           "type": "faq_item",
           "settings": {
             "question": "Jakie metody płatności akceptujecie?",
-            "answer": "<p>Płatności obsługuje Przelewy24: karta (Visa, Mastercard), BLIK i szybki przelew online.</p>"
+            "answer": "<p>Płatności obsługuje Przelewy24. Dostępne metody to karta Visa lub Mastercard, BLIK i szybki przelew online. Na obsługiwanych urządzeniach możesz też skorzystać z Apple Pay lub Google Pay.</p>"
           }
         }
       },
@@ -231,14 +231,14 @@
           "type": "faq_item",
           "settings": {
             "question": "Jak realizujecie wysyłkę i ile kosztuje?",
-            "answer": "<p>Wysyłamy kurierem InPost na terenie całej Polski. Dostawa kosztuje 11,99 zł, a przy zamówieniach od 250 zł jest bezpłatna.</p>"
+            "answer": "<p>Wysyłamy wyłącznie kurierem InPost na terenie Polski. Dostawa kosztuje 11,99 zł. Od 250 zł po uwzględnieniu wszystkich rabatów jest bezpłatna. Przy składaniu zamówienia nie można wybrać Paczkomatu.</p>"
           }
         },
         "question2": {
           "type": "faq_item",
           "settings": {
             "question": "Jak szybko otrzymam zamówienie?",
-            "answer": "<p>Zamówienia złożone do 18:00 w dni robocze wysyłamy tego samego dnia. Czas dostawy kurierem InPost to zwykle 1-2 dni robocze.</p>"
+            "answer": "<p>Opłacone zamówienia złożone w dni robocze do 18:00 wysyłamy tego samego dnia, a pozostałe w następnym dniu roboczym. Przesyłka zwykle dociera w ciągu 1–2 dni roboczych od nadania. Łącznie z przygotowaniem zamówienia zajmuje to zwykle 1–3 dni robocze.</p>"
           }
         },
         "question3": {
@@ -252,14 +252,14 @@
           "type": "faq_item",
           "settings": {
             "question": "Czy wysyłacie za granicę?",
-            "answer": "<p>Obecnie realizujemy dostawy tylko na terenie Polski. W sprawie wysyłki zagranicznej napisz na <a href=\"mailto:hello@montesleep.com\">hello@montesleep.com</a>.</p>"
+            "answer": "<p>Nie, zamówienia dostarczamy wyłącznie na terenie Polski.</p>"
           }
         },
         "question5": {
           "type": "faq_item",
           "settings": {
             "question": "Co jeśli nie będzie mnie w domu podczas dostawy?",
-            "answer": "<p>Przed doręczeniem otrzymasz powiadomienie, dzięki któremu możesz przekierować paczkę na inny adres lub do wygodnego paczkomatu, również przez aplikację InPost. Jeśli nie będzie Cię pod wskazanym adresem, kurier podejmie dwie próby dostawy. Jeśli obie się nie powiodą, paczka wróci do nas, a my skontaktujemy się z Tobą, żeby ustalić, czy wysłać ją ponownie, czy zwrócić pieniądze. Jeśli nie otrzymamy odpowiedzi, zwrócimy kwotę tą samą metodą płatności, którą opłacono zamówienie.</p>"
+            "answer": "<p>Po nadaniu przesyłki możesz skorzystać z opcji przekierowania do Paczkomatu, jeśli udostępni ją InPost. Jeśli kurier nie zastanie Cię w domu, spróbuje doręczyć paczkę ponownie lub zostawi awizo. Jeśli paczka do nas wróci, skontaktujemy się z Tobą e-mailem w sprawie ponownej wysyłki.</p>"
           }
         }
       },
@@ -298,42 +298,49 @@
           "type": "faq_item",
           "settings": {
             "question": "Jaką macie politykę zwrotów?",
-            "answer": "<p>Dajemy 30 nocy na decyzję. Jeśli zmienisz zdanie, napisz do nas na <a href=\"mailto:hello@montesleep.com\">hello@montesleep.com</a>, a wyślemy instrukcję zwrotu oraz kod do bezpłatnego nadania paczki. Produkt musi być nieużywany i w oryginalnym opakowaniu. Nie wysyłaj paczki samodzielnie za pobraniem, taka przesyłka nie zostanie przyjęta i wróci do Ciebie.</p>"
+            "answer": "<p>Na zgłoszenie zwrotu masz 30 dni od odbioru zamówienia. Jeśli produkty dotarły osobno, termin liczymy od odbioru ostatniego z nich.</p><p>Przez pierwsze 14 dni możesz odstąpić od umowy bez podawania przyczyny. Otwarcie lub brak oryginalnego opakowania nie wyklucza zwrotu. Od 15. do 30. dnia przyjmujemy produkty nieużywane, nieprane i nieuszkodzone w oryginalnym opakowaniu. Szczegóły znajdziesz w naszej <a href=\"/policies/refund-policy\">Polityce zwrotów</a>.</p>"
           }
         },
         "question2": {
           "type": "faq_item",
           "settings": {
-            "question": "Dlaczego produkt musi być nieużywany?",
-            "answer": "<p>Ze względów higienicznych. Nasze produkty mają bezpośredni kontakt ze skórą i włosami, dlatego możemy przyjąć zwrot tylko wtedy, gdy nie były używane i mają oryginalne opakowanie.</p>"
+            "question": "Czy mogę otworzyć opakowanie i sprawdzić produkt?",
+            "answer": "<p>Tak. Możesz obejrzeć produkt, dotknąć jedwabiu i sprawdzić kolor, wymiary lub zapięcie. Dołącz do zwrotu pudełko prezentowe Monté w przypadku maski lub poszewki, a w przypadku scrunchie jej woreczek.</p><p>Przez pierwsze 14 dni brak opakowania nie wyklucza zwrotu. Jeśli produkt stracił na wartości z powodu braku opakowania lub używania go w sposób wykraczający poza sprawdzenie, możemy obniżyć zwracaną kwotę o rzeczywistą utratę wartości. Wyjaśnimy Ci powód i wysokość obniżki. Od 15. do 30. dnia wymagamy oryginalnego opakowania.</p>"
           }
         },
         "question3": {
           "type": "faq_item",
           "settings": {
             "question": "Czy zwrot jest bezpłatny?",
-            "answer": "<p>Tak. Koszt zwrotu pokrywamy my. Po zgłoszeniu wyślemy Ci bezpłatny kod zwrotny InPost, którym nadasz paczkę w dowolnym paczkomacie.</p>"
+            "answer": "<p>Tak. Po zgłoszeniu zwrotu otrzymasz e-mailem kod do bezpłatnego nadania paczki w Paczkomacie InPost. Nie musisz drukować etykiety.</p>"
           }
         },
         "question4": {
           "type": "faq_item",
           "settings": {
             "question": "Jak zwrócić produkt krok po kroku?",
-            "answer": "<p>Napisz na <a href=\"mailto:hello@montesleep.com\">hello@montesleep.com</a> z numerem zamówienia. Odpiszemy w ciągu 24 godzin, prześlemy instrukcję oraz bezpłatny kod InPost, którym nadasz paczkę w dowolnym paczkomacie.</p>"
+            "answer": "<p>Napisz na <a href=\"mailto:hello@montesleep.com\">hello@montesleep.com</a> i podaj numer zamówienia. Nie musisz podawać powodu. Odpowiemy w ciągu 1–2 dni roboczych i wyślemy Ci kod InPost. Zabezpiecz produkt na czas transportu i nadaj paczkę w Paczkomacie. Na odesłanie produktu masz 14 dni od zgłoszenia zwrotu.</p>"
           }
         },
         "question5": {
           "type": "faq_item",
           "settings": {
             "question": "Kiedy otrzymam zwrot pieniędzy?",
-            "answer": "<p>Pełną kwotę zwracamy w ciągu 14 dni od otrzymania przesyłki, tą samą metodą płatności. Zwykle pieniądze są widoczne na koncie w ciągu 1-3 dni roboczych, w zależności od banku.</p>"
+            "answer": "<p>Pieniądze zwracamy w dniu odbioru przesyłki, najpóźniej w ciągu 14 dni od otrzymania zgłoszenia zwrotu. Możemy wstrzymać zwrot do chwili, gdy otrzymamy produkt lub potwierdzenie nadania, zależnie od tego, co nastąpi wcześniej.</p><p>Środki zwracamy tą samą metodą płatności. Zaksięgowanie zwykle trwa kilka dni. Jeśli zwracasz całe zamówienie, oddajemy też koszt najtańszej oferowanej dostawy, o ile została opłacona.</p>"
           }
         },
         "question6": {
           "type": "faq_item",
           "settings": {
             "question": "Co jeśli produkt jest wadliwy lub uszkodzony w transporcie?",
-            "answer": "<p>Napisz do nas na <a href=\"mailto:hello@montesleep.com\">hello@montesleep.com</a>, najlepiej ze zdjęciem. Zajmiemy się reklamacją i ustalimy wymianę lub zwrot, a koszty odesłania w takim przypadku pokrywamy my.</p>"
+            "answer": "<p>Opisz problem w wiadomości na <a href=\"mailto:hello@montesleep.com\">hello@montesleep.com</a>. Możesz dołączyć zdjęcia, ale nie są wymagane. Na reklamację odpowiemy w ciągu 14 dni kalendarzowych od jej otrzymania. Pokrywamy koszty uzasadnionej reklamacji, w tym koszt odesłania produktu.</p>"
+          }
+        },
+        "question7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Czy mogę zwrócić część zestawu lub zamówienia z rabatem ilościowym?",
+            "answer": "<p>Tak. Przy częściowym zwrocie gotowego zestawu, zestawu z kreatora lub produktów z promocji ilościowej od zapłaconej za nie kwoty odejmujemy pełne ceny zatrzymanych produktów z dnia zakupu. Jeśli wynik wynosi 0 zł lub mniej, nic nie zwracamy i nie musisz dopłacać.</p><p>Jeśli za zestaw płacisz 465,80 zł i zatrzymujesz poszewkę o pełnej cenie 319 zł, zwrot wyniesie 146,80 zł.</p>"
           }
         }
       },
@@ -343,6 +350,7 @@
         "question3",
         "question4",
         "question5",
+        "question7",
         "question6"
       ],
       "name": "Zwroty i gwarancja",
@@ -446,7 +454,7 @@
       "name": "Monté Contact Form",
       "settings": {
         "title": "Nie znalazłeś odpowiedzi?",
-        "content": "<p>Odpowiadamy na każdą wiadomość w ciągu 24 godzin.</p>",
+        "content": "<p>Odpowiadamy w ciągu 1–2 dni roboczych.</p>",
         "content_style": "standard",
         "name_placeholder": "Imię",
         "email_placeholder": "E-mail",

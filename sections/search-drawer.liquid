@@ -1,4 +1,9 @@
-{{ 'monte-search.css' | asset_url | stylesheet_tag }}
+{%- assign drawer_styles = 'monte-search.css' | inline_asset_content -%}
+{%- if drawer_styles != blank -%}
+  <style>{{ drawer_styles }}</style>
+{%- else -%}
+  {{ 'monte-search.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 <script type="module" src="{{ 'monte-search.js' | asset_url }}"></script>
 <monte-search-drawer id="search-drawer" class="drawer search-drawer monte-search" tabindex="-1" aria-label="{{ 'search.general.title' | t | escape }}" data-section-id="{{ section.id }}" {% if request.design_mode %}handle-section-events{% endif %}
   style="--search-surface: {{ section.settings.background }}; --search-card: {{ section.settings.card_color }}; --search-text: {{ section.settings.text_color }}; --search-secondary: {{ section.settings.secondary_color }}; --search-disabled: {{ section.settings.disabled_color }}; --search-border: {{ section.settings.border_color }}; --search-sale-bg: {{ section.settings.discount_background }}; --search-sale-text: {{ section.settings.discount_color }}; --search-compare: {{ section.settings.compare_color }}; --search-inverse: {{ section.settings.inverse_color }};">

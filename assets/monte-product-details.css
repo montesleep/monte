@@ -7,7 +7,7 @@
 .monte-details__subheading { margin: 0; font: 400 14px/1.5 var(--text-font-family); color: var(--md-secondary); overflow-wrap: anywhere; }
 .monte-details__media { position: relative; overflow: hidden; border-radius: 16px; height: 280px; min-width: 0; background: #eee7e0; }
 .monte-details__media > :is(img, video, svg) { display: block; width: 100%; height: 100%; object-fit: cover; }
-.monte-details__video { pointer-events: none; }
+.monte-details__video:not([controls]) { pointer-events: none; }
 .monte-details__list { min-width: 0; align-self: end; }
 .monte-details__item { border-bottom: 1px dashed var(--md-border); }
 .monte-details__question { display: flex; align-items: center; gap: 20px; padding: 20px 0; list-style: none; cursor: pointer; color: var(--md-primary); }

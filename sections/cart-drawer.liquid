@@ -1,4 +1,9 @@
-{{ 'monte-cart.css' | asset_url | stylesheet_tag }}
+{%- assign drawer_styles = 'monte-cart.css' | inline_asset_content -%}
+{%- if drawer_styles != blank -%}
+  <style>{{ drawer_styles }}</style>
+{%- else -%}
+  {{ 'monte-cart.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 <script type="module" src="{{ 'monte-cart.js' | asset_url }}"></script>
 <style>@font-face { font-family: 'PP Mori Extrabold'; src: url('https://cdn.shopify.com/s/files/1/1018/4258/3886/files/PPMori-Extrabold.ttf?v=1788241598') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }</style>
 {%- capture amount_placeholder -%}{% raw %}{{ amount }}{% endraw %}{%- endcapture -%}

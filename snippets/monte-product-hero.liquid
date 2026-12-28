@@ -31,7 +31,7 @@
           {%- for media in product.media -%}
             <button type="button" class="mp-gallery-slide" data-lightbox-item data-media-id="{{ media.id }}" aria-label="{{ media.alt | default: product.title | escape }} — {{ forloop.index }}">
               {%- if media.media_type == 'video' -%}
-                {% render 'monte-deferred-video', video: media, gallery: true, poster_width: 640 %}
+                {% render 'monte-deferred-video', video: media, eager_poster: forloop.first, poster_width: 640 %}
               {%- else -%}
                 {%- liquid
                   assign loading = 'lazy'
@@ -42,7 +42,7 @@
                   endif
                   assign photo_alt = media.alt | default: product.title
                 -%}
-                {{ media.preview_image | image_url: width: 2000 | image_tag: alt: photo_alt, loading: loading, preload: forloop.first, fetchpriority: priority, widths: '375,750,1000,1400,2000', sizes: '(min-width: 1000px) 50vw, 100vw' }}
+                {{ media.preview_image | image_url: width: 2000 | image_tag: alt: photo_alt, loading: loading, preload: forloop.first, fetchpriority: priority, widths: '320,375,480,640,700,750,800,900,1000,1120,1200,1400,1600,2000', sizes: '(min-width: 1000px) calc(59.375vw - 175px), calc(100vw - 40px)' }}
               {%- endif -%}
             </button>
           {%- else -%}<div class="mp-gallery-slide">{{ 'product-1' | placeholder_svg_tag }}</div>{%- endfor -%}
@@ -55,7 +55,7 @@
           </div>
         {%- endif -%}
       </div>
-      {%- if product.media.size > 1 or product.media.first.media_type == 'image' -%}<div class="mp-gallery-thumbs{% if product.media.size == 1 %} mp-gallery-thumbs--single{% endif %}" aria-label="Miniatury">{%- for media in product.media -%}<button type="button" data-gallery-index="{{ forloop.index0 }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="Zdjęcie {{ forloop.index }}">{{ media.preview_image | image_url: width: 128 | image_tag: loading: 'lazy', width: 64, height: 64 }}</button>{%- endfor -%}</div>{%- endif -%}
+      {%- if product.media.size > 1 or product.media.first.media_type == 'image' -%}<div class="mp-gallery-thumbs{% if product.media.size == 1 %} mp-gallery-thumbs--single{% endif %}" aria-label="Miniatury">{%- for media in product.media -%}<button type="button" data-gallery-index="{{ forloop.index0 }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="Zdjęcie {{ forloop.index }}">{{ media.preview_image | image_url: width: 128 | image_tag: loading: 'lazy', fetchpriority: 'low', width: 64, height: 64 }}</button>{%- endfor -%}</div>{%- endif -%}
     </monte-product-media>
     <div class="mp-info">
       <reveal-items class="mp-intro" margin="0px">

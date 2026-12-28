@@ -1,8 +1,12 @@
 <style>#shopify-section-{{ section.id }} { background: transparent; }</style>
 {{ 'monte-benefits.css' | asset_url | stylesheet_tag }}
+{%- assign icon_count = 0 -%}
 {%- capture benefit_items -%}
   {%- for block in section.blocks -%}
     {%- if block.settings.text != blank or block.settings.icon != blank or block.settings.builtin_icon != 'none' -%}
+      {%- if block.settings.icon != blank or block.settings.builtin_icon != 'none' -%}
+        {%- assign icon_count = icon_count | plus: 1 -%}
+      {%- endif -%}
       {%- render 'monte-benefit-item', block: block, duplicate: false -%}
     {%- endif -%}
   {%- endfor -%}
@@ -20,7 +24,10 @@
           {%- endfor -%}
         {%- endcapture -%}
         {%- comment -%}Copies keep the native Impact marquee filled even with one short benefit. Only the first group is exposed to assistive technology and the theme editor.{%- endcomment -%}
-        {%- for copy in (1..19) -%}
+        {%- comment -%}Each icon guarantees 32px + 20px spacing. Cover 700px after one full group scrolls away.{%- endcomment -%}
+        {%- assign min_group_width = icon_count | times: 52 | at_least: 40 -%}
+        {%- assign copies = 700.0 | divided_by: min_group_width | ceil -%}
+        {%- for copy in (1..copies) -%}
           <span class="monte-benefits__group" aria-hidden="true">{{ duplicate_items }}</span>
         {%- endfor -%}
       </marquee-text>

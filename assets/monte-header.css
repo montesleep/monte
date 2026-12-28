@@ -21,11 +21,9 @@
 .header--monte .header__logo-image { width: var(--monte-logo-mobile-width, 90px); }
 .monte-header-logo { display: block; }
 .monte-header-logo img { width: auto; height: auto; max-width: none; }
-.monte-header-logo__desktop { display: none; }
 .monte-header-icon { display: grid; place-items: center; width: 20px; height: 20px; position: relative; }
 .monte-header-icon img { width: auto; height: auto; max-width: none; }
 .monte-header-icon .monte-header-icon__custom { width: 20px; height: 20px; object-fit: contain; }
-.monte-header-icon__desktop { display: none; }
 .monte-header-icon--search > img:not(.monte-header-icon__custom) { position: absolute; top: .78125px; left: .78125px; }
 .header--monte .header__cart-count { top: 1px; inset-inline-start: 19px; inset-inline-end: auto; pointer-events: none; }
 .header--monte .count-bubble {
@@ -53,11 +51,7 @@ details[open] > summary > .monte-header-chevron { transform: rotate(180deg); }
   .header--monte .monte-header-desktop { display: flex; }
   .header--monte .header__link-list { gap: 0; }
   .header--monte .header__logo-image { width: var(--monte-logo-desktop-width, 135px); }
-  .monte-header-logo__mobile { display: none; }
-  .monte-header-logo__desktop { display: block; }
   .monte-header-icon { width: 24px; height: 24px; }
-  .monte-header-icon__mobile { display: none; }
-  .monte-header-icon__desktop { display: block; }
   .monte-header-icon .monte-header-icon__custom { width: 24px; height: 24px; }
   .monte-header-icon--search > img:not(.monte-header-icon__custom) { top: .9375px; left: .9375px; }
   .header--monte .header__cart-count { top: 2px; inset-inline-start: 22px; }

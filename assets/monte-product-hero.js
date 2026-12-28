@@ -670,7 +670,12 @@ class MonteUgcStories extends DialogElement {
 if (!customElements.get('monte-ugc-stories')) customElements.define('monte-ugc-stories', MonteUgcStories);
 
 // Hydrate only the selected clip, including when PhotoSwipe builds adjacent slides.
+function loadGalleryPoster(video) {
+  if (video.dataset.poster && !video.hasAttribute('poster')) video.poster = video.dataset.poster;
+}
+
 function loadGalleryClip(video) {
+  loadGalleryPoster(video);
   if (video.dataset.clip && !video.hasAttribute('src')) video.src = video.dataset.clip;
 }
 
@@ -680,6 +685,17 @@ class MonteProductMedia extends HTMLElement {
     this.track = this.querySelector('[data-media-track]'); this.items = [...this.querySelectorAll('[data-lightbox-item]')];
     this.gallery = this.classList.contains('mp-gallery'); this.index = 0; this.lastTick = performance.now(); this.elapsed = 0;
     this.visibleVideos = new Set(); this.visible = false;
+    if (this.gallery) {
+      // Let the first photo finish before fetching posters for the other slides.
+      const photo = this.items[0]?.querySelector('img');
+      const prepare = () => this.track.querySelectorAll('video[data-poster]').forEach(loadGalleryPoster);
+      if (photo && !photo.complete) {
+        photo.addEventListener('load', prepare, { once: true, signal });
+        photo.addEventListener('error', prepare, { once: true, signal });
+        this.addEventListener('pointerdown', prepare, { once: true, signal });
+        this.addEventListener('keydown', prepare, { once: true, signal });
+      } else prepare();
+    }
     this.visibility = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.target === this) this.visible = entry.isIntersecting;
@@ -702,8 +718,8 @@ class MonteProductMedia extends HTMLElement {
     this.track.addEventListener('scroll', () => this.update(), { passive: true, signal });
     document.addEventListener('visibilitychange', () => { this.lastTick = performance.now(); this.syncVideos(); }, { signal });
     this.addEventListener('shopify:block:select', event => { const item = event.target.closest('[data-lightbox-item]'); if (item) this.track.scrollTo({ left: item.offsetLeft - this.track.offsetLeft, behavior: 'smooth' }); }, { signal });
-    this.resize = new ResizeObserver(() => this.update()); this.resize.observe(this.track);
-    this.update(); if (this.gallery && this.hasAttribute('data-rotate')) this.tick();
+    this.resize = new ResizeObserver(() => this.update(true)); this.resize.observe(this.track);
+    this.update(true);
   }
   disconnectedCallback() {
     this.abort?.abort(); this.resize?.disconnect(); this.visibility?.disconnect(); cancelAnimationFrame(this.frame);
@@ -711,6 +727,12 @@ class MonteProductMedia extends HTMLElement {
     this.querySelectorAll('video').forEach(video => video.pause()); this._photoswipe?.destroy(); this._photoswipe = null;
   }
   syncVideos() {
+    cancelAnimationFrame(this.frame);
+    if (this.gallery && this.hasAttribute('data-rotate') && this.items.length > 1 && this.visible &&
+        !document.hidden && !this.lightboxOpen && !navigator.connection?.saveData) {
+      this.lastTick = performance.now();
+      this.frame = requestAnimationFrame(time => this.tick(time));
+    }
     this.querySelectorAll('video').forEach(video => {
       if (this.visibleVideos.has(video) && !document.hidden && !this.lightboxOpen) {
         video.muted = true;
@@ -727,9 +749,11 @@ class MonteProductMedia extends HTMLElement {
     this.elapsed = 0; if (manual) this.pauseUntil = performance.now() + 10000;
     this.track.scrollTo({ left: index * this.track.clientWidth, behavior: reduced() ? 'instant' : 'smooth' });
   }
-  update() {
+  update(force = false) {
     if (this.gallery) {
-      const index = Math.round(this.track.scrollLeft / Math.max(1, this.track.clientWidth));
+      const position = Math.round(this.track.scrollLeft / Math.max(1, this.track.clientWidth));
+      const index = Math.max(0, Math.min(this.items.length - 1, position));
+      if (!force && index === this.index) return;
       if (index !== this.index) this.elapsed = 0;
       this.index = index;
       this.querySelectorAll('[data-gallery-index]').forEach(button => button.setAttribute('aria-current', String(Number(button.dataset.galleryIndex) === index)));
@@ -774,7 +798,12 @@ class MonteProductMedia extends HTMLElement {
         const video = content.element?.querySelector('video');
         if (video && content.slide?.isActive) {
           loadGalleryClip(video);
-          video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+          video.play().catch(error => {
+            if (error.name !== 'NotAllowedError' || !this.lightboxOpen || !content.slide?.isActive ||
+                !video.isConnected || document.hidden) return;
+            video.muted = true;
+            video.play().catch(() => {}); // The lightbox also offers native controls.
+          });
         }
       };
       this._photoswipe.on('contentActivate', play);

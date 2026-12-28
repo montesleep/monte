@@ -216,10 +216,10 @@ the underlying logic of the menu.
       {%- capture logo_content -%}
         {%- if monte_header and section.settings.use_brand_logo -%}
           <span class="sr-only">{{ shop.name }}</span>
-          <span class="monte-header-logo" aria-hidden="true">
-            <img class="monte-header-logo__mobile" src="{{ 'monte-header-logo-mobile.svg' | asset_url }}" width="90" height="16" alt="">
-            <img class="monte-header-logo__desktop" src="{{ 'monte-header-logo-desktop.svg' | asset_url }}" width="135" height="24" alt="">
-          </span>
+          <picture class="monte-header-logo" aria-hidden="true">
+            <source media="(min-width: 1150px)" srcset="{{ 'monte-header-logo-desktop.svg' | asset_url }}" width="135" height="24">
+            <img src="{{ 'monte-header-logo-mobile.svg' | asset_url }}" width="90" height="16" alt="">
+          </picture>
         {%- elsif section.settings.logo -%}
           {%- capture sizes -%}{{ section.settings.logo_max_width }}px{%- endcapture -%}
           {%- capture widths -%}{{ section.settings.logo_max_width | times: 2 | at_most: section.settings.logo.width }}, {{ section.settings.logo_max_width | times: 3 | at_most: section.settings.logo.width }}{%- endcapture -%}

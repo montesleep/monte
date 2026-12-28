@@ -40,7 +40,6 @@ class MonteProductDetails extends HTMLElement {
     this.editorSelected = false;
     if (this.active) this.select(this.active);
 
-    document.addEventListener('visibilitychange', () => { this.lastTime = null; }, { signal });
     this.addEventListener('focusin', () => this.pause(), { signal });
     this.addEventListener('click', event => {
       if (!event.target.closest('summary')) this.pause();
@@ -62,9 +61,8 @@ class MonteProductDetails extends HTMLElement {
     const video = this.querySelector('video');
     if (video) {
       video.muted = true;
-      video.controls = false;
       video.disablePictureInPicture = true;
-      video.setAttribute('tabindex', '-1');
+      if (!video.controls) video.setAttribute('tabindex', '-1');
       video.setAttribute('disableRemotePlayback', '');
     }
 
@@ -86,7 +84,20 @@ class MonteProductDetails extends HTMLElement {
       }
       this.frame = requestAnimationFrame(tick);
     };
-    if (this.rows.length > 1) this.frame = requestAnimationFrame(tick);
+    if (this.rows.length > 1) {
+      let visible = false;
+      const sync = () => {
+        cancelAnimationFrame(this.frame);
+        this.lastTime = null;
+        if (visible && !document.hidden && this.isConnected) this.frame = requestAnimationFrame(tick);
+      };
+      document.addEventListener('visibilitychange', sync, { signal });
+      this.observer = new IntersectionObserver(entries => {
+        visible = entries[entries.length - 1].isIntersecting;
+        sync();
+      });
+      this.observer.observe(this);
+    }
   }
 
   select(row, manual = false) {
@@ -113,6 +124,7 @@ class MonteProductDetails extends HTMLElement {
 
   disconnectedCallback() {
     this.controller?.abort();
+    this.observer?.disconnect();
     cancelAnimationFrame(this.frame);
   }
 }

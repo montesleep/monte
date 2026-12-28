@@ -9,14 +9,21 @@ class MonteInlineVideo extends HTMLElement {
     video.muted = true;
     const sync = () => {
       if (!this.isConnected || document.hidden) { video.pause(); return; }
-      if ((this.near || this.visible) && !video.hasAttribute('src')) {
-        if (video.dataset.poster) video.poster = video.dataset.poster;
-        video.preload = 'metadata';
-        video.src = video.dataset.clip;
+      if (this.near || this.visible) {
+        if (video.dataset.poster && !video.hasAttribute('poster')) video.poster = video.dataset.poster;
         this.prepare.disconnect();
       }
-      if (this.visible) video.play().catch(() => {});
-      else video.pause();
+      if (!this.visible) { video.pause(); return; }
+      if (!video.hasAttribute('src')) video.src = video.dataset.clip;
+      if (video.controls) return; // Respect manual pause after autoplay was declined.
+      const enableControls = () => {
+        video.controls = true;
+        video.removeAttribute('tabindex');
+      };
+      if (navigator.connection?.saveData) { enableControls(); return; }
+      video.play().catch(error => {
+        if (error.name === 'NotAllowedError' && this.isConnected && this.visible && !document.hidden) enableControls();
+      });
     };
     this.controller = new AbortController();
     document.addEventListener('visibilitychange', sync, { signal: this.controller.signal });

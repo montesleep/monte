@@ -135,6 +135,9 @@
     {%- if paper_key != blank -%}
       {%- render 'monte-paper-sale', key: paper_key, kind: 'announcement', placement: campaign_content -%}
     {%- else -%}
+    {%- if announcement_countdown and request.design_mode == false -%}
+      <script type="module" src="{{ 'monte-announcement-bar.js' | asset_url }}"></script>
+    {%- endif -%}
     <monte-announcement-bar
       class="monte-announcement{% unless announcement_countdown %} monte-announcement--text-only{% endunless %}"
       data-campaign-start="{{ campaign_start | escape }}"

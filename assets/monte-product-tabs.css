@@ -92,7 +92,11 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 32%, rgb(0 0 0 / .7) 93%);
+    background: linear-gradient(180deg, transparent 20%, rgb(0 0 0 / .45) 52%, rgb(0 0 0 / .7) 93%);
+  }
+  .monte-products__track:not(.monte-products__track--empty) .monte-catalog-promo h2 {
+    font-size: clamp(18px, 5.33vw, 24px);
+    text-wrap: balance;
   }
   .monte-products__track:not(.monte-products__track--empty) .monte-catalog-promo__button {
     width: 100%;

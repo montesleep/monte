@@ -167,7 +167,13 @@
         "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
         "disabled": false,
         "settings": {
-          "greeting_message": "Cześć! Masz pytanie o maskę lub zamówienie? Chętnie pomożemy.",
+          "greeting_message": "Cześć! 👋 Pomożemy Ci wybrać idealne produkty z jedwabiu. Masz pytanie o nasze maski, poszewki, scrunchies lub zestawy?",
+          "show_featured_products": true,
+          "featured_products": [
+            "jedwabna-maska-do-spania-midnight-blue",
+            "jedwabna-poszewka-na-poduszke-soft-ivory",
+            "jedwabna-scrunchie-rose-noir"
+          ],
           "background_color": "#ffffff",
           "font_color": "#000000",
           "button_color": "#232e71",

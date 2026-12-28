@@ -189,6 +189,9 @@
  .mp { padding:0 40px; font-size:16px; }
  .mp-layout { grid-template-columns:minmax(0,760fr) minmax(0,520fr); gap:80px; }
  .mp-info { padding:40px 0; gap:32px; }
+ /* Leave the section spacing outside the sticky grid, below the final accordion. */
+ .shopify-section--main-product .mp { padding-bottom:40px; }
+ .shopify-section--main-product .mp-info { padding-bottom:0; }
  .mp-intro { gap:24px; }
  .mp-intro+.mp-promotion { margin-top:-8px; }
  .mp-title { font-size:40px; }

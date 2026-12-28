@@ -80,7 +80,27 @@
 @media (prefers-reduced-motion: reduce) { .monte-product-card__color { transition: none; } }
 
 .monte-products__track--empty .monte-catalog-promo { grid-row: 1; }
-@media (max-width: 699px) { .monte-products__track .monte-catalog-promo { align-items: flex-end; } }
+@media (max-width: 699px) {
+  .monte-products__track .monte-catalog-promo { align-items: flex-end; }
+  /* In the home tab the promo follows the first set and occupies one grid cell. */
+  .monte-products__track > .monte-product-card + .monte-catalog-promo {
+    grid-area: auto;
+    padding: 16px 12px;
+  }
+  .monte-products__track:not(.monte-products__track--empty) .monte-catalog-promo__media--mobile img { object-position: 81% center; }
+  .monte-products__track:not(.monte-products__track--empty) .monte-catalog-promo__media--mobile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 32%, rgb(0 0 0 / .7) 93%);
+  }
+  .monte-products__track:not(.monte-products__track--empty) .monte-catalog-promo__button {
+    width: 100%;
+    padding-inline: 6px;
+    white-space: normal;
+    text-align: center;
+  }
+}
 @media (min-width: 700px) { .monte-products__track .monte-catalog-promo { grid-column: auto; grid-row: auto; } }
 
 /* Keep card discounts beside prices on desktop; mobile reserves the row for prices. */

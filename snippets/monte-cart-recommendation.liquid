@@ -11,7 +11,7 @@
   </a>
   <div class="monte-cart-product-info">
     <a href="{{ variant.url }}" class="monte-cart-product-title link-faded-reverse">{% render 'monte-cart-product-label', product: product, variant: variant, section: section, mode: 'title' %}</a>
-    {%- if mode == 'empty' -%}{%- render 'monte-cart-product-label', product: product, variant: variant, section: section -%}{%- endif -%}
+    {%- if mode == 'empty' or show_color -%}{%- render 'monte-cart-product-label', product: product, variant: variant, section: section -%}{%- endif -%}
     {%- render 'monte-cart-price', price: variant.price, compare_price: variant.compare_at_price -%}
   </div>
   <form action="{{ routes.cart_add_url }}" method="post" data-cart-add-form data-focus-key="{{ mode }}-{{ product.id }}">

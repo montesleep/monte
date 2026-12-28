@@ -98,7 +98,6 @@ class MonteBundleBuilder extends HTMLElement {
     else if (target.matches('[data-builder-preview]') && id) this.openQuick(id);
     else if (target.matches('[data-quick-add]') && this.quickId) { this.update(this.quickId,this.quantity(this.quickId)+ (this.selected.has(this.quickId)?1:0),true); this.quick.hide(); }
     else if (target.matches('[data-builder-checkout]')) this.checkout();
-    else if (target.matches('[data-builder-more]')) { event.preventDefault(); this.loadCatalog(target.href,true); }
   }
   totals() {
     let subtotal=0, compare=0;
@@ -155,7 +154,7 @@ class MonteBundleBuilder extends HTMLElement {
     if(push){const url=new URL(location.href);category==='all'?url.searchParams.delete('category'):url.searchParams.set('category',category);history.pushState({},'',url);}
     const root=window.Shopify?.routes?.root||'/'; await this.loadCatalog(`${root}collections/${category}?section_id=monte-bundle-catalog`);
   }
-  async loadCatalog(address,append=false) {
+  async loadCatalog(address) {
     this.catalogRequest?.abort(); const request=this.catalogRequest=new AbortController();
     this.catalog.setAttribute('aria-busy','true');this.error('');
     try {
@@ -164,8 +163,7 @@ class MonteBundleBuilder extends HTMLElement {
       const doc=new DOMParser().parseFromString(await response.text(),'text/html'), catalog=doc.querySelector('[data-builder-catalog]');
       if(!catalog)throw new Error('Missing catalog');
       this.readProducts(catalog);
-      if(append){this.catalog.querySelector('.mb-grid').append(...catalog.querySelector('.mb-grid').children);this.catalog.querySelector('[data-builder-more]')?.remove();const more=catalog.querySelector('[data-builder-more]');if(more)this.catalog.querySelector('[data-builder-catalog]').append(more);}
-      else this.catalog.replaceChildren(catalog);
+      this.catalog.replaceChildren(catalog);
       this.render();
     }catch(error){if(error.name!=='AbortError')this.error(this.config.errorText);}
     finally{if(this.catalogRequest===request)this.catalog.removeAttribute('aria-busy');}

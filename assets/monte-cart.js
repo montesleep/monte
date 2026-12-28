@@ -176,7 +176,8 @@ class MonteCartDrawer extends CartDrawer {
     if (!incoming) return false;
     const current = this.querySelector('.monte-cart-view');
     const scrollTop = current.querySelector('.monte-cart-scroll').scrollTop;
-    const scrollLeft = current.querySelector('.monte-cart-carousel')?.scrollLeft || 0;
+    const upsellIds = view => Array.from(view.querySelectorAll('.monte-cart-carousel [data-cart-add-form]'), form => form.dataset.focusKey).join('|');
+    const scrollLeft = upsellIds(current) === upsellIds(incoming) ? current.querySelector('.monte-cart-carousel')?.scrollLeft || 0 : 0;
     const focusKey = this.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
     const selections = Array.from(current.querySelectorAll('[data-cart-variant]'), select => [select.id, select.value]);
     const changedState = (Number(current.dataset.itemCount) === 0) !== (Number(incoming.dataset.itemCount) === 0);
@@ -216,6 +217,7 @@ class MonteCartDrawer extends CartDrawer {
     const max = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
     const position = Math.max(0, Math.min(max, carousel.scrollLeft));
     const track = this.querySelector('.monte-cart-carousel-track');
+    track.hidden = this.querySelector('.monte-cart-arrows').hidden = max <= 1;
     const ratio = Math.min(1, carousel.clientWidth / (carousel.scrollWidth || 1));
     track.style.setProperty('--thumb-size', `${ratio * 100}%`);
     track.style.setProperty('--thumb-offset', `${max ? position / max * track.clientWidth * (1 - ratio) : 0}px`);

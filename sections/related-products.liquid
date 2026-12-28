@@ -10,7 +10,14 @@
       --mr-heading: {{ section.settings.heading_color | default: '#232e71' }};
     }
   </style>
-  {%- if section.settings.products.count > 0 -%}
+  {%- if section.settings.monte_auto_recommendations -%}
+    {%- capture cards -%}
+      {%- render 'monte-recommendations', placement: 'product', source_product: product, section: section -%}
+    {%- endcapture -%}
+    {%- if cards != blank -%}
+      {%- render 'monte-related-products', cards: cards -%}
+    {%- endif -%}
+  {%- elsif section.settings.products.count > 0 -%}
     {%- render 'monte-related-products', products: section.settings.products -%}
   {%- else -%}
     <product-recommendations product="{{ product.id }}" limit="4" intent="related" class="contents">
@@ -149,7 +156,16 @@ LIQUID
       "info": "Four products on desktop and a two-column grid on mobile."
     },
     {
+      "type": "checkbox",
+      "id": "monte_auto_recommendations",
+      "label": "Match products and colors",
+      "default": true,
+      "visible_if": "{{ section.settings.monte_layout }}",
+      "info": "Prefer matching Monté colors, complementary products and sets. Turn off to use manual recommendations."
+    },
+    {
       "type": "paragraph",
+      "visible_if": "{{ section.settings.monte_layout == false or section.settings.monte_auto_recommendations == false }}",
       "content": "Dynamic recommendations change and improve with time. Create manual product recommendations using the Shopify Search & Discovery app. [Learn more](https://help.shopify.com/en/manual/online-store/search-and-discovery/product-recommendations)."
     },
     {
@@ -166,7 +182,7 @@ LIQUID
       "id": "products",
       "limit": 20,
       "label": "Manual recommendations",
-      "info": "Replaces automatic recommendations when selected. Monté layout displays the first four products."
+      "info": "Used when color matching is off. Monté layout displays the first four products."
     },
     {
       "type": "checkbox",

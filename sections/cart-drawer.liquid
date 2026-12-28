@@ -35,13 +35,20 @@
           </div>
         {%- else -%}
           <div class="monte-cart-lines">{%- render 'monte-cart-lines', cart: cart, section: section -%}</div>
-          {%- if section.settings.products.count > 0 -%}
+          {%- capture upsell_cards -%}
+            {%- if section.settings.monte_auto_recommendations -%}
+              {%- render 'monte-recommendations', placement: 'cart', section: section -%}
+            {%- else -%}
+              {%- for recommended_product in section.settings.products -%}{%- render 'monte-cart-recommendation', product: recommended_product, mode: 'upsell', section: section -%}{%- endfor -%}
+            {%- endif -%}
+          {%- endcapture -%}
+          {%- if upsell_cards != blank -%}
             <section class="monte-cart-upsell" aria-labelledby="MonteCartUpsellTitle">
               <div class="monte-cart-upsell-heading"><h3 id="MonteCartUpsellTitle">{{ section.settings.recommendations_title | escape }}</h3><div class="monte-cart-arrows">
                 <button type="button" data-carousel-direction="-1" aria-label="{{ 'general.accessibility.previous' | t | escape }}" aria-controls="MonteCartCarousel">{% render 'monte-cart-icon', icon: 'previous' %}</button>
                 <button type="button" data-carousel-direction="1" aria-label="{{ 'general.accessibility.next' | t | escape }}" aria-controls="MonteCartCarousel">{% render 'monte-cart-icon', icon: 'next' %}</button>
               </div></div>
-              <scroll-carousel id="MonteCartCarousel" class="monte-cart-carousel scroll-area" tabindex="0" role="region" aria-label="{{ section.settings.recommendations_title | escape }}">{%- for recommended_product in section.settings.products -%}{%- render 'monte-cart-recommendation', product: recommended_product, mode: 'upsell', section: section -%}{%- endfor -%}</scroll-carousel>
+              <scroll-carousel id="MonteCartCarousel" class="monte-cart-carousel scroll-area" tabindex="0" role="region" aria-label="{{ section.settings.recommendations_title | escape }}">{{- upsell_cards -}}</scroll-carousel>
               <div class="monte-cart-carousel-track" aria-hidden="true"><span></span></div>
             </section>
           {%- endif -%}
@@ -187,11 +194,18 @@
       "default": "Może Ci się spodobać"
     },
     {
+      "type": "checkbox",
+      "id": "monte_auto_recommendations",
+      "label": "Match products and colors",
+      "default": true,
+      "info": "Suggest available products based on the cart, including the contents of Monté sets."
+    },
+    {
       "type": "product_list",
       "id": "products",
       "label": "Upsell products",
       "limit": 10,
-      "info": "Separate from empty-cart recommendations. Products remain visible after adding."
+      "info": "Used when Match products and colors is off."
     },
     {
       "type": "text",

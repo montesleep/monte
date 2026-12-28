@@ -13,6 +13,15 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=1.0">
+    {%- if request.page_type == 'index' and content_for_layout contains 'monte-paper-home-mobile.jpg' -%}
+      <link rel="preload" as="image" media="(max-width: 699px)" href="{{ 'monte-paper-home-mobile.jpg' | asset_url }}" fetchpriority="high">
+    {%- endif -%}
+    {%- if request.page_type == 'collection' and content_for_layout contains 'monte-paper-collection-mobile.jpg' -%}
+      <link rel="preload" as="image" media="(max-width: 699px)" href="{{ 'monte-paper-collection-mobile.jpg' | asset_url }}" fetchpriority="high">
+    {%- endif -%}
+    {%- if request.page_type == 'product' and product.media.first.media_type == 'image' and content_for_layout contains 'class="mp-gallery-slide"' -%}
+      {%- render 'monte-gallery-photo', photo: product.media.first.preview_image, preload_only: true -%}
+    {%- endif -%}
     <meta name="theme-color" content="{{ settings.header_background }}">
     <meta name="facebook-domain-verification" content="nkk4nl141sj43rbla6o9d7pdfmt98v" />
     <!-- Google Tag Manager -->
@@ -50,14 +59,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
     {%- if request.page_type == 'index' or request.page_type == 'collection' or request.page_type == 'product' -%}
-      {%- if request.page_type == 'index' and content_for_layout contains 'monte-paper-home-mobile.jpg' -%}
-        <link rel="preload" as="image" media="(max-width: 699px)" href="{{ 'monte-paper-home-mobile.jpg' | asset_url }}" fetchpriority="high">
-      {%- endif -%}
-      {%- if request.page_type == 'collection' and content_for_layout contains 'monte-paper-collection-mobile.jpg' -%}
-        <link rel="preload" as="image" media="(max-width: 699px)" href="{{ 'monte-paper-collection-mobile.jpg' | asset_url }}" fetchpriority="high">
-      {%- endif -%}
-      <link rel="preload" href="https://cdn.shopify.com/s/files/1/1018/4258/3886/files/PPMori-Regular.ttf?v=1774251856" as="font" type="font/ttf" crossorigin>
-      <link rel="preload" href="https://cdn.shopify.com/s/files/1/1018/4258/3886/files/PPPangaia-Medium.ttf?v=1774251783" as="font" type="font/ttf" crossorigin>
+      <link rel="preload" href="https://cdn.shopify.com/s/files/1/1018/4258/3886/files/PPMori-Regular.ttf?v=1774251856" as="font" type="font/ttf" crossorigin fetchpriority="low">
+      <link rel="preload" href="https://cdn.shopify.com/s/files/1/1018/4258/3886/files/PPPangaia-Medium.ttf?v=1774251783" as="font" type="font/ttf" crossorigin fetchpriority="low">
     {%- endif -%}
 
     {%- render 'social-meta-tags', page_description: page_description -%}

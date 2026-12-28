@@ -33,16 +33,8 @@
               {%- if media.media_type == 'video' -%}
                 {% render 'monte-deferred-video', video: media, eager_poster: forloop.first, poster_width: 640 %}
               {%- else -%}
-                {%- liquid
-                  assign loading = 'lazy'
-                  assign priority = 'low'
-                  if forloop.first
-                    assign loading = 'eager'
-                    assign priority = 'high'
-                  endif
-                  assign photo_alt = media.alt | default: product.title
-                -%}
-                {{ media.preview_image | image_url: width: 2000 | image_tag: alt: photo_alt, loading: loading, preload: forloop.first, fetchpriority: priority, widths: '320,375,480,640,700,750,800,900,1000,1120,1200,1400,1600,2000', sizes: '(min-width: 1000px) calc(59.375vw - 175px), calc(100vw - 40px)' }}
+                {%- assign photo_alt = media.alt | default: product.title -%}
+                {%- render 'monte-gallery-photo', photo: media.preview_image, alt: photo_alt, first: forloop.first -%}
               {%- endif -%}
             </button>
           {%- else -%}<div class="mp-gallery-slide">{{ 'product-1' | placeholder_svg_tag }}</div>{%- endfor -%}

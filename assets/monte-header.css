@@ -24,6 +24,7 @@
 .monte-header-icon { display: grid; place-items: center; width: 20px; height: 20px; position: relative; }
 .monte-header-icon img { width: auto; height: auto; max-width: none; }
 .monte-header-icon .monte-header-icon__custom { width: 20px; height: 20px; object-fit: contain; }
+.monte-header-icon--menu { grid-template-columns: 100%; }
 .monte-header-icon--search > img:not(.monte-header-icon__custom) { position: absolute; top: .78125px; left: .78125px; }
 .header--monte .header__cart-count { top: 1px; inset-inline-start: 19px; inset-inline-end: auto; pointer-events: none; }
 .header--monte .count-bubble {

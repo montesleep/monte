@@ -1,5 +1,32 @@
+{%- liquid
+  # Only override the previous file revision. A new editor image takes precedence.
+  assign menu_asset = blank
+  if image != blank
+    assign file_revision = image | image_url: width: 800 | split: '/' | last | split: '&' | first
+    case file_revision
+      when 'Kompletny_Zestaw_do_Snu_-_Mix.jpg?v=1793039924'
+        assign menu_asset = 'monte-nav-kompletny-zestaw-do-snu-mix.webp'
+      when '01-monte-kompletny-zestaw-do-snu-midnight-blue-produkt.webp?v=1798133867'
+        assign menu_asset = 'monte-nav-kompletny-zestaw-do-snu-midnight-blue.webp'
+      when '01-monte-zestaw-do-snu-midnight-blue-produkt.webp?v=1798133914'
+        assign menu_asset = 'monte-nav-zestaw-do-snu-midnight-blue.webp'
+      when '01-monte-zestaw-do-wlosow-midnight-blue-produkt.webp?v=1798133915'
+        assign menu_asset = 'monte-nav-zestaw-do-wlosow-midnight-blue.webp'
+      when '01-monte-jedwabna-gumka-scrunchie-midnight-blue-produkt.webp?v=1798133812'
+        assign menu_asset = 'monte-nav-jedwabna-gumka-scrunchie-midnight-blue.webp'
+      when '01-monte-jedwabna-poszewka-midnight-blue-produkt.webp?v=1798133870'
+        assign menu_asset = 'monte-nav-jedwabna-poszewka-midnight-blue.webp'
+      when '01-monte-jedwabna-maska-do-spania-midnight-blue-produkt.webp?v=1798133891'
+        assign menu_asset = 'monte-nav-jedwabna-maska-do-spania-midnight-blue.webp'
+    endcase
+  endif
+-%}
 {%- if video != blank -%}
   {{- video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '800x', class: 'monte-menu-media' -}}
+{%- elsif menu_asset != blank -%}
+  <img src="{{ menu_asset | asset_url }}" width="800" height="800" alt="" class="monte-menu-media" loading="lazy"
+    srcset="{{ menu_asset | asset_img_url: '112x' }} 112w, {{ menu_asset | asset_img_url: '224x' }} 224w, {{ menu_asset | asset_img_url: '390x' }} 390w, {{ menu_asset | asset_url }} 800w"
+    sizes="{{ sizes | escape }}">
 {%- elsif image != blank -%}
   {{- image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '112,224,390,600,880,1200', sizes: sizes, class: 'monte-menu-media', alt: '' -}}
 {%- elsif theme_image != blank -%}

@@ -1,0 +1,158 @@
+{%- comment -%}
+  Shared by the four Monté product templates and the filled cart.
+  One available product per group per pass. The group's color order breaks ties.
+  Recommendations are read from the same color references as the swatches.
+{%- endcomment -%}
+{%- liquid
+  for group in metaobjects.monte_product_group.values
+    case group.title.value
+      when 'Jedwabna Maska do Spania'
+        assign masks = group.colors.value
+      when 'Jedwabna Poszewka na Poduszkę'
+        assign pillows = group.colors.value
+      when 'Jedwabna Scrunchie'
+        assign scrunchies = group.colors.value
+      when 'Zestaw do Snu'
+        assign sleep_sets = group.colors.value
+      when 'Zestaw do Włosów'
+        assign hair_sets = group.colors.value
+      when 'Kompletny Zestaw do Snu'
+        assign full_sets = group.colors.value
+    endcase
+  endfor
+
+  assign excluded = '|'
+  assign shades = '|'
+  if placement == 'cart'
+    for line in cart.items
+      assign excluded = excluded | append: line.product_id | append: '|'
+      for component in line.item_components
+        assign excluded = excluded | append: component.product_id | append: '|'
+      endfor
+      capture shade
+        render 'monte-product-color-label', item: line.product
+      endcapture
+      assign shade = shade | handleize
+      if shade != blank
+        assign shades = shades | append: shade | append: '|'
+      endif
+      assign family = line.product.metafields.custom.product_group.value.title.value | default: line.product.title | split: ' - ' | first
+      case family
+        when 'Jedwabna Maska do Spania'
+          assign has_mask = true
+        when 'Jedwabna Poszewka na Poduszkę'
+          assign has_pillow = true
+        when 'Jedwabna Scrunchie'
+          assign has_scrunchie = true
+        when 'Zestaw do Snu'
+          assign has_mask = true
+          assign has_pillow = true
+        when 'Zestaw do Włosów'
+          assign has_pillow = true
+          assign has_scrunchie = true
+        when 'Kompletny Zestaw do Snu'
+          assign has_mask = true
+          assign has_pillow = true
+          assign has_scrunchie = true
+      endcase
+    endfor
+
+    assign priority = ''
+    unless has_pillow
+      assign priority = priority | append: 'pillow,'
+    endunless
+    unless has_mask
+      assign priority = priority | append: 'mask,'
+    endunless
+    unless has_scrunchie
+      assign priority = priority | append: 'scrunchie,'
+    endunless
+    if priority == blank
+      assign priority = 'scrunchie,pillow,mask'
+      assign other_colors_only = true
+    endif
+  else
+    assign excluded = excluded | append: source_product.id | append: '|'
+    capture shade
+      render 'monte-product-color-label', item: source_product
+    endcapture
+    assign shade = shade | handleize
+    assign shades = shades | append: shade | append: '|'
+    assign family = source_product.metafields.custom.product_group.value.title.value | default: source_product.title | split: ' - ' | first
+    case family
+      when 'Jedwabna Maska do Spania'
+        assign priority = 'pillow,scrunchie,sleep,full'
+      when 'Jedwabna Poszewka na Poduszkę'
+        assign priority = 'mask,scrunchie,sleep,hair'
+      when 'Jedwabna Scrunchie'
+        assign priority = 'pillow,mask,hair,full'
+      when 'Zestaw do Snu'
+        assign priority = 'scrunchie,full,hair,sleep'
+      when 'Zestaw do Włosów'
+        assign priority = 'mask,full,sleep,hair'
+      when 'Kompletny Zestaw do Snu'
+        assign priority = 'full,pillow,mask,scrunchie'
+        assign other_colors_only = true
+      else
+        assign priority = 'pillow,mask,scrunchie,full'
+    endcase
+  endif
+
+  assign families = priority | split: ','
+  assign shown = 0
+  for pass in (1..4)
+    assign before_pass = shown
+    for kind in families
+      case kind
+        when 'mask'
+          assign entries = masks
+        when 'pillow'
+          assign entries = pillows
+        when 'scrunchie'
+          assign entries = scrunchies
+        when 'sleep'
+          assign entries = sleep_sets
+        when 'hair'
+          assign entries = hair_sets
+        when 'full'
+          assign entries = full_sets
+        else
+          continue
+      endcase
+
+      assign choice = nil
+      for entry in entries
+        assign candidate = entry.product.value
+        assign marker = candidate.id | prepend: '|' | append: '|'
+        if candidate == blank or excluded contains marker or candidate.available == false
+          continue
+        endif
+        assign color_key = entry.color_name.value | handleize | prepend: '|' | append: '|'
+        if shades contains color_key
+          if other_colors_only
+            continue
+          endif
+          assign choice = candidate
+          break
+        elsif choice == nil
+          assign choice = candidate
+        endif
+      endfor
+      if choice != nil
+        assign excluded = excluded | append: choice.id | append: '|'
+        if placement == 'cart'
+          render 'monte-cart-recommendation', product: choice, mode: 'upsell', section: section, show_color: true
+        else
+          render 'monte-product-card', product: choice, tab_id: 'related', hide_color_suffix: true
+        endif
+        assign shown = shown | plus: 1
+        if shown == 4
+          break
+        endif
+      endif
+    endfor
+    if shown == 4 or shown == before_pass
+      break
+    endif
+  endfor
+-%}

@@ -195,8 +195,16 @@
  .mp-rating { font-size:14px; }
  .mp-promo { font-size:14px; }
  .mp-gallery { display:grid; grid-template-columns:64px minmax(0,1fr); gap:16px; }
+ .shopify-section--main-product .mp-layout > .mp-gallery {
+   position:sticky;
+   top:calc(var(--sticky-area-height, 0px) + 20px);
+   /* Fit the square media plus the 64px thumbnail rail and 16px gap on short screens. */
+   --mp-media-height:max(320px, calc(100vh - var(--sticky-area-height, 0px) - 40px));
+   width:min(100%, calc(var(--mp-media-height) + 80px));
+   justify-self:center;
+ }
  .mp-gallery-main { grid-column:2; }
- .mp-gallery-thumbs { grid-column:1; grid-row:1; flex-direction:column; margin:0; max-height:calc((100vw - 160px)*.594 - 80px); gap:8px; }
+ .mp-gallery-thumbs { grid-column:1; grid-row:1; flex-direction:column; margin:0; max-height:min(var(--mp-media-height, 100vh), calc((100vw - 160px)*.594 - 80px)); gap:8px; }
  .mp-gallery-thumbs button { flex:0 0 auto; }
  .mp-gallery-thumbs img { width:64px; height:64px; }
  .mp-gallery-navigation { left:auto; right:20px; bottom:20px; transform:none; }

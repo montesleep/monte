@@ -25,7 +25,7 @@
   {{- video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '800x', class: 'monte-menu-media' -}}
 {%- elsif menu_asset != blank -%}
   <img src="{{ menu_asset | asset_url }}" width="800" height="800" alt="" class="monte-menu-media" loading="lazy"
-    srcset="{{ menu_asset | asset_img_url: '112x' }} 112w, {{ menu_asset | asset_img_url: '224x' }} 224w, {{ menu_asset | asset_img_url: '390x' }} 390w, {{ menu_asset | asset_url }} 800w"
+    srcset="{{ menu_asset | asset_url | replace: '.webp', '_112x.webp' }} 112w, {{ menu_asset | asset_url | replace: '.webp', '_224x.webp' }} 224w, {{ menu_asset | asset_url | replace: '.webp', '_390x.webp' }} 390w, {{ menu_asset | asset_url }} 800w"
     sizes="{{ sizes | escape }}">
 {%- elsif image != blank -%}
   {{- image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '112,224,390,600,880,1200', sizes: sizes, class: 'monte-menu-media', alt: '' -}}

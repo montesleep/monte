@@ -1,7 +1,34 @@
+{%- liquid
+  # Use the same theme assets as the mega menu for the current category photos.
+  assign category_asset = blank
+  assign category_handle = url | split: '/' | last
+  case category_handle
+    when 'all'
+      if image != blank
+        assign file_revision = image | image_url: width: 180 | split: '/' | last | split: '&' | first
+        if file_revision == 'Kompletny_Zestaw_do_Snu_-_Mix.jpg?v=1793039924'
+          assign category_asset = 'monte-nav-kompletny-zestaw-do-snu-mix.webp'
+        endif
+      endif
+    when 'zestawy'
+      assign category_asset = 'monte-nav-zestaw-do-snu-midnight-blue.webp'
+    when 'maski'
+      assign category_asset = 'monte-nav-jedwabna-maska-do-spania-midnight-blue.webp'
+    when 'poszewki'
+      assign category_asset = 'monte-nav-jedwabna-poszewka-midnight-blue.webp'
+    when 'scrunchies'
+      assign category_asset = 'monte-nav-jedwabna-gumka-scrunchie-midnight-blue.webp'
+  endcase
+-%}
 <a class="monte-categories__item{% if active %} is-active{% endif %}" href="{{ url }}"{% if active %} aria-current="page"{% endif %}>
   <span class="monte-categories__icon" aria-hidden="true">
     <span class="monte-categories__image">
-      {%- if image != blank -%}
+      {%- if category_asset != blank -%}
+        {%- assign category_src = category_asset | asset_url -%}
+        <img src="{{ category_src | replace: '.webp', '_120x.webp' }}"
+          srcset="{{ category_src | replace: '.webp', '_60x.webp' }} 60w, {{ category_src | replace: '.webp', '_120x.webp' }} 120w, {{ category_src | replace: '.webp', '_180x.webp' }} 180w"
+          sizes="60px" width="60" height="60" loading="lazy" alt="">
+      {%- elsif image != blank -%}
         {{- image | image_url: width: 180 | image_tag: widths: '60,120,180', sizes: '60px', loading: 'lazy', alt: '' -}}
       {%- endif -%}
     </span>

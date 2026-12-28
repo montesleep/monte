@@ -1,4 +1,4 @@
-{{ 'monte-collection-filter.css' | asset_url | stylesheet_tag }}
+<style>{{ 'monte-collection-filter.css' | inline_asset_content }}</style>
 <script src="{{ 'monte-collection-filter.js' | asset_url }}" defer></script>
 
 {%- liquid

@@ -1,8 +1,7 @@
 {%- capture campaign_handle -%}{%- render 'monte-campaign-slot', slot: 'collection_bundle' -%}{%- endcapture -%}
 {%- assign campaign_content = metaobjects.monte_campaign_placement[campaign_handle] -%}
 {{ 'monte-product-tabs.css' | asset_url | stylesheet_tag }}
-{{ 'monte-collection-grid.css' | asset_url | stylesheet_tag }}
-{{ 'monte-bundle-promo.css' | asset_url | stylesheet_tag }}
+<style>{{ 'monte-collection-grid.css' | inline_asset_content }}</style>
 <script src="{{ 'monte-collection-grid.js' | asset_url }}" defer></script>
 
 {%- liquid
@@ -28,6 +27,9 @@
       assign show_bundle_promo = true
     endif
   -%}
+  {%- if collection.handle == bundle_collection -%}
+    {{ 'monte-bundle-promo.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
   <monte-collection-grid class="monte-catalog" data-section-id="{{ section.id }}" data-default-sort="{{ collection.default_sort_by }}" data-total="{{ collection.products_count }}" data-error="{{ section.settings.error_text | escape }}" style="--mp-primary: {{ section.settings.text_color }}; --mp-secondary: {{ section.settings.secondary_color }}; --mp-card: {{ section.settings.card_color }}; --mc-muted: {{ section.settings.muted_color }};">
     <div class="monte-catalog__toolbar">
       <p class="monte-catalog__count">{{ 'collection.products_count' | t: count: collection.products_count }}</p>

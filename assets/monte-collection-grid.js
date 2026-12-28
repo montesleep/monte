@@ -54,7 +54,9 @@ class MonteCollectionGrid extends HTMLElement {
     const requestUrl = new URL(url);
     requestUrl.searchParams.set('section_id', this.dataset.sectionId);
     try {
-      const [response] = await Promise.all([fetch(requestUrl, { signal: request.signal }), closed]);
+      // The initial sort refresh can wait behind the hero. User actions keep normal priority.
+      const priority = historyMode === 'replace' ? 'low' : 'auto';
+      const [response] = await Promise.all([fetch(requestUrl, { signal: request.signal, priority }), closed]);
       if (!response.ok) throw new Error('Collection request failed');
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
       const incoming = doc.querySelector('monte-collection-grid');

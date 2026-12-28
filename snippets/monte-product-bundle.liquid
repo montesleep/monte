@@ -104,7 +104,6 @@
         {%- if footer != blank -%}<p class="mp-bundle-footer">{{ footer | escape }}</p>{%- endif -%}
       </div>
       {%- endfor -%}
-      <p class="mp-choice-savings">2 sztuki z rabatem {{ options.row2_discount | default: 10 }}%{% if options.four_title != blank %} lub 4 w cenie 3{% endif %}. Możesz łączyć kolory tego samego rodzaju produktu.</p>
     {%- endif -%}
   </div>
   <button type="button" class="mp-atc" data-bundle-atc {% unless variant.available %}disabled{% endunless %}><span data-atc-label>{{ 'product.general.add_to_cart_button' | t }}</span><span class="mp-basket"><img src="{{ 'monte-pdp-basket.svg' | asset_url }}" width="22.0333" height="22.3868" alt=""></span></button>

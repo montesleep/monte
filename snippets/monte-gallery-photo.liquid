@@ -7,21 +7,32 @@
 {%- liquid
   assign sizes = '(min-width: 1000px) calc(59.375vw - 175px), calc(100vw - 40px)'
   assign widths = '320,375,480,640,700,750,800,900,1000,1120,1200,1400,1600,2000'
+  unless first or preload_only
+    assign widths = '375,640,750,900,1000,1200,1400,2000'
+  endunless
   assign max_width = photo.width | at_most: 2000
+  assign candidates = widths | split: ','
+  assign widths = ''
+  for candidate in candidates
+    assign w = candidate | plus: 0
+    if w >= max_width
+      break
+    endif
+    assign widths = widths | append: w | append: ','
+  endfor
+  assign widths = widths | append: max_width
 -%}
 {%- if preload_only -%}
   {%- assign candidates = widths | split: ',' -%}
   {%- capture sources -%}
     {%- for candidate in candidates -%}
       {%- assign w = candidate | plus: 0 -%}
-      {%- if w >= max_width -%}{%- break -%}{%- endif -%}
-      {{- photo | image_url: width: w | escape }} {{ w }}w,
+      {{- photo | image_url: width: w | escape }} {{ w }}w{% unless forloop.last %}, {% endunless %}
     {%- endfor -%}
-    {{- photo | image_url: width: max_width | escape }} {{ max_width }}w
   {%- endcapture -%}
   <link rel="preload" as="image" imagesrcset="{{ sources }}" imagesizes="{{ sizes }}" fetchpriority="high">
 {%- elsif first -%}
   {{- photo | image_url: width: max_width | image_tag: alt: alt, loading: 'eager', fetchpriority: 'high', widths: widths, sizes: sizes -}}
 {%- else -%}
-  {{- photo | image_url: width: max_width | image_tag: alt: alt, loading: 'lazy', fetchpriority: 'low', widths: '375,640,750,900,1000,1200,1400,2000', sizes: sizes -}}
+  {{- photo | image_url: width: max_width | image_tag: alt: alt, loading: 'lazy', fetchpriority: 'low', widths: widths, sizes: sizes -}}
 {%- endif -%}

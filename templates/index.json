@@ -121,7 +121,11 @@
           "type": "tab",
           "settings": {
             "title": "Zestawy",
-            "products": [],
+            "products": [
+              "kompletny-zestaw-do-snu-midnight-blue",
+              "zestaw-do-snu-rose-noir",
+              "zestaw-do-wlosow-classic-black"
+            ],
             "bundle_promo_enabled": true,
             "bundle_heading": "Stwórz zestaw i oszczędź do 15%",
             "bundle_body": "",

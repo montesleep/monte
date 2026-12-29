@@ -92,6 +92,40 @@ document.addEventListener('pointerout', event => {
   if (!event.relatedTarget) previousPointer = undefined;
 });
 
+// Roll just the label, leaving icons, loading indicators and ATC effects in place.
+const rollButtons = [
+  'button', 'a[role="button"]', 'a.button', 'a.btn', 'a[class*="button"]',
+  'a[class*="btn"]', 'a[class*="cta"]', '.monte-search-tag', '.monte-faq-nav__link',
+  '.mugc-product-button', '.mb-button'
+].join(',');
+const skipLabel = [
+  'svg', 'script', 'style', 'template', 'noscript', '.sr-only', '.visually-hidden',
+  '[aria-hidden="true"]', '.button__loader', '[data-monte-roll]', '.monte-cart-icon',
+  '.mp-pick-sold-out', '[data-quick-sold-out]', '.monte-product-card__badges'
+].join(',');
+
+function wrapLabel(node) {
+  if (!/[\p{L}\p{N}]/u.test(node.data) || node.parentElement.closest(skipLabel)) return;
+  const mask = document.createElement('span');
+  const line = document.createElement('span');
+  const copy = document.createElement('span');
+  mask.dataset.monteRoll = '';
+  copy.setAttribute('aria-hidden', 'true');
+  // Generated content leaves textContent and the accessible name unchanged.
+  copy.dataset.monteCopy = node.data;
+  node.replaceWith(mask);
+  line.append(node, copy);
+  mask.append(line);
+}
+
+function prepareLabel(element) {
+  if (!element.matches(rollButtons) || !element.textContent.trim()) return;
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const labels = [];
+  while (walker.nextNode()) labels.push(walker.currentNode);
+  labels.forEach(wrapLabel);
+}
+
 function prepare(element) {
   if (prepared.has(element)) {
     if (element.matches(outlineSelector)) fillResize.observe(element);
@@ -110,6 +144,7 @@ function prepare(element) {
     sizeFill(element);
     fillResize.observe(element);
   }
+  prepareLabel(element);
   element.dataset.monteMotion = isText ? 'text' : 'button';
   if (style.display === 'inline') element.dataset.monteMotionInline = '';
   if (style.position === 'static') element.dataset.monteMotionRelative = '';
@@ -135,6 +170,11 @@ new MutationObserver(records => {
     }
     for (const node of record.addedNodes) {
       if (node instanceof Element) scan(node);
+      // Product options, sorting and the bundle builder replace labels with textContent.
+      if (node.nodeType === Node.TEXT_NODE && node.parentElement && node.data.trim()) {
+        const owner = node.parentElement.closest('[data-monte-motion]');
+        if (owner && prepared.has(owner) && owner.matches(rollButtons)) wrapLabel(node);
+      }
     }
   }
 }).observe(document.body, { childList: true, subtree: true });

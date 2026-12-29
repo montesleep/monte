@@ -45,14 +45,14 @@
 }
 @media (min-width: 700px) {
   .monte-hero .monte-silk-hero {
-    min-height: clamp(35vw, var(--monte-hero-desktop-height), max(370px, 46vw));
-    padding: 32px min(3vw, 40px) min(10.417vw, 150px);
+    min-height: clamp(35vw, var(--monte-hero-desktop-height), calc((100vw - 16px) * 620 / 1424));
+    padding: min(2vw, 32px) min(3vw, 40px) min(10.417vw, 150px);
   }
   .monte-silk-hero > picture > img { object-position: 12% center; }
   .monte-silk-hero > .monte-hero__position { color: #232e71; }
   .monte-silk-hero .monte-hero__messaging { gap: 14px; max-width: 368px; }
-  .monte-silk-hero .monte-hero__heading { font-size: clamp(32px, 3.9vw, 56px); min-height: 2.25em; }
-  .monte-silk-hero .monte-hero__subheading { font-size: clamp(15px, 1.5vw, 20px); max-width: 14.6em; opacity: .92; }
+  .monte-silk-hero .monte-hero__heading { font-size: clamp(30px, 3.9vw, 56px); min-height: 2.25em; }
+  .monte-silk-hero .monte-hero__subheading { font-size: clamp(14px, 1.5vw, 20px); max-width: 14.6em; opacity: .92; }
   .monte-hero .monte-silk-hero .button {
     min-width: min(186px, 100%);
     padding: 16px 26px 14px;

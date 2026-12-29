@@ -7,9 +7,10 @@
   --winter-shadow: 0 3px 8px #2a05162e;
   --winter-fill: linear-gradient(112deg, #e9c28a, #f7dbae 28%, #fff0d0 48%, #f5dcad 68%, #eac38c);
 }
+.monte-hero .monte-new-year-hero { padding-bottom: 32px; }
 .monte-new-year-hero .monte-hero__messaging { gap: 10px; }
 .monte-new-year-hero .monte-hero__heading { color: var(--winter-title); min-height: 90px; }
-.monte-new-year-hero .monte-hero__subheading { color: var(--winter-copy); }
+.monte-new-year-hero .monte-hero__subheading { color: var(--winter-copy); opacity: .88; }
 .monte-hero .monte-new-year-hero .button {
   position: relative;
   min-width: min(167px, 100%);
@@ -34,6 +35,9 @@
 @media (max-width: 699px) {
   .monte-hero .monte-new-year-hero > picture > img { object-position: center 62%; }
 }
+@media (min-width: 520px) and (max-width: 699px) {
+  .monte-hero .monte-new-year-hero { min-height: max(115vw, var(--monte-hero-mobile-height)); }
+}
 @media (max-width: 379px) {
   .monte-hero .monte-new-year-hero > picture > img { object-position: center top; }
   .monte-new-year-hero .monte-hero__heading { font-size: min(40px, 10.67vw); }
@@ -47,23 +51,17 @@
     --winter-shadow: 0 4px 10px #42071924;
     --winter-fill: linear-gradient(108deg, #3e1223, #4a1428 26%, #65243b 53%, #4a1428 76%, #3e1223);
   }
-  .monte-new-year-hero .monte-hero__position { padding-top: 45px; }
-  .monte-new-year-hero .monte-hero__messaging { gap: 14px; }
-  .monte-new-year-hero .monte-hero__heading { min-height: 126px; }
-  .monte-new-year-hero .monte-hero__subheading { max-width: 284px; }
+  .monte-hero .monte-new-year-hero {
+    min-height: clamp(39vw, var(--monte-hero-desktop-height, 620px), calc((100vw - 16px) * 620 / 1424));
+    padding: min(2vw, 32px) clamp(12px, 16vw - 100px, min(3vw, 40px)) min(10.417vw, 150px);
+  }
+  .monte-hero .monte-new-year-hero > picture > img { object-position: center 62%; }
+  .monte-new-year-hero .monte-hero__messaging { gap: 14px; max-width: 368px; }
+  .monte-new-year-hero .monte-hero__heading { font-size: clamp(30px, 3.9vw, 56px); min-height: 2.25em; }
+  .monte-new-year-hero .monte-hero__subheading { font-size: clamp(14px, 1.5vw, 20px); max-width: 14.6em; opacity: .91; }
   .monte-hero .monte-new-year-hero .button {
     min-width: min(198px, 100%);
     padding: 16px 26px 14px;
     line-height: 26px;
   }
-}
-@media (min-width: 700px) and (max-width: 1299px) {
-  .monte-hero .monte-new-year-hero.content-over-media {
-    min-height: clamp(400px, 48vw, var(--monte-hero-desktop-height, 620px));
-    padding: 32px 3vw;
-  }
-  .monte-new-year-hero .monte-hero__position { padding-top: 0; }
-  .monte-new-year-hero .monte-hero__heading { font-size: clamp(36px, 4.25vw, 56px); min-height: 0; }
-  .monte-new-year-hero .monte-hero__subheading { font-size: clamp(16px, 1.65vw, 20px); max-width: 14.2em; }
-  .monte-hero .monte-new-year-hero > picture > img { object-position: 32% center; }
 }

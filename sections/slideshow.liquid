@@ -108,7 +108,7 @@ LIQUID
         assign desktop_position = block.settings.desktop_text_position
         if winter_slide
           assign mobile_position = 'place-self-end-start text-start'
-          assign desktop_position = 'sm:place-self-center-start sm:text-start'
+          assign desktop_position = 'sm:place-self-end-start sm:text-start'
         elsif birthday_slide
           assign mobile_position = 'place-self-end-center text-center'
           assign desktop_position = 'sm:place-self-end-start sm:text-start'
@@ -133,7 +133,7 @@ LIQUID
                 srcset="{{ 'monte-new-year-mobile-800.webp' | asset_url }} 800w, {{ 'monte-new-year-mobile-1200.webp' | asset_url }} 1200w">
               <img src="{{ 'monte-new-year-desktop-1520.webp' | asset_url }}"
                 srcset="{{ 'monte-new-year-desktop-1520.webp' | asset_url }} 1520w, {{ 'monte-new-year-desktop-2848.webp' | asset_url }} 2848w"
-                sizes="100vw" width="1520" height="645" fetchpriority="high" loading="eager" alt="">
+                sizes="100vw" width="1520" height="662" fetchpriority="high" loading="eager" alt="">
             </picture>
           {%- elsif forloop.first and campaign_content != blank -%}
             {%- render 'monte-campaign-hero-media', block: block, campaign_content: campaign_content, sizes: sizes -%}

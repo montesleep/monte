@@ -111,36 +111,3 @@ html body ::part(close-button):active, html body ::part(outside-close-button):ac
     transition: none !important;
   }
 }
-
-/* Vertical label transition. The second line sits outside the mask at rest. */
-[data-monte-roll] {
-  display: inline-block;
-  max-width: 100%;
-  vertical-align: bottom;
-  overflow: hidden;
-  overflow: clip;
-  pointer-events: none;
-}
-[data-monte-motion] [data-monte-roll] > span {
-  overflow: visible;
-  position: relative;
-  display: block;
-}
-[data-monte-copy] {
-  position: absolute;
-  inset: 100% 0 auto;
-}
-[data-monte-copy]::before { content: attr(data-monte-copy); }
-@media (prefers-reduced-motion: no-preference) {
-  [data-monte-roll] > span {
-    transition: transform 750ms cubic-bezier(.19, 1, .22, 1);
-  }
-  :is(button, a, .mugc-product-button)[data-monte-motion]:not([data-monte-motion="off"], :disabled, [disabled], [aria-disabled="true"], [aria-busy="true"], [loading]):is(:focus-visible, :active) [data-monte-roll] > span {
-    transform: translateY(-100%);
-  }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(button, a, .mugc-product-button)[data-monte-motion]:not([data-monte-motion="off"], :disabled, [disabled], [aria-disabled="true"], [aria-busy="true"], [loading]):hover [data-monte-roll] > span {
-    transform: translateY(-100%);
-  }
-}

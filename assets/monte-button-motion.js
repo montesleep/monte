@@ -104,8 +104,11 @@ const skipLabel = [
   '.mp-pick-sold-out', '[data-quick-sold-out]', '.monte-product-card__badges'
 ].join(',');
 
-function wrapLabel(node) {
-  if (!/[\p{L}\p{N}]/u.test(node.data) || node.parentElement.closest(skipLabel)) return;
+function wrapLabel(node, button) {
+  if (!/[\p{L}\p{N}]/u.test(node.data)) return;
+  // A drawer or sticky bar may be aria-hidden until it opens.
+  const excludedLabel = node.parentElement.closest(skipLabel);
+  if (excludedLabel && button.contains(excludedLabel)) return;
   const mask = document.createElement('span');
   const line = document.createElement('span');
   const copy = document.createElement('span');
@@ -123,7 +126,7 @@ function prepareLabel(element) {
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   const labels = [];
   while (walker.nextNode()) labels.push(walker.currentNode);
-  labels.forEach(wrapLabel);
+  labels.forEach(node => wrapLabel(node, element));
 }
 
 function prepare(element) {
@@ -173,7 +176,7 @@ new MutationObserver(records => {
       // Product options, sorting and the bundle builder replace labels with textContent.
       if (node.nodeType === Node.TEXT_NODE && node.parentElement && node.data.trim()) {
         const owner = node.parentElement.closest('[data-monte-motion]');
-        if (owner && prepared.has(owner) && owner.matches(rollButtons)) wrapLabel(node);
+        if (owner && prepared.has(owner) && owner.matches(rollButtons)) wrapLabel(node, owner);
       }
     }
   }

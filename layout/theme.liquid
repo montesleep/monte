@@ -13,7 +13,9 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=1.0">
-    {%- if request.page_type == 'index' and content_for_layout contains 'monte-paper-home-mobile.jpg' -%}
+    {%- if request.page_type == 'index' and content_for_layout contains 'monte-home-silk-1101.webp' -%}
+      <link rel="preload" as="image" media="(max-width: 699px)" href="{{ 'monte-home-silk-1101.webp' | asset_url }}" fetchpriority="high">
+    {%- elsif request.page_type == 'index' and content_for_layout contains 'monte-paper-home-mobile.jpg' -%}
       <link rel="preload" as="image" media="(max-width: 699px)" href="{{ 'monte-paper-home-mobile.jpg' | asset_url }}" fetchpriority="high">
     {%- endif -%}
     {%- if request.page_type == 'collection' and content_for_layout contains 'monte-paper-collection-mobile.jpg' -%}

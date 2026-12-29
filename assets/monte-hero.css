@@ -35,6 +35,36 @@
   .monte-hero__position.sm\:text-center { --monte-hero-align: center; }
   .monte-hero__position.sm\:text-end { --monte-hero-align: flex-end; }
 }
+/* Default homepage artwork only. Keep the product group clear of the copy. */
+.monte-hero .monte-silk-hero { padding-bottom: 32px; }
+.monte-silk-hero .monte-hero__messaging { gap: 10px; }
+.monte-silk-hero .monte-hero__heading { min-height: 90px; }
+.monte-hero .monte-silk-hero .button { min-width: min(155px, 100%); padding: 11.5px 20px 9.5px; line-height: 23px; }
+@media (min-width: 520px) and (max-width: 699px) {
+  .monte-hero .monte-silk-hero { min-height: max(115vw, var(--monte-hero-mobile-height)); }
+}
+@media (min-width: 700px) {
+  .monte-hero .monte-silk-hero {
+    min-height: clamp(35vw, var(--monte-hero-desktop-height), max(370px, 46vw));
+    padding: 32px min(3vw, 40px) min(10.417vw, 150px);
+  }
+  .monte-silk-hero > picture > img { object-position: 12% center; }
+  .monte-silk-hero > .monte-hero__position { color: #232e71; }
+  .monte-silk-hero .monte-hero__messaging { gap: 14px; max-width: 368px; }
+  .monte-silk-hero .monte-hero__heading { font-size: clamp(32px, 3.9vw, 56px); min-height: 2.25em; }
+  .monte-silk-hero .monte-hero__subheading { font-size: clamp(15px, 1.5vw, 20px); max-width: 14.6em; opacity: .92; }
+  .monte-hero .monte-silk-hero .button {
+    min-width: min(186px, 100%);
+    padding: 16px 26px 14px;
+    line-height: 26px;
+    background: #232e71;
+    color: #fdfbf9;
+  }
+}
+@media (min-width: 700px) and (hover: hover) {
+  .monte-hero .monte-silk-hero .button:hover { background: #2b3784; }
+}
+
 /* Layered frost reveal. Each texture melts from its own initial aperture. */
 .monte-hero .content-over-media > .monte-hero__frost {
   position: absolute;

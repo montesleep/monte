@@ -46,7 +46,7 @@
 @media (min-width: 700px) {
   .monte-hero .monte-silk-hero {
     min-height: clamp(35vw, var(--monte-hero-desktop-height), calc((100vw - 16px) * 620 / 1424));
-    padding: min(2vw, 32px) min(3vw, 40px) min(10.417vw, 150px);
+    padding: min(2vw, 32px) clamp(12px, 16vw - 100px, min(3vw, 40px)) min(10.417vw, 150px);
   }
   .monte-silk-hero > picture > img { object-position: 12% center; }
   .monte-silk-hero > .monte-hero__position { color: #232e71; }

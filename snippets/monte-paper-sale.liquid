@@ -105,7 +105,7 @@
   assign badge_color = placement.badge_color.value | default: badge_color
 -%}
 {%- if key == 'christmas-and-new-year' -%}
-  {%- render 'monte-new-year-sale', kind: kind, placement: placement, block: block, start: start, end: end, preview: preview -%}
+  {%- render 'monte-new-year-sale', kind: kind, placement: placement, block: block -%}
 {%- elsif kind == 'announcement' -%}
   {%- liquid
     assign setting = prefix | append: '_announcement'

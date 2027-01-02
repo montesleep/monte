@@ -7,6 +7,9 @@
   assign campaign_mode = settings.monte_campaign_mode | default: 'follow'
   if campaign_mode == 'preview'
     assign selected_campaign = settings.monte_campaign_preview
+    if selected_campaign == blank and theme.id == 207055880526
+      assign selected_campaign = metaobjects.monte_campaign['christmas-and-new-year'] | default: metaobjects.monte_campaign['new-year']
+    endif
   elsif campaign_mode == 'follow'
     assign campaign_control = metaobjects.monte_campaign_control.storefront
     if campaign_control.enabled.value == true

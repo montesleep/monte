@@ -11,6 +11,14 @@
     assign campaign = nil
   endif
 
+  # Dev-only preview when the theme picker has no selection. Follow/standard skip it.
+  if mode == 'preview' and campaign == blank and theme.id == 207055880526
+    assign campaign = metaobjects.monte_campaign['christmas-and-new-year'] | default: metaobjects.monte_campaign['new-year']
+    if campaign == blank
+      echo 'christmas-and-new-year'
+    endif
+  endif
+
   if campaign != blank
     assign key = campaign.system.handle | handleize
     if key == 'new-year'

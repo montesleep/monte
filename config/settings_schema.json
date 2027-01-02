@@ -1235,6 +1235,10 @@
             "label": "Standard appearance only"
           },
           {
+            "value": "christmas-and-new-year",
+            "label": "Christmas and New Year"
+          },
+          {
             "value": "preview",
             "label": "Preview selected campaign"
           }

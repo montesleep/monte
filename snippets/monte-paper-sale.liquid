@@ -30,21 +30,6 @@
       assign mobile_art = 'monte-paper-black-friday-left.png'
       assign desktop_art_layout = '137px|133px|5px|0%|300px 100px'
       assign mobile_art_layout = '88px|76px|4px|0%|204px 68px'
-    when 'christmas-and-new-year'
-      assign announcement_title = 'Noworoczna Wyprzedaż'
-      assign offer = 'RABATY DO −15%'
-      assign product_title = 'Noworoczna wyprzedaż'
-      assign product_body = 'Zacznij rok z rabatami do 15%.'
-      assign bar_background = 'linear-gradient(in oklab 108deg, #1F080F 0%, #3E1223 26%, #65243B 53%, #4A1428 76%, #1F080F 100%)'
-      assign product_background = 'linear-gradient(in oklab 108deg, #1F080F 0%, #3E1223 26%, #65243B 53%, #4A1428 76%, #1F080F 100%)'
-      assign badge_background = '#EED7AB'
-      assign left_art = 'monte-paper-christmas-and-new-year-left.png'
-      assign right_art = 'monte-paper-christmas-and-new-year-right.png'
-      assign texture = 'monte-paper-silk-texture.jpg'
-      assign product_art = 'monte-paper-christmas-and-new-year-product.png'
-      assign mobile_art = 'monte-paper-christmas-and-new-year-product.png'
-      assign desktop_art_layout = '154px|144px|0px|100% 0%|154px 154px'
-      assign mobile_art_layout = '91px|90px|0px|100% 0%|91px 91px'
     when 'valentines-day'
       assign announcement_title = 'Walentynki'
       assign offer = 'RABATY DO −15%'
@@ -119,7 +104,9 @@
   assign badge_background = placement.badge_background.value | default: badge_background
   assign badge_color = placement.badge_color.value | default: badge_color
 -%}
-{%- if kind == 'announcement' -%}
+{%- if key == 'christmas-and-new-year' -%}
+  {%- render 'monte-new-year-sale', kind: kind, placement: placement, block: block, start: start, end: end, preview: preview -%}
+{%- elsif kind == 'announcement' -%}
   {%- liquid
     assign setting = prefix | append: '_announcement'
     assign announcement_title = placement.heading.value | default: settings[setting] | default: announcement_title

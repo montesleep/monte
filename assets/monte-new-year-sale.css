@@ -1,0 +1,78 @@
+
+/* Christmas and New Year — the bar and PDP share the live campaign timer. */
+.ny-bar, .ny-promo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  font: 400 16px/24px var(--text-font-family);
+}
+.ny-bar { min-height: 60px; padding: 8px min(21vw, 88px); }
+.ny-message, .ny-copy, .ny-bar .paper-sale__time, .ny-promo .paper-sale__time { position: relative; z-index: 1; }
+.ny-message { display: flex; flex-direction: column; align-items: center; font: 400 12px/16px var(--text-font-family); }
+.ny-desktop, .ny-star, .ny-bar .paper-sale__timer-label { display: none; }
+.ny-offer {
+  color: #ffe0a6;
+  font: 600 20px/24px var(--text-font-family);
+  letter-spacing: .02em;
+}
+@supports (background-clip: text) {
+  .ny-offer {
+    background: linear-gradient(112deg,#f2c182,#ffe0a6 24%,#fff0cb 46%,#ffe3af 68%,#f2be7f);
+    background-clip: text;
+    color: transparent;
+  }
+}
+.ny-edge { position: absolute; top: 50%; width: min(26vw,98px); height: 60px; transform: translateY(-50%); pointer-events: none; background: var(--ny-sparkles) center/100% 100% no-repeat; }
+.ny-edge--left { left: 0; }
+.ny-edge--right { right: 0; }
+.ny-edge::before, .ny-edge::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%); }
+.ny-edge::before { width: 89%; aspect-ratio: 106/57; background: var(--ny-ornaments) center/contain no-repeat; filter: drop-shadow(1px 2px 2px #160409a3); }
+.ny-edge--left::before { left: -16%; }
+.ny-edge--right::before { right: -16%; }
+.ny-edge::after { background: var(--ny-snow) center/contain no-repeat; width: 33%; aspect-ratio: 32/17; }
+.ny-edge--left::after { left: 48%; }
+.ny-edge--right::after { right: 48%; transform: translateY(-50%) scaleX(-1); }
+@media (min-width: 700px) {
+  .ny-bar { min-height: 44px; padding: 6px 120px; flex-flow: row wrap; column-gap: 22px; }
+  .ny-message { flex-direction: row; font-size: 16px; line-height: 24px; gap: 16px; }
+  .ny-desktop, .ny-star { display: inline; }
+  .ny-star { color: #c99e71; }
+  .ny-mobile, .ny-edge::after { display: none; }
+  .ny-edge { width: min(22vw,330px); height: 44px; background: var(--ny-lights) center/100% 100% no-repeat, var(--ny-fir) left -9px top -32px/264px 88px no-repeat; }
+  .ny-edge--right { background-position: center, right -9px top -32px; }
+  .ny-edge::before { width: min(10vw,106px); }
+  .ny-edge--left::before { left: 8%; }
+  .ny-edge--right::before { right: 8%; }
+}
+@media (min-width: 1100px) {
+  .ny-message::before, .ny-message::after { content: ""; position: absolute; width: min(11vw,150px); height: 22px; background: var(--ny-rule) center/contain no-repeat; }
+  .ny-message::before { right: calc(100% + 32px); }
+  .ny-message::after { left: calc(100% + 32px); transform: scaleX(-1); }
+  .ny-bar:has(.paper-sale__time:not([hidden])) .ny-message::after { display: none; }
+}
+.ny-promo { min-height: 132px; border-radius: 12px; padding: 12px; container-type: inline-size; }
+.ny-promo::before, .ny-promo::after {
+  content: ""; position: absolute; right: 0; top: -8%; width: 20%; max-width: 104px; aspect-ratio: 104/100;
+  pointer-events: none; background: var(--ny-glow) left top/123% auto no-repeat, var(--ny-corner) right top/contain no-repeat;
+}
+.ny-promo::before { right: auto; left: 0; transform: scaleX(-1); }
+.ny-copy { display: grid; justify-items: center; gap: 2px; width: 100%; }
+.ny-title { font: 500 clamp(17px,6.45cqi,20px)/24px var(--heading-font-family); }
+.ny-promo .ny-offer { display: flex; align-items: center; gap: 9px; font-size: 24px; line-height: 30px; letter-spacing: 0; }
+.ny-promo .ny-offer::before, .ny-promo .ny-offer::after {
+  content: ""; width: 39px; height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='46 0 90 16' preserveAspectRatio='none'%3E%3Cpath fill='%23eac48b' d='M46 8L119 7.45v1.1Z M129 0 q0.7 7 7 8 q-6.3 0.9 -7 8 q-0.7 -7 -7 -8 q6.3 -1 7 -8Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+.ny-promo .ny-offer::after { transform: scaleX(-1); }
+.ny-copy p { margin: 0; color: var(--paper-sale-copy); }
+.ny-copy small { color: #ebd7c6; font-size: 12px; line-height: 18px; }
+@container (min-width: 420px) {
+  .ny-title { font-size: 28px; line-height: 36px; }
+  .ny-promo .ny-offer { gap: 16px; font-size: 28px; line-height: 32px; }
+  .ny-promo .ny-offer::before, .ny-promo .ny-offer::after { width: 66px; }
+  .ny-copy small { font-size: 14px; line-height: 21px; }
+  .ny-copy { gap: 3px; min-height: 124px; align-content: center; }
+}

@@ -1,0 +1,67 @@
+{%- liquid
+  assign offer = placement.badge.value | default: settings.paper_christmas_and_new_year_offer | default: '3+1 GRATIS'
+  assign gradient = 'linear-gradient(108deg,#1f080f,#3e1223 26%,#65243b 53%,#4a1428 76%,#1f080f)'
+  if kind == 'announcement'
+    assign gradient = gradient | replace: '#65243b', '#591d32'
+    assign message = placement.heading.value | default: settings.paper_christmas_and_new_year_announcement | default: 'Wybierz 4 produkty i zapłać za 3'
+  else
+    assign title = placement.heading.value | default: settings.paper_christmas_and_new_year_pdp_title | default: 'Noworoczna wyprzedaż'
+    assign message = placement.body.value | default: settings.paper_christmas_and_new_year_pdp_body | default: 'Wybierz 4 produkty i zapłać za 3.'
+    assign note = settings.paper_christmas_and_new_year_pdp_note | default: 'Oferta dotyczy tylko produktów tego samego typu.'
+  endif
+-%}
+{%- capture sale_style -%}
+  --paper-sale-bg: {{ placement.background.value | default: gradient }};
+  --paper-sale-text: {{ placement.text_color.value | default: '#fdfbf9' }};
+  --paper-sale-copy: #f8f1e9;
+  --paper-sale-opacity: .3;
+  --paper-sale-texture: url('{{ 'monte-paper-silk-texture.jpg' | asset_url }}');
+{%- endcapture -%}
+{%- if kind == 'announcement' -%}
+  <style>
+    body:has(.ny-bar) .monte-header-logo { position: relative; }
+    body:has(.ny-bar) .monte-header-logo::after {
+      content: ""; pointer-events: none; position: absolute; width: 20.74%; aspect-ratio: 56 / 39;
+      left: -7.78%; top: -29%; background: url('{{ 'monte-new-year-hat.png' | asset_url }}') center / contain no-repeat;
+    }
+  </style>
+  <div class="paper-sale paper-sale--christmas-and-new-year ny-bar" style="{{ sale_style }}
+    --ny-rule: url('{{ 'monte-new-year-rule.svg' | asset_url }}');
+    --ny-snow: url('{{ 'monte-new-year-snow.svg' | asset_url }}');">
+    <span class="paper-sale__texture" aria-hidden="true"></span>
+    {%- for side in (1..2) -%}
+      {%- liquid
+        assign dir = 'left'
+        assign ornaments = 'monte-new-year-gold.png'
+        if side == 2
+          assign dir = 'right'
+          assign ornaments = 'monte-new-year-red.png'
+        endif
+      -%}
+      <span class="ny-edge ny-edge--{{ dir }}" aria-hidden="true" style="
+        --ny-fir: url('{{ 'monte-new-year-' | append: dir | append: '.png' | asset_url }}');
+        --ny-lights: url('{{ 'monte-new-year-lights-' | append: dir | append: '.svg' | asset_url }}');
+        --ny-sparkles: url('{{ 'monte-new-year-sparkles-' | append: dir | append: '.svg' | asset_url }}');
+        --ny-ornaments: url('{{ ornaments | asset_url }}');"></span>
+    {%- endfor -%}
+    {%- if placement.link.value != blank -%}<a href="{{ placement.link.value | escape }}" class="ny-message">{%- else -%}<div class="ny-message">{%- endif -%}
+      <strong class="ny-offer">{{ offer | escape }}</strong>
+      <span class="ny-star" aria-hidden="true">✦</span>
+      <span class="ny-desktop">{{ message | escape }}</span>
+      <span class="ny-mobile">{{ placement.mobile_body.value | default: message | escape }}</span>
+    {%- if placement.link.value != blank -%}</a>{%- else -%}</div>{%- endif -%}
+    {%- render 'monte-paper-timer', start: start, end: end, preview: preview -%}
+  </div>
+{%- elsif kind == 'product' -%}
+  <reveal-items class="mp-promotion paper-sale paper-sale--christmas-and-new-year ny-promo" margin="0px" {{ block.shopify_attributes }}
+    style="{{ sale_style }} --ny-corner: url('{{ 'monte-new-year-corner.png' | asset_url }}'); --ny-glow: url('{{ 'monte-new-year-glow.svg' | asset_url }}');">
+    <span class="paper-sale__texture" aria-hidden="true"></span>
+    <div class="ny-copy">
+      <strong class="ny-title">{{ title | escape }}</strong>
+      <strong class="ny-offer">{{ offer | escape }}</strong>
+      <p>{{ message | escape | newline_to_br }}</p>
+      <small>{{ note | escape }}</small>
+    </div>
+    {%- render 'monte-paper-timer', start: start, end: end, preview: preview -%}
+  </reveal-items>
+{%- endif -%}

@@ -102,6 +102,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {%- endif -%}
     <script defer src="https://t.contentsquare.net/uxa/683a72bf5a2da.js"></script>
     <style>{{ 'monte-paper-campaigns.css' | inline_asset_content }}</style>
+    {%- capture paper_theme_key -%}{%- render 'monte-paper-key', slot: 'theme' -%}{%- endcapture -%}
+    {%- if paper_theme_key == 'christmas-and-new-year' -%}
+      <style>{{ 'monte-new-year-sale.css' | inline_asset_content }}</style>
+    {%- endif -%}
     <script type="module" src="{{ 'monte-paper-campaigns.js' | asset_url }}"></script>
   </head>
 

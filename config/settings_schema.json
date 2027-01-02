@@ -1356,13 +1356,13 @@
         "type": "text",
         "id": "paper_christmas_and_new_year_announcement",
         "label": "Announcement heading",
-        "default": "Noworoczna Wyprzedaż"
+        "default": "Wybierz 4 produkty i zapłać za 3"
       },
       {
         "type": "text",
         "id": "paper_christmas_and_new_year_offer",
         "label": "Offer badge",
-        "default": "RABATY DO −15%"
+        "default": "3+1 GRATIS"
       },
       {
         "type": "text",
@@ -1374,7 +1374,13 @@
         "type": "text",
         "id": "paper_christmas_and_new_year_pdp_body",
         "label": "Product banner description",
-        "default": "Zacznij rok z rabatami do 15%."
+        "default": "Wybierz 4 produkty i zapłać za 3."
+      },
+      {
+        "type": "text",
+        "id": "paper_christmas_and_new_year_pdp_note",
+        "label": "Product banner conditions",
+        "default": "Oferta dotyczy tylko produktów tego samego typu."
       }
     ]
   },

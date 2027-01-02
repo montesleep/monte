@@ -30,3 +30,28 @@
 }
 
 .monte-collection-hero__badge { display:inline-flex; align-items:center; min-height:24px; padding:3px 8px; border-radius:4px; font:500 12px/1.5 "PP Neue Montreal Mono",monospace; letter-spacing:-.12px; text-transform:uppercase; }
+
+/* Paper backgrounds include their own color gradient. */
+.monte-collection-hero--winter .monte-collection-hero__overlay,
+.monte-collection-hero--winter .monte-collection-hero__media::after { display: none !important; }
+.monte-collection-hero--winter .monte-collection-hero__frame {
+  min-height: max(420px, 112vw);
+  --mch-heading: #fff4dc;
+  --mch-body: #fff4dc;
+}
+.monte-collection-hero--winter .monte-collection-hero__heading { font-size: clamp(29px, 10.66vw, 40px); }
+.monte-collection-hero--winter .monte-collection-hero__subheading { opacity: .88; font-size: clamp(14px, 4.27vw, 16px); }
+@media (min-width: 700px) {
+  .monte-collection-hero--winter .monte-collection-hero__frame {
+    --mch-heading: #4a1428;
+    --mch-body: #3e1223;
+    justify-content: center;
+    min-height: max(32vw, min(33vw, 460px));
+    padding: 20px min(2.78vw, 40px);
+  }
+  .monte-collection-hero--winter .monte-collection-hero__media img { object-position: left center; }
+  .monte-collection-hero--winter .monte-collection-hero__content { max-width: min(27vw, 368px); }
+  .monte-collection-hero--winter .monte-collection-hero__heading { font-size: clamp(25px, 3.89vw, 56px); line-height: 1.125; }
+  .monte-collection-hero--winter .monte-collection-hero__subheading { font-size: clamp(13px, 1.39vw, 20px); opacity: .91; }
+  .monte-collection-hero--winter .monte-collection-hero__copy { gap: min(1.11vw, 16px); }
+}

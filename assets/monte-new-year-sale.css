@@ -1,18 +1,18 @@
 
-/* Christmas and New Year — the bar and PDP share the live campaign timer. */
+/* Christmas and New Year · 3+1 */
 .ny-bar, .ny-promo {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   text-align: center;
   font: 400 16px/24px var(--text-font-family);
 }
 .ny-bar { min-height: 60px; padding: 8px min(21vw, 88px); }
-.ny-message, .ny-copy, .ny-bar .paper-sale__time, .ny-promo .paper-sale__time { position: relative; z-index: 1; }
-.ny-message { display: flex; flex-direction: column; align-items: center; font: 400 12px/16px var(--text-font-family); }
-.ny-desktop, .ny-star, .ny-bar .paper-sale__timer-label { display: none; }
+.ny-message, .ny-copy, .ny-title { position: relative; z-index: 1; }
+.ny-bar .paper-sale__texture { background-position: 12% center; }
+.ny-message { display: flex; gap: 1px; flex-direction: column; align-items: center; font: 400 12px/16px var(--text-font-family); }
+.ny-desktop, .ny-star { display: none; }
 .ny-offer {
   color: #ffe0a6;
   font: 600 20px/24px var(--text-font-family);
@@ -25,9 +25,9 @@
     color: transparent;
   }
 }
-.ny-edge { position: absolute; top: 50%; width: min(26vw,98px); height: 60px; transform: translateY(-50%); pointer-events: none; background: var(--ny-sparkles) center/100% 100% no-repeat; }
+.ny-edge { position: absolute; top: 50%; width: min(26vw,98px); height: 60px; transform: translateY(-50%); pointer-events: none; background: var(--ny-sparkles) center/100% 100% no-repeat, var(--ny-fir) left -56px top -7px/180px 60px no-repeat; }
 .ny-edge--left { left: 0; }
-.ny-edge--right { right: 0; }
+.ny-edge--right { right: 0; background-position: center, right -56px top -7px; }
 .ny-edge::before, .ny-edge::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%); }
 .ny-edge::before { width: 89%; aspect-ratio: 106/57; background: var(--ny-ornaments) center/contain no-repeat; filter: drop-shadow(1px 2px 2px #160409a3); }
 .ny-edge--left::before { left: -16%; }
@@ -36,7 +36,8 @@
 .ny-edge--left::after { left: 48%; }
 .ny-edge--right::after { right: 48%; transform: translateY(-50%) scaleX(-1); }
 @media (min-width: 700px) {
-  .ny-bar { min-height: 44px; padding: 6px 120px; flex-flow: row wrap; column-gap: 22px; }
+  .ny-bar { min-height: 44px; padding: 6px 120px; }
+  .ny-bar .paper-sale__texture { background-position: center; background-size: 100% 100%; }
   .ny-message { flex-direction: row; font-size: 16px; line-height: 24px; gap: 16px; }
   .ny-desktop, .ny-star { display: inline; }
   .ny-star { color: #c99e71; }
@@ -51,28 +52,38 @@
   .ny-message::before, .ny-message::after { content: ""; position: absolute; width: min(11vw,150px); height: 22px; background: var(--ny-rule) center/contain no-repeat; }
   .ny-message::before { right: calc(100% + 32px); }
   .ny-message::after { left: calc(100% + 32px); transform: scaleX(-1); }
-  .ny-bar:has(.paper-sale__time:not([hidden])) .ny-message::after { display: none; }
 }
-.ny-promo { min-height: 132px; border-radius: 12px; padding: 12px; container-type: inline-size; }
+.ny-promo { border-radius: 16px; container-type: inline-size; }
 .ny-promo::before, .ny-promo::after {
-  content: ""; position: absolute; right: 0; top: -8%; width: 20%; max-width: 104px; aspect-ratio: 104/100;
-  pointer-events: none; background: var(--ny-glow) left top/123% auto no-repeat, var(--ny-corner) right top/contain no-repeat;
+  content: ""; position: absolute; right: 0; top: max(-16px, -3.25cqi); width: 20%; max-width: 104px; aspect-ratio: 104/100;
+  pointer-events: none; z-index: 2; background: var(--ny-glow) left top/123% auto no-repeat, var(--ny-corner) right top/contain no-repeat;
 }
 .ny-promo::before { right: auto; left: 0; transform: scaleX(-1); }
-.ny-copy { display: grid; justify-items: center; gap: 2px; width: 100%; }
-.ny-title { font: 500 clamp(17px,6.45cqi,20px)/24px var(--heading-font-family); }
-.ny-promo .ny-offer { display: flex; align-items: center; gap: 9px; font-size: 24px; line-height: 30px; letter-spacing: 0; }
+.ny-copy {
+  display: grid; justify-items: center; align-content: center; gap: 4px;
+  min-height: 90px; width: 100%; padding: 0 10px 12px;
+  background: linear-gradient(180deg,#21071100,#23061159 56%,#19040ed1);
+}
+.ny-copy::before {
+  content: ""; position: absolute; z-index: -1; top: 0; left: 15%;
+  width: 70%; height: 70%; border-radius: 50%; background: #d857733d;
+  filter: blur(20px); pointer-events: none;
+}
+.ny-title { padding: 14px 0 4px; font: 500 clamp(17px,6cqi,20px)/24px var(--heading-font-family); }
+.ny-promo .ny-offer { display: flex; align-items: center; gap: 9px; font-size: 24px; line-height: 28px; letter-spacing: 0; }
 .ny-promo .ny-offer::before, .ny-promo .ny-offer::after {
   content: ""; width: 39px; height: 12px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='46 0 90 16' preserveAspectRatio='none'%3E%3Cpath fill='%23eac48b' d='M46 8L119 7.45v1.1Z M129 0 q0.7 7 7 8 q-6.3 0.9 -7 8 q-0.7 -7 -7 -8 q6.3 -1 7 -8Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
 }
 .ny-promo .ny-offer::after { transform: scaleX(-1); }
-.ny-copy p { margin: 0; color: var(--paper-sale-copy); }
-.ny-copy small { color: #ebd7c6; font-size: 12px; line-height: 18px; }
-@container (min-width: 420px) {
-  .ny-title { font-size: 28px; line-height: 36px; }
+.ny-copy p { margin: 0; color: #fff1de; line-height: 22px; }
+.ny-copy small { color: #eed6bb; font-size: 12px; line-height: 16px; }
+@container (min-width: 444px) {
+  .ny-title { padding-top: 12px; font-size: 28px; line-height: 32px; }
   .ny-promo .ny-offer { gap: 16px; font-size: 28px; line-height: 32px; }
   .ny-promo .ny-offer::before, .ny-promo .ny-offer::after { width: 66px; }
-  .ny-copy small { font-size: 14px; line-height: 21px; }
-  .ny-copy { gap: 3px; min-height: 124px; align-content: center; }
+  .ny-copy p { line-height: 24px; }
+  .ny-copy small { font-size: 14px; line-height: 20px; margin-top: -3px; }
+  .ny-copy { min-height: 100px; }
+  .ny-copy::before { filter: blur(27px); }
 }

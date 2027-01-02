@@ -50,18 +50,16 @@
       <span class="ny-desktop">{{ message | escape }}</span>
       <span class="ny-mobile">{{ placement.mobile_body.value | default: message | escape }}</span>
     {%- if placement.link.value != blank -%}</a>{%- else -%}</div>{%- endif -%}
-    {%- render 'monte-paper-timer', start: start, end: end, preview: preview -%}
   </div>
 {%- elsif kind == 'product' -%}
   <reveal-items class="mp-promotion paper-sale paper-sale--christmas-and-new-year ny-promo" margin="0px" {{ block.shopify_attributes }}
     style="{{ sale_style }} --ny-corner: url('{{ 'monte-new-year-corner.png' | asset_url }}'); --ny-glow: url('{{ 'monte-new-year-glow.svg' | asset_url }}');">
     <span class="paper-sale__texture" aria-hidden="true"></span>
+    <strong class="ny-title">{{ title | escape }}</strong>
     <div class="ny-copy">
-      <strong class="ny-title">{{ title | escape }}</strong>
       <strong class="ny-offer">{{ offer | escape }}</strong>
       <p>{{ message | escape | newline_to_br }}</p>
       <small>{{ note | escape }}</small>
     </div>
-    {%- render 'monte-paper-timer', start: start, end: end, preview: preview -%}
   </reveal-items>
 {%- endif -%}
